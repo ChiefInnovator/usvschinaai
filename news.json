@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-11-28T03:31:06.788253+00:00",
+  "lastUpdated": "2026-11-29T03:31:44.267802+00:00",
   "items": [
+    {
+      "id": "0799cebda04fb08a",
+      "headline": "China finds insidious workarounds to export controls on Nvidia chips",
+      "url": "https://nypost.com/2026/11/28/opinion/china-finds-insidious-workarounds-to-export-controls-on-nvidia-chips/",
+      "source": "New York Post",
+      "country": "Both",
+      "publishedAt": "2026-11-28 15:00:00",
+      "relevanceScore": 0.48
+    },
+    {
+      "id": "9179988fe210140f",
+      "headline": "Nvidia Halts AI Server Shipments to 4 Asian Countries Due to China Access",
+      "url": "https://www.breitbart.com/tech/2026/11/28/nvidia-halts-ai-server-shipments-to-4-asian-countries-due-to-china-access/",
+      "source": "Brietbart",
+      "country": "Both",
+      "publishedAt": "2026-11-28 14:58:00",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "266dd50f17abd713",
+      "headline": "NVIDIA Pauses Server Shipments to Four Nations Over US Rules",
+      "url": "https://www.analyticsinsight.net/news/nvidia-pauses-server-shipments-to-four-nations-over-us-rules",
+      "source": "Analytics And Insight",
+      "country": "CN",
+      "publishedAt": "2026-11-28 14:00:00",
+      "relevanceScore": 0.24
+    },
     {
       "id": "aab3b6ba38dd00c6",
       "headline": "Who Should Decide Which AI Models America Restricts?",
@@ -153,33 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-11-16 15:02:34",
       "relevanceScore": 0.24
-    },
-    {
-      "id": "10b57055e490efa5",
-      "headline": "US Stock Market Today: Nasdaq Futures Slide as Nvidia Leads AI Stock Selloff Ahead of Earnings",
-      "url": "https://www.analyticsinsight.net/stocks/us-stock-market-today-nasdaq-futures-slide-as-nvidia-leads-ai-stock-selloff-ahead-of-earnings",
-      "source": "Analytics And Insight",
-      "country": "US",
-      "publishedAt": "2026-11-16 15:00:00",
-      "relevanceScore": 0.31
-    },
-    {
-      "id": "eff502b96aca19aa",
-      "headline": "Jensen Huang Was Accomplice, Not Dupe As China Got $12 Billion In Nvidia Chips",
-      "url": "http://www.thelowdownblog.com/2026/11/jensen-huang-was-accomplice-not-dupe-as.html",
-      "source": "The Lowdown Blog",
-      "country": "CN",
-      "publishedAt": "2026-11-16 14:10:46",
-      "relevanceScore": 0.32
-    },
-    {
-      "id": "327cd972f8439aae",
-      "headline": "The OpenAI board member who fired Sam Altman says we still can’t trust AI CEOs",
-      "url": "https://www.theverge.com/podcast/1032907/helen-toner-openai-cset-ai-safety-policy-interview",
-      "source": "The Verge",
-      "country": "US",
-      "publishedAt": "2026-11-14 15:00:00",
-      "relevanceScore": 0.3
     }
   ]
 }
