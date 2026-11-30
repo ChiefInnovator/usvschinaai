@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-11-29T03:31:44.267802+00:00",
+  "lastUpdated": "2026-11-30T03:34:04.469616+00:00",
   "items": [
+    {
+      "id": "4752647c77dabc20",
+      "headline": "Reflection AI’s CEO on how America can beat China at open-source AI",
+      "url": "https://www.fastcompany.com/91648657/reflection-ais-ceo-on-how-america-can-beat-china-at-open-source-ai",
+      "source": "Fast Company",
+      "country": "Both",
+      "publishedAt": "2026-11-29 10:24:00",
+      "relevanceScore": 0.93
+    },
+    {
+      "id": "ad54de4d889387e9",
+      "headline": "Amazon SageMaker AI now supports automatic cataloging of AI assets in AWS Glue Data Catalog",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/11/sagemaker-ai-asset-cataloging/",
+      "source": "Amazon Web Services",
+      "country": "Both",
+      "publishedAt": "2026-11-29 08:00:00",
+      "relevanceScore": 0.31
+    },
     {
       "id": "0799cebda04fb08a",
       "headline": "China finds insidious workarounds to export controls on Nvidia chips",
@@ -162,24 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-11-18 13:01:05",
       "relevanceScore": 0.32
-    },
-    {
-      "id": "9d950d85c42a195f",
-      "headline": "AI Is Giving Optical Computing Another Shot",
-      "url": "https://spectrum.ieee.org/optical-computing-ai",
-      "source": "Ieee Spectrum - Robotics",
-      "country": "Both",
-      "publishedAt": "2026-11-17 14:00:03",
-      "relevanceScore": 0.7
-    },
-    {
-      "id": "c3ed44104c1da714",
-      "headline": "US tightens AI chip export controls to deter Chinese companies from accessing compute remotely",
-      "url": "https://techcrunch.com/2026/11/16/us-tightens-ai-chip-export-controls-to-deter-chinese-companies-from-accessing-compute-remotely/",
-      "source": "Tech Crunch",
-      "country": "CN",
-      "publishedAt": "2026-11-16 15:02:34",
-      "relevanceScore": 0.24
     }
   ]
 }
