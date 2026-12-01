@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-11-30T03:34:04.469616+00:00",
+  "lastUpdated": "2026-12-01T03:40:58.943105+00:00",
   "items": [
+    {
+      "id": "ca56cb449cd6fa70",
+      "headline": "Now Jensen Huang says Nvidia will get tough on AI export controls",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1046451/nvidia-ai-export-controls-compliance",
+      "source": "The Verge",
+      "country": "Both",
+      "publishedAt": "2026-11-30 15:03:11",
+      "relevanceScore": 0.4
+    },
+    {
+      "id": "6f6c375b6824616e",
+      "headline": "Nvidia's Huang Faces Congress Tuesday. Lawmakers Have Three Big Questions About China and AI Chip Smuggling.",
+      "url": "https://www.ibtimes.com/nvidia-jensen-huang-congress-china-chip-investigation-3810289",
+      "source": "International Business Times",
+      "country": "Both",
+      "publishedAt": "2026-11-30 13:51:41",
+      "relevanceScore": 0.32
+    },
     {
       "id": "4752647c77dabc20",
       "headline": "Reflection AI’s CEO on how America can beat China at open-source AI",
@@ -161,24 +179,6 @@
       "source": "Complete Ai Training",
       "country": "Both",
       "publishedAt": "2026-11-19 14:01:28",
-      "relevanceScore": 0.32
-    },
-    {
-      "id": "82d8b6b1f35b6cfc",
-      "headline": "Nvidia Halts Shipments of US-Approved AI Chips to China",
-      "url": "https://www.newser.com/story/400241/nvidia-halts-shipments-of-us-approved-ai-chips-to-china.html",
-      "source": "Newser",
-      "country": "CN",
-      "publishedAt": "2026-11-18 15:30:00",
-      "relevanceScore": 0.32
-    },
-    {
-      "id": "363f16318c68ad63",
-      "headline": "Nvidia isn’t selling any more AI chips to China",
-      "url": "https://www.theverge.com/tech/1036445/nvidia-h200-ai-chips-china-stop-selling",
-      "source": "The Verge",
-      "country": "CN",
-      "publishedAt": "2026-11-18 13:01:05",
       "relevanceScore": 0.32
     }
   ]
