@@ -18,7 +18,8 @@
   data, required checks pass, the automatic review is complete with no open
   thread, develop held nothing unpromoted before the run and did not move
   during it, and no daily pull request whose data it carries has an open
-  review thread.
+  review thread. A page counts as generated data only when the scrape's month
+  and year stamps are all that changed in it.
   Otherwise it stops and a person merges.
   When the automatic review leaves a thread open, the run asks Copilot once to
   fix it. Copilot's commits on top of the run's commit are published under the
