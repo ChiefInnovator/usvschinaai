@@ -8,7 +8,8 @@ Merges the data pull request into develop, then opens and merges the
 develop -> main promotion. Both are ordinary merge-commit pull requests; nothing
 is pushed to develop or main. The data pull request must be the exact commit
 this run pushed and may change only generated data files, so a later push to
-the branch, or anything that is not data, is never merged here. The one
+the branch, or anything that is not data, is never merged here. A page counts
+as data only when the scrape's month and year stamps are all that changed in it. The one
 exception is Copilot's own fix: when the automatic review leaves a thread open,
 Copilot is asked once to address it, and commits it adds on top of the run's
 commit are accepted when they too change only generated data. Once Copilot has
@@ -59,6 +60,14 @@ SETTLED = ('fixed:', 'no change needed:')
 # The files a daily scrape generates. Code, workflows and pages are not data.
 GENERATED = re.compile(r'(models\.json|current\.json|news\.json|og-image\.png|ig-image\.png|sitemap\.xml|llms\.txt'
                        r'|data/[^/]+\.jsonl?|social/[^/]+\.(png|json))')
+# The scrape also keeps the month and year printed on these pages current
+# (scrape_models.update_index_meta_description and update_page_years). A page
+# is accepted only when those stamps are all that changed in it.
+PAGES = ('index.html', 'history.html', 'news.html', 'about.html', 'privacy.html', 'terms.html')
+STAMPS = (re.compile(r'(<meta name="description"[^>]*content="[^"]*?Updated )[A-Z][a-z]+ \d{4}(\.")'),
+          re.compile(r'(Compare Top AI Models )\d{4}()'),
+          re.compile(r'(AI Race Timeline )\d{4}()'),
+          re.compile(r'(&copy; )\d{4}( US vs CHINA AI)'))
 THREADS = '''query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
   repository(owner: $owner, name: $name) { pullRequest(number: $number) {
     reviewThreads(first: 100, after: $cursor) { nodes { id isResolved
@@ -298,17 +307,34 @@ def branch_tip(repo, branch):
     return json.loads(out)['object']['sha']
 
 
+@preconditions(patch='?text')
+def stamps_only(patch):
+    """True when a page's diff changes nothing but the scrape's month and year stamps."""
+    def blank(line):
+        for stamp in STAMPS:
+            line = stamp.sub(r'\g<1>\g<2>', line)
+        return line
+    lines = (patch or '').split('\n')
+    removed = [blank(line[1:]) for line in lines if line.startswith('-')]
+    added = [blank(line[1:]) for line in lines if line.startswith('+')]
+    return bool(removed) and removed == added
+
+
 @preconditions(repo='nonempty', pr='positive_int')
-def changed_files(repo, pr):
-    """Every path the pull request changes, including the old name of a rename."""
+def not_generated(repo, pr):
+    """Every path the pull request changes that is not generated data, including the old name of a rename."""
     paths, page = [], 1
     while True:
         _, out = gh(['api', f'repos/{repo}/pulls/{pr}/files?per_page=100&page={page}'])
         files = json.loads(out)
         for item in files:
-            paths.extend(name for name in (item.get('filename'), item.get('previous_filename')) if name)
+            names = [name for name in (item.get('filename'), item.get('previous_filename')) if name]
+            if (len(names) == 1 and names[0] in PAGES and item.get('status') == 'modified'
+                    and stamps_only(item.get('patch'))):
+                continue
+            paths.extend(name for name in names if not GENERATED.fullmatch(name))
         if len(files) < 100:
-            return paths
+            return sorted(paths)
         page += 1
 
 
@@ -350,7 +376,7 @@ def publish(repo, branch, head, started_from):
     # the branch afterwards, or any code, workflow or page change, needs review.
     if data['headRefOid'] != head:
         raise NeedsPerson('the pull request head is not the commit this run pushed')
-    other = sorted(path for path in changed_files(repo, data['number']) if not GENERATED.fullmatch(path))
+    other = not_generated(repo, data['number'])
     if other:
         raise NeedsPerson('the pull request changes files that are not generated data: ' + ', '.join(other[:5]))
     # Anything merged into develop during the run would ride along to main.
@@ -367,7 +393,7 @@ def publish(repo, branch, head, started_from):
     wait_for_review(repo, data['number'], head, REVIEW_TIMEOUT)
     if open_threads(repo, data['number']):
         data['headRefOid'] = copilot_fix(repo, data['number'], head, FIX_TIMEOUT)
-        other = sorted(path for path in changed_files(repo, data['number']) if not GENERATED.fullmatch(path))
+        other = not_generated(repo, data['number'])
         if other:
             raise NeedsPerson('the fix changes files that are not generated data: ' + ', '.join(other[:5]))
         if data['headRefOid'] != head:
