@@ -55,7 +55,8 @@ class FakeGitHub:
             return 0, json.dumps([{'name': 'test', 'bucket': bucket}, {'name': 'verify_build', 'bucket': 'pass'}])
         if args[0] == 'api' and '/files?' in args[1]:
             files = self.options.get('fix_files') if self.asked else None
-            return 0, json.dumps([{'filename': name} for name in files or self.options['files']])
+            return 0, json.dumps([name if isinstance(name, dict) else {'filename': name}
+                                  for name in files or self.options['files']])
         if args == ['api', 'user']:
             return 0, json.dumps({'login': 'owner'})
         if args[:3] == ['api', '-X', 'POST'] and args[3].endswith('/issues/7/comments'):
@@ -289,6 +290,34 @@ class PublishDailyDataTests(unittest.TestCase):
             code, github, log = self.run_publish(files=['models.json', extra])
             self.assertEqual((code, github.merged), (1, []), extra)
             self.assertIn('not generated data: ' + extra, log)
+
+    def test_a_page_is_data_only_when_the_scrape_stamps_are_all_that_changed(self):
+        import tempfile
+        from pathlib import Path
+        import difflib
+        import scrape_models
+        before = ('<title>US vs CHINA AI | Compare Top AI Models 2026</title>\n'
+                  '<meta name="description" content="USA vs China. Updated November 2026.">\n'
+                  '<p>&copy; 2026 US vs CHINA AI</p>\n')
+        with tempfile.TemporaryDirectory() as folder:
+            page = Path(folder) / 'index.html'
+            page.write_text(before, encoding='utf-8')
+            scrape_models.update_index_meta_description(page, run_date='2027-01-01')
+            scrape_models.update_page_years([page], run_date='2027-01-01')
+            after = page.read_text(encoding='utf-8')
+        patch = '\n'.join(list(difflib.unified_diff(before.splitlines(), after.splitlines(), lineterm=''))[2:])
+        self.assertEqual(patch.count('\n+'), 3)
+        stamped = dict(filename='index.html', status='modified', patch=patch)
+        code, github, log = self.run_publish(files=['models.json', stamped])
+        self.assertEqual((code, github.merged), (0, [7, 8]), log)
+        for change in (dict(patch=patch + '\n+<script src="x.js"></script>'),
+                       dict(patch=patch.replace('+<p>&copy; 2027', '+<p>hello &copy; 2027')),
+                       dict(patch=patch + '\n-<p>moved</p>\n context\n+<p>moved</p>'),
+                       dict(patch=None), dict(status='renamed', previous_filename='old.html'),
+                       dict(filename='404.html'), dict(filename='scripts/index.html')):
+            code, github, log = self.run_publish(files=['models.json', dict(stamped, **change)])
+            self.assertEqual((code, github.merged), (1, []), change)
+            self.assertIn('not generated data', log)
 
     def test_pull_request_and_base_are_read_again_just_before_merging(self):
         # Retargeted, closed or pushed to while the checks and review ran.

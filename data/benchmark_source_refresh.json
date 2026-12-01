@@ -1,27 +1,10 @@
 {
-  "retrievedAt": "2026-11-30",
+  "retrievedAt": "2026-12-01",
   "modelsChecked": 315,
   "sourcesChecked": 325,
-  "findings": 1527,
-  "accepted": 0,
-  "failures": [
-    {
-      "source": "llm-stats:Claude Sonnet 4",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:GLM-4.7",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:Kimi K2 0905",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:GPT-5 Medium",
-      "error": "HTTP Error 403: Forbidden"
-    }
-  ],
+  "findings": 1540,
+  "accepted": 2,
+  "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
   "leaderboardCoverage": [
@@ -397,70 +380,69 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "artificial-analysis": {
       "status": "ok",
       "findings": 13,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "epoch": {
       "status": "ok",
-      "findings": 207,
+      "findings": 209,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 944,
+      "findings": 955,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30",
+      "lastOk": "2026-12-01",
       "pages": 315,
-      "failedPages": 4,
-      "error": "HTTP Error 403: Forbidden"
+      "failedPages": 0
     },
     "toolathlon": {
       "status": "ok",
       "findings": 42,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "vals:gpqa": {
       "status": "ok",
       "findings": 49,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "vals:lcb": {
       "status": "ok",
       "findings": 51,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "vals:mmlu_pro": {
       "status": "ok",
       "findings": 49,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "vals:swebench": {
       "status": "ok",
       "findings": 46,
       "since": "2026-11-10",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
       "findings": 56,
       "since": "2026-11-11",
-      "lastOk": "2026-11-30"
+      "lastOk": "2026-12-01"
     }
   }
 }

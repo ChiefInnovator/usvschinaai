@@ -1,0 +1,105 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root { --us:#3b82f6; --us2:#60a5fa; --cn:#ef4444; --cn2:#f87171; --ink:#f8fafc; --mute:#8b98b4; --bg:#040616; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html, body { width:780px; height:640px; }
+  body {
+    font-family:'Inter', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+    color:var(--ink); background:var(--bg); overflow:hidden; position:relative;
+  }
+  .glow { position:absolute; inset:0;
+    background:
+      radial-gradient(520px 360px at 0% 0%, rgba(59,130,246,.34), transparent 70%),
+      radial-gradient(520px 360px at 100% 100%, rgba(239,68,68,.30), transparent 70%); }
+  .wrap { position:relative; height:100%; padding:22px 30px 18px; display:flex; flex-direction:column; }
+
+  .kicker { display:flex; justify-content:space-between; align-items:center;
+    font-size:11.5px; font-weight:700; letter-spacing:.2em; color:var(--mute); text-transform:uppercase; }
+  .kicker b { color:var(--ink); font-weight:800; }
+
+  h1 { margin-top:12px; white-space:nowrap; font-size:47px; line-height:1; font-weight:900; font-style:italic; letter-spacing:-.035em; text-transform:uppercase; }
+  h1 .grad { background:linear-gradient(90deg,var(--us2),#a78bfa 45%,var(--cn2)); -webkit-background-clip:text; background-clip:text; color:transparent; padding-right:.12em; }
+
+  .face { margin-top:20px; display:flex; justify-content:space-between; align-items:flex-end; }
+  .side .team { font-size:13px; font-weight:800; letter-spacing:.2em; }
+  .side .num { font-size:60px; font-weight:900; letter-spacing:-.04em; line-height:1; font-variant-numeric:tabular-nums; }
+  .side .num small { font-size:26px; font-weight:800; letter-spacing:-.02em; opacity:.75; }
+  .us .team, .us .num { color:var(--us2); }
+  .cn { text-align:right; }
+  .cn .team, .cn .num { color:var(--cn2); }
+  .mid { align-self:center; font-size:12px; font-weight:800; letter-spacing:.22em; color:var(--mute); text-align:center; line-height:1.5; }
+
+  .tug { margin-top:8px; height:16px; border-radius:99px; display:flex; overflow:hidden; background:#111827; }
+  .tug i { display:block; height:100%; }
+  .tug .a { width:63.38%; background:linear-gradient(90deg,#1d4ed8,var(--us2)); }
+  .tug .gap { width:5px; background:var(--bg); transform:skewX(-20deg); }
+  .tug .b { flex:1; background:linear-gradient(90deg,var(--cn2),#b91c1c); }
+
+  .ladder-head { margin-top:20px; display:flex; justify-content:space-between; align-items:baseline;
+    font-size:11.5px; font-weight:800; letter-spacing:.2em; color:var(--mute); text-transform:uppercase; }
+  .ladder-head span b.u { color:var(--us2); } .ladder-head span b.c { color:var(--cn2); }
+  .ladder { margin-top:8px; display:flex; flex-direction:column; gap:5px; }
+  .row { display:flex; align-items:center; height:23px; }
+  .rk { width:24px; font-size:13px; font-weight:900; font-style:italic; color:var(--mute); font-variant-numeric:tabular-nums; }
+  .track { flex:1; height:100%; position:relative; }
+  .bar { height:100%; border-radius:4px 11px 11px 4px; display:flex; align-items:center; justify-content:space-between; padding:0 10px 0 9px;
+    font-size:13px; font-weight:700; white-space:nowrap; }
+  .bar em { font-style:normal; font-weight:500; opacity:.8; margin-left:7px; font-size:11.5px; }
+  .bar .sc { font-weight:900; font-variant-numeric:tabular-nums; }
+  .row.u .bar { background:linear-gradient(90deg,rgba(37,99,235,.55),var(--us)); }
+  .row.c .bar { background:linear-gradient(90deg,rgba(220,38,38,.55),var(--cn)); }
+
+  .twist { margin-top:auto; display:flex; gap:12px; }
+  .card { flex:1; border-radius:12px; padding:9px 14px 10px; background:rgba(15,23,42,.72); border:1px solid rgba(148,163,184,.2); }
+  .card .lab { font-size:10.5px; font-weight:800; letter-spacing:.2em; color:var(--mute); text-transform:uppercase; }
+  .card .big { margin-top:2px; font-size:21px; font-weight:900; font-style:italic; letter-spacing:-.02em; text-transform:uppercase; }
+  .card .sub { font-size:12px; font-weight:600; color:#cbd5e1; font-variant-numeric:tabular-nums; }
+  .card.u { border-color:rgba(96,165,250,.55); } .card.u .big { color:var(--us2); }
+  .card.c { border-color:rgba(248,113,113,.55); } .card.c .big { color:var(--cn2); }
+</style>
+</head>
+<body>
+<div class="glow"></div>
+<div class="wrap">
+  <div class="kicker"><span><b>usvschina.ai</b></span><span>Snapshot · November 21, 2026</span></div>
+
+  <h1>Who's winning the <span class="grad">AI race?</span></h1>
+
+  <div class="face">
+    <div class="side us"><div class="team">TEAM USA</div><div class="num">4958<small>.13</small></div></div>
+    <div class="mid">TOTAL<br>SCORE</div>
+    <div class="side cn"><div class="team">TEAM CHINA</div><div class="num">2864<small>.70</small></div></div>
+  </div>
+  <div class="tug"><i class="a"></i><i class="gap"></i><i class="b"></i></div>
+
+  <div class="ladder-head"><span>Top 10 models · Unified Power Score</span><span><b class="u">USA 6</b> &nbsp;·&nbsp; <b class="c">China 4</b></span></div>
+  <div class="ladder" id="ladder"></div>
+
+  <div class="twist">
+    <div class="card u"><div class="lab">Avg IQ Index</div><div class="big">USA is smarter</div><div class="sub">77.1 vs 71.9</div></div>
+    <div class="card c"><div class="lab">Avg Value Index</div><div class="big">China is the better deal</div><div class="sub">44.5 vs 24.8</div></div>
+  </div>
+</div>
+<script>
+  // data/site_summary.json, snapshot 2026-11-21T03:33:38Z
+  const rows = [
+    ['Claude Fable 5.2','Anthropic','u',900.16],
+    ['Gemini 4 Argon','Google','u',897.26],
+    ['Claude Opus 5.5','Anthropic','u',860.83],
+    ['Claude Sonnet 5.5','Anthropic','u',823.81],
+    ['Gemini 3.8 Flash','Google','u',791.10],
+    ['DeepSeek-V4.1-Flash-1017','DeepSeek','c',746.17],
+    ['Kimi K3','Moonshot AI','c',740.11],
+    ['GLM-5.3-Flash','Zhipu AI','c',717.06],
+    ['GPT-6 Luna','OpenAI','u',684.97],
+    ['DeepSeek-V4-Pro-0813','DeepSeek','c',661.36],
+  ];
+  document.getElementById('ladder').innerHTML = rows.map((r,i) =>
+    `<div class="row ${r[2]}"><div class="rk">${i+1}</div><div class="track"><div class="bar" style="width:${(r[3]/900.16*100).toFixed(2)}%"><span>${r[0]}<em>${r[1]}</em></span><span class="sc">${r[3].toFixed(2)}</span></div></div></div>`
+  ).join('');
+</script>
+</body>
+</html>
