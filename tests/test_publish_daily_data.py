@@ -312,6 +312,7 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertEqual((code, github.merged), (0, [7, 8]), log)
         for change in (dict(patch=patch + '\n+<script src="x.js"></script>'),
                        dict(patch=patch.replace('+<p>&copy; 2027', '+<p>hello &copy; 2027')),
+                       dict(patch=patch + '\n-<p>moved</p>\n context\n+<p>moved</p>'),
                        dict(patch=None), dict(status='renamed', previous_filename='old.html'),
                        dict(filename='404.html'), dict(filename='scripts/index.html')):
             code, github, log = self.run_publish(files=['models.json', dict(stamped, **change)])

@@ -315,9 +315,12 @@ def stamps_only(patch):
             line = stamp.sub(r'\g<1>\g<2>', line)
         return line
     lines = (patch or '').split('\n')
-    removed = [blank(line[1:]) for line in lines if line.startswith('-')]
-    added = [blank(line[1:]) for line in lines if line.startswith('+')]
-    return bool(removed) and removed == added
+    removed = [line[1:] for line in lines if line.startswith('-')]
+    added = [line[1:] for line in lines if line.startswith('+')]
+    # Each removed line is replaced by the same line with a new stamp. A line
+    # that is identical on both sides was moved, which is not a stamp change.
+    return (bool(removed) and len(removed) == len(added)
+            and all(old != new and blank(old) == blank(new) for old, new in zip(removed, added)))
 
 
 @preconditions(repo='nonempty', pr='positive_int')
