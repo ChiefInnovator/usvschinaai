@@ -24,6 +24,9 @@
       {
         "rule": "overused-font",
         "value": "inter",
+        "files": [
+          "docs/slide/usvschina-ai-slide.html"
+        ],
         "createdAt": "2026-12-01T05:31:06.592Z",
         "reason": "Claude decided: Inter is the site's own typeface (index.html body font), so the slide matches the brand"
       }
