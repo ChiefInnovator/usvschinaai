@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scoringRevision": "bbab35b41bf3f30f6e28d3ac2c17e46091ada4d1b4c14175f9e2257d972791f8",
-  "generationId": "7fbfd433b37b0fc882d3d0db845b2e7332223dd61c6241876c0d25e3335abbe1",
-  "catalogFingerprint": "d6ccb8db6931d4ea501e24a3fc452d846296fd7160a2c9f7c651fa650e6d63f3",
+  "generationId": "d741ca40a7c957de8a2fca47c893b855f84c975e1f756ea26aaf1c127a4abbdf",
+  "catalogFingerprint": "f45b4c8d0f05270ba7f87000a0cc4301d15606a523d19891c8331959a1556866",
   "metadata": {
     "title": "US vs CHINA AI",
     "footerText": "Avg IQ: seventeen configured benchmark weights; missing results count as zero. Source: llm-stats and verified benchmark evidence.",
@@ -171,7 +171,7 @@
     }
   ],
   "current": {
-    "timestamp": "2026-12-01T03:39:44+00:00",
+    "timestamp": "2026-12-02T03:37:50+00:00",
     "scoring": {
       "version": 4,
       "avgIqWeights": {
@@ -315,9 +315,9 @@
           "profileId": "b0fbbda9dfdb63655314",
           "coverage": "7/17",
           "value": 1.69,
+          "unified": 900.16,
           "provisional": false,
-          "avgIq": 80.92,
-          "unified": 900.16
+          "avgIq": 80.92
         },
         {
           "model": "Gemini 4 Argon",
@@ -341,9 +341,9 @@
           "profileId": "99b99a43627696578d62",
           "coverage": "9/17",
           "value": 6.72,
+          "unified": 897.26,
           "provisional": false,
-          "avgIq": 80.61,
-          "unified": 897.26
+          "avgIq": 80.61
         },
         {
           "model": "Claude Opus 5.5",
@@ -367,9 +367,9 @@
           "profileId": "16fafe8522df4fab32c0",
           "coverage": "9/17",
           "value": 3.3,
+          "unified": 860.83,
           "provisional": false,
-          "avgIq": 79.25,
-          "unified": 860.83
+          "avgIq": 79.25
         },
         {
           "model": "Claude Sonnet 5.5",
@@ -393,9 +393,9 @@
           "profileId": "b8b03e694e8bafb8353a",
           "coverage": "8/17",
           "value": 6.47,
+          "unified": 823.81,
           "provisional": false,
-          "avgIq": 77.63,
-          "unified": 823.81
+          "avgIq": 77.63
         },
         {
           "model": "Gemini 3.8 Flash",
@@ -408,20 +408,20 @@
           "Country": "🇺🇸",
           "Context": "1.0M",
           "Output$/M": "3.75",
-          "Speed": "25c/s",
+          "Speed": "19c/s",
           "License": "Closed",
           "Parameters(B)": "-",
-          "Latency": "14.0s",
+          "Latency": "17.4s",
           "KnowledgeCutoff": "Mar. 2026",
           "Multimodal": "Yes",
           "Input$/M": "0.75",
           "modelId": "e43da5e7a8e3d9626107",
-          "profileId": "20c7c19e3d257868d7e7",
+          "profileId": "4f51340fc8f225a4d980",
           "coverage": "12/17",
           "value": 16.87,
+          "unified": 791.1,
           "provisional": false,
-          "avgIq": 75.92,
-          "unified": 791.1
+          "avgIq": 75.92
         },
         {
           "model": "GPT-6 Luna",
@@ -432,18 +432,18 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Country": "🇺🇸",
-          "Multimodal": "Yes",
-          "Model": "GPT-6 Luna",
           "Context": "1.1M",
+          "Country": "🇺🇸",
           "KnowledgeCutoff": "May 2026",
+          "Model": "GPT-6 Luna",
+          "Multimodal": "Yes",
           "modelId": "822c760d6aa27b46cc0b",
           "profileId": "c462fc8255ec2f189c92",
           "coverage": "9/17",
           "value": 113.47,
+          "unified": 684.97,
           "provisional": false,
-          "avgIq": 68.08,
-          "unified": 684.97
+          "avgIq": 68.08
         },
         {
           "model": "GPT-5.5 Pro",
@@ -456,16 +456,16 @@
           "Output$/M": "—",
           "License": "Closed",
           "Country": "🇺🇸",
-          "Multimodal": "Yes",
-          "Model": "GPT-5.5 Pro",
           "KnowledgeCutoff": "Dec. 2025",
+          "Model": "GPT-5.5 Pro",
+          "Multimodal": "Yes",
           "modelId": "1fbd36e112c0244fe56a",
           "profileId": "5823d2bbfb6ba0a59e75",
           "coverage": "5/17",
           "value": 0.0,
+          "unified": 549.62,
           "provisional": false,
-          "avgIq": 66.64,
-          "unified": 549.62
+          "avgIq": 66.64
         },
         {
           "model": "GPT-6.2 Astra",
@@ -489,9 +489,9 @@
           "profileId": "6fbafb2a656ea90109a0",
           "coverage": "6/17",
           "value": 1.38,
+          "unified": 544.96,
           "provisional": false,
-          "avgIq": 66.45,
-          "unified": 544.96
+          "avgIq": 66.45
         },
         {
           "model": "Gemini 4 Carbon",
@@ -515,9 +515,9 @@
           "profileId": "8952f0a552d262f2757a",
           "coverage": "6/17",
           "value": 5.44,
+          "unified": 519.08,
           "provisional": false,
-          "avgIq": 65.25,
-          "unified": 519.08
+          "avgIq": 65.25
         },
         {
           "model": "Inkling 2 Small",
@@ -541,9 +541,9 @@
           "profileId": "8bfb1968c1134058d378",
           "coverage": "9/17",
           "value": 47.94,
+          "unified": 485.07,
           "provisional": false,
-          "avgIq": 62.32,
-          "unified": 485.07
+          "avgIq": 62.32
         }
       ],
       "CN": [
@@ -558,20 +558,20 @@
           "Country": "🇨🇳",
           "Context": "1.0M",
           "Output$/M": "0.5",
-          "Speed": "19c/s",
+          "Speed": "31c/s",
           "License": "Open",
           "Parameters(B)": "320",
-          "Latency": "6.4s",
+          "Latency": "3.5s",
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "0.15",
           "modelId": "27c9865821933f9dafd1",
-          "profileId": "7c43305672fa799df219",
+          "profileId": "602fecc333deca1ced04",
           "coverage": "17/17",
           "value": 109.82,
+          "unified": 762.82,
           "provisional": false,
-          "avgIq": 71.39,
-          "unified": 762.82
+          "avgIq": 71.39
         },
         {
           "model": "DeepSeek-V4.1-Flash-1017",
@@ -595,9 +595,9 @@
           "profileId": "68b0ab211dd098f34866",
           "coverage": "10/17",
           "value": 48.62,
+          "unified": 746.17,
           "provisional": false,
-          "avgIq": 72.93,
-          "unified": 746.17
+          "avgIq": 72.93
         },
         {
           "model": "Kimi K3",
@@ -621,9 +621,9 @@
           "profileId": "678cdfc0653f6056e075",
           "coverage": "17/17",
           "value": 4.34,
+          "unified": 740.11,
           "provisional": false,
-          "avgIq": 74.3,
-          "unified": 740.11
+          "avgIq": 74.3
         },
         {
           "model": "DeepSeek-V4-Pro-0813",
@@ -647,9 +647,9 @@
           "profileId": "a61a1b6a35d84a21c6ba",
           "coverage": "14/17",
           "value": 18.1,
+          "unified": 661.36,
           "provisional": false,
-          "avgIq": 70.59,
-          "unified": 661.36
+          "avgIq": 70.59
         },
         {
           "model": "Qwen4-Max",
@@ -673,9 +673,9 @@
           "profileId": "2243d581d66d0a139c0c",
           "coverage": "6/17",
           "value": 10.18,
+          "unified": 420.93,
           "provisional": false,
-          "avgIq": 61.08,
-          "unified": 420.93
+          "avgIq": 61.08
         },
         {
           "model": "GLM-5.3",
@@ -699,9 +699,9 @@
           "profileId": "545915ab73ce3c75f2c4",
           "coverage": "12/17",
           "value": 11.71,
+          "unified": 417.42,
           "provisional": false,
-          "avgIq": 60.88,
-          "unified": 417.42
+          "avgIq": 60.88
         },
         {
           "model": "DeepSeek-V4-Pro-Max",
@@ -725,9 +725,9 @@
           "profileId": "1a73d20d9bbed839c9ed",
           "coverage": "12/17",
           "value": 14.83,
+          "unified": 346.06,
           "provisional": false,
-          "avgIq": 57.85,
-          "unified": 346.06
+          "avgIq": 57.85
         },
         {
           "model": "Qwen3.8-27B",
@@ -751,9 +751,9 @@
           "profileId": "174b8a6ef33c99241f47",
           "coverage": "12/17",
           "value": 14.68,
+          "unified": 150.92,
           "provisional": false,
-          "avgIq": 49.91,
-          "unified": 150.92
+          "avgIq": 49.91
         },
         {
           "model": "Seed 2.1 Pro",
@@ -777,9 +777,9 @@
           "profileId": "82583a90551e55a2223c",
           "coverage": "10/17",
           "value": 0.0,
+          "unified": 139.06,
           "provisional": false,
-          "avgIq": 49.91,
-          "unified": 139.06
+          "avgIq": 49.91
         },
         {
           "model": "Qwen3.8 Flash",
@@ -803,14 +803,32 @@
           "profileId": "3ffa90ff3c9022e65417",
           "coverage": "9/17",
           "value": 71.35,
+          "unified": 62.42,
           "provisional": false,
-          "avgIq": 44.24,
-          "unified": 62.42
+          "avgIq": 44.24
         }
       ]
     }
   },
   "history": [
+    {
+      "timestamp": "2026-12-02T03:37:50+00:00",
+      "scoringRevision": "bbab35b41bf3f30f6e28d3ac2c17e46091ada4d1b4c14175f9e2257d972791f8",
+      "scores": {
+        "US": {
+          "total": 4958.13,
+          "count": 6,
+          "avgIq": 77.06833333333333,
+          "avgValue": 24.753333333333334
+        },
+        "CN": {
+          "total": 2910.46,
+          "count": 4,
+          "avgIq": 72.30250000000001,
+          "avgValue": 45.22
+        }
+      }
+    },
     {
       "timestamp": "2026-12-01T03:39:44+00:00",
       "scoringRevision": "bbab35b41bf3f30f6e28d3ac2c17e46091ada4d1b4c14175f9e2257d972791f8",

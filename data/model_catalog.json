@@ -39147,6 +39147,25 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "0.15"
+        },
+        "602fecc333deca1ced04": {
+          "model": "GLM-5.3-Flash",
+          "organization": "Zhipu AI",
+          "link": "https://llm-stats.com/models/glm-5.3-flash",
+          "origin": "CN",
+          "description": "GLM-5.3-Flash by Zhipu AI — released Aug 26, 2026; $0.150/M input, $0.030/M cached input, $0.500/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-08-26",
+          "Model": "GLM-5.3-Flash",
+          "Country": "🇨🇳",
+          "Context": "1.0M",
+          "Output$/M": "0.5",
+          "Speed": "31c/s",
+          "License": "Open",
+          "Parameters(B)": "320",
+          "Latency": "3.5s",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.15"
         }
       },
       "benchmarks": {
@@ -104153,9 +104172,9 @@
           "Output$/M": "—",
           "License": "Closed",
           "Country": "🇺🇸",
-          "Multimodal": "Yes",
+          "KnowledgeCutoff": "Dec. 2025",
           "Model": "GPT-5.5 Pro",
-          "KnowledgeCutoff": "Dec. 2025"
+          "Multimodal": "Yes"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106273,11 +106292,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Country": "🇺🇸",
-          "Multimodal": "Yes",
-          "Model": "GPT-6 Luna",
           "Context": "1.1M",
-          "KnowledgeCutoff": "May 2026"
+          "Country": "🇺🇸",
+          "KnowledgeCutoff": "May 2026",
+          "Model": "GPT-6 Luna",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -106531,6 +106550,20 @@
             "confidence": "medium",
             "modelAvailableFrom": "2026-09-25",
             "notes": "AA record gpt-6-luna-xhigh; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          },
+          "e1a1028e1f4f1229": {
+            "benchmark": "MMMU-Pro",
+            "score": 79.7,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/gpt-6-luna",
+            "availableFrom": "2026-12-02",
+            "retrievedAt": "2026-12-02",
+            "configuration": "Artificial Analysis independent evaluation of GPT-6 Luna (Max).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-09-25",
+            "notes": "AA record gpt-6-luna; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
           }
         },
         "terminal-bench-4.0": {
@@ -123786,6 +123819,20 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-11-13"
+          },
+          "f739ca0409d48f45": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 30.3,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/ernie-5-5-flash",
+            "availableFrom": "2026-12-02",
+            "retrievedAt": "2026-12-02",
+            "configuration": "Artificial Analysis independent evaluation of ERNIE 5.5 Flash Preview.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-02",
+            "notes": "AA record ernie-5-5-flash; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
           }
         },
         "browsecomp": {
@@ -123887,6 +123934,20 @@
             "confidence": "high",
             "modelAvailableFrom": "2026-11-15",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          },
+          "1b23a2434d1e222d": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 40.9,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/muse-ember",
+            "availableFrom": "2026-12-02",
+            "retrievedAt": "2026-12-02",
+            "configuration": "Artificial Analysis independent evaluation of Muse Ember (Max).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-02",
+            "notes": "AA record muse-ember; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
           }
         }
       }
@@ -123923,6 +123984,20 @@
             "confidence": "high",
             "modelAvailableFrom": "2026-11-17",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          },
+          "4ef6ffc2a8a18ebb": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 53.5,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/gemini-4-hydrogen",
+            "availableFrom": "2026-12-02",
+            "retrievedAt": "2026-12-02",
+            "configuration": "Artificial Analysis independent evaluation of Gemini 4 Hydrogen (Xhigh).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-02",
+            "notes": "AA record gemini-4-hydrogen; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
           }
         },
         "agents-last-exam": {
@@ -124105,6 +124180,20 @@
             "confidence": "high",
             "modelAvailableFrom": "2026-11-17",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          },
+          "2808e2193477db4c": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 48.5,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/qwen4-max",
+            "availableFrom": "2026-12-02",
+            "retrievedAt": "2026-12-02",
+            "configuration": "Artificial Analysis independent evaluation of Qwen4 Max.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-11-24",
+            "notes": "AA record qwen4-max; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
           }
         },
         "humanitys-last-exam": {
@@ -124815,6 +124904,23 @@
             "confidence": "medium",
             "modelAvailableFrom": "2026-11-27",
             "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row inkling-2-mini_xhigh."
+          }
+        },
+        "frontiermath-1-3-v2": {
+          "3560cbfbb5b75660": {
+            "benchmark": "FrontierMath — Tiers 1–3 v2",
+            "score": 41.1,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-02",
+            "retrievedAt": "2026-12-02",
+            "configuration": "Epoch AI evaluation of inkling-2-mini_xhigh; evaluation started 2026-12-01",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-12",
+            "modelAvailableFrom": "2026-12-02",
+            "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row inkling-2-mini_xhigh."
           }
         }
       }
