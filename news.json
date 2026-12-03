@@ -1,6 +1,42 @@
 {
-  "lastUpdated": "2026-12-02T03:38:54.377546+00:00",
+  "lastUpdated": "2026-12-03T03:47:33.408205+00:00",
   "items": [
+    {
+      "id": "3206fc9ad54332d9",
+      "headline": "Jensen Huang says the U.S. can lead the AI race by selling advanced chips to China. Not everyone agrees",
+      "url": "https://www.fastcompany.com/91651527/jensen-huang-says-u-s-can-lead-ai-race-selling-advanced-chips-china-not-everyone-agrees",
+      "source": "Fast Company",
+      "country": "Both",
+      "publishedAt": "2026-12-02 15:25:43",
+      "relevanceScore": 0.71
+    },
+    {
+      "id": "dfffda26e0b1763a",
+      "headline": "Nvidia CEO Jensen Huang acknowledges AI chips have been diverted to China",
+      "url": "https://finance.yahoo.com/markets/stocks/live/nvidia-ceo-jensen-huang-testifies-as-companys-gtc-event-kicks-off-in-dc-143529681.html",
+      "source": "Yahoo! News",
+      "country": "CN",
+      "publishedAt": "2026-12-02 15:13:41",
+      "relevanceScore": 0.48
+    },
+    {
+      "id": "775cb3766e2a6812",
+      "headline": "AI U-Turn: Jensen Huang Admits that Nvidia Chips Have Been Smuggled into China",
+      "url": "https://www.breitbart.com/tech/2026/12/02/jensen-huang-admits-that-nvidia-chips-have-been-smuggled-into-china/",
+      "source": "Brietbart",
+      "country": "CN",
+      "publishedAt": "2026-12-02 15:02:37",
+      "relevanceScore": 0.32
+    },
+    {
+      "id": "5c67ae4d9b1ad1e0",
+      "headline": "Nvidia CEO Jensen Huang Admits Some AI Chips Reached China During Congressional Testimony",
+      "url": "https://www.hrnww.com/?p=34819",
+      "source": "Human Rights News Worldwide Hrnw News Agency",
+      "country": "CN",
+      "publishedAt": "2026-12-02 14:45:44",
+      "relevanceScore": 0.32
+    },
     {
       "id": "69fd3e1a711b1c0c",
       "headline": "Megaspeed reportedly had over $13 billion in Nvidia contracts for export-restricted AI hardware, with some linked to...",
@@ -110,15 +146,6 @@
       "relevanceScore": 0.46
     },
     {
-      "id": "0346cfd25cde7fa0",
-      "headline": "Trump Backs Nvidia CEO Jensen Huang’s Return Amid Concerns Over China’s Access to US AI Technology",
-      "url": "https://www.hrnww.com/?p=34289",
-      "source": "Human Rights News Worldwide Hrnw News Agency",
-      "country": "Both",
-      "publishedAt": "2026-11-25 14:51:05",
-      "relevanceScore": 0.24
-    },
-    {
       "id": "6843fd6a404f16da",
       "headline": "Alice Huang Has Links to Nvidia Chips Smuggling Underworld: Report",
       "url": "https://www.benzinga.com/news/26/11/63517174/alice-huang-has-links-to-nvidia-chips-smuggling-underworld-report",
@@ -153,33 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-11-20 15:04:53",
       "relevanceScore": 0.32
-    },
-    {
-      "id": "396dcf3fd83dae97",
-      "headline": "Anthropic IPO triggers AI selloff — washout or deeper unwind?",
-      "url": "https://www.investing.com/news/stock-market-news/anthropic-ipo-triggers-ai-selloff--washout-or-deeper-unwind-93CH-5041498",
-      "source": "Investing Us",
-      "country": "US",
-      "publishedAt": "2026-11-20 12:14:49",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "4a923f829b327a76",
-      "headline": "US AI Chip Curbs Hit China Tech Stocks, Push Self-Reliance Drive",
-      "url": "https://www.analyticsinsight.net/news/us-ai-chip-curbs-hit-china-tech-stocks-push-self-reliance-drive",
-      "source": "Analytics And Insight",
-      "country": "CN",
-      "publishedAt": "2026-11-20 12:00:00",
-      "relevanceScore": 0.23
-    },
-    {
-      "id": "7e62e7de9e417dfd",
-      "headline": "Anthropic IPO, Nvidia Scandal Confirm AI's Future Is Not China",
-      "url": "http://www.thelowdownblog.com/2026/11/anthropic-ipo-nvidia-scandal-confirm.html",
-      "source": "The Lowdown Blog",
-      "country": "Both",
-      "publishedAt": "2026-11-19 15:19:32",
-      "relevanceScore": 0.46
     }
   ]
 }

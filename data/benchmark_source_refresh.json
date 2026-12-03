@@ -1,9 +1,9 @@
 {
-  "retrievedAt": "2026-12-02",
-  "modelsChecked": 315,
-  "sourcesChecked": 325,
-  "findings": 1558,
-  "accepted": 6,
+  "retrievedAt": "2026-12-03",
+  "modelsChecked": 317,
+  "sourcesChecked": 327,
+  "findings": 1561,
+  "accepted": 3,
   "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
@@ -355,8 +355,8 @@
     {
       "source": "vals:terminal-bench-4",
       "component": "terminal-bench-4.0",
-      "rows": 70,
-      "matched": 56,
+      "rows": 71,
+      "matched": 57,
       "unmatched": [
         "google/cobalt-c-high-1p00",
         "openai/gpt-6-sol",
@@ -380,69 +380,69 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "artificial-analysis": {
       "status": "ok",
       "findings": 30,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "epoch": {
       "status": "ok",
       "findings": 210,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 955,
+      "findings": 957,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02",
-      "pages": 315,
+      "lastOk": "2026-12-03",
+      "pages": 317,
       "failedPages": 0
     },
     "toolathlon": {
       "status": "ok",
       "findings": 42,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "vals:gpqa": {
       "status": "ok",
       "findings": 49,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "vals:lcb": {
       "status": "ok",
       "findings": 51,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "vals:mmlu_pro": {
       "status": "ok",
       "findings": 49,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "vals:swebench": {
       "status": "ok",
       "findings": 46,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
-      "findings": 56,
+      "findings": 57,
       "since": "2026-11-11",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-03"
     }
   }
 }
