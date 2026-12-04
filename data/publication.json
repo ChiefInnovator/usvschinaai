@@ -1,20 +1,20 @@
 {
   "schemaVersion": 1,
-  "generationId": "3163e7a8c4bdffe98dbf435b7f2260c3c36b8f2554b38c83ab2e868796445f48",
+  "generationId": "77d1f0449d1b95d19800ce93320d1c9ebf7ce0243cc1f8180729a0905b3c5194",
   "scoringRevision": "bbab35b41bf3f30f6e28d3ac2c17e46091ada4d1b4c14175f9e2257d972791f8",
   "artifacts": {
-    "current.json": "5355213887a36c5285df7666b2fe4f3f23fa9af255555fcf623da5d3d95ebd86",
+    "current.json": "5077d95213c19afa4bda9b4ee54eec79a0c5c52912fafb7830e87e811877e283",
     "data/core_benchmarks.json": "77da5b02e0e542e34bb1f65ac0562402dc0cb35c188cf6de66860b1d50de2a17",
-    "data/historical_benchmark_gaps.json": "fffe2468cdeb53ecdd1d688f8c9082defc56ae8c45627103f12d3d5b8831dfe5",
-    "data/model_catalog.json": "e4a705d28731deb2ab15046697a5b4e85c5fe7827edee701f03e30bb0489b2bb",
+    "data/historical_benchmark_gaps.json": "d9340c44c1ede8b29ebd31546ad6d9812b2460317f76da0d03e0015daa41ecdf",
+    "data/model_catalog.json": "ef57f6dfc9f927de6ad1b396e9b34e475e29c4938150e0f348ffa5c55ee59260",
     "data/scoring_revision.json": "e7306c38d2e00caeeb4d3d63d774011370a4fcd2758970535c18edebd014b1ec",
-    "data/site_summary.json": "88749fe45e42c4e579859a41bb1fb58a1920c2ec70b9615ad55d4e39f03a9b45",
+    "data/site_summary.json": "64db481156f2ca66f835197fd632b257b7be9345c520f1237969458a6957a530",
     "data/social_caption_cache.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-    "ig-image.png": "0d4a2c8b339ddf3c9e4a5bec17f1ca8e16fbad7a1baf8f1c1c3a4b3849558bb5",
-    "models.json": "a215b18a6f4b88e4040dc3331cf3a6a2a667907c51baf493cec629d446fe505e",
-    "og-image.png": "9b1680131de1ee3dd5fc364e7085ed242f19eabbd8f8f448dc667dba945ec748",
-    "social/2026-12-03-1-price_vs_power-newsprint.png": "f7c29df2a90dcc2b63792f1b2ca4323463372bee50948228b0b7ea7359c34c65",
-    "social/2026-12-03-2-leaderboard-newsprint.png": "a7ce1eed9a477074118060c9e244d2ed1b31c352d247e9655e025db2018d4d60",
-    "social/plan.json": "d1ac9b765a35c42fd92700b50276648b85f647dcec82ba78e14c87863ba6c7d3"
+    "ig-image.png": "34e3f083c6d12c61a88bebea30366c20fbe74c3b767a5748c3c023dbc1a55371",
+    "models.json": "413d33601ded97c6b030a428021b7d4d89a8f93b1a034cefb23b11a6c3288f9f",
+    "og-image.png": "cfaade358501f7de7596c0ac8a9ce00f16cbe7bedde13a5939b20536dcc251ae",
+    "social/2026-12-04-1-price_vs_power-newsprint.png": "418c78dff2d92ae13206745af5ed4623e6f6a5d9ce2823d5b0e571d9ec654723",
+    "social/2026-12-04-2-leaderboard-newsprint.png": "fb9e839a3ddd2d7146865e855eb3318900d900d6aad5d370fa3f04d503e85487",
+    "social/plan.json": "8c0e45a4e158644820f6c021d89ffd21b3570508051fb0e8d11be3c6ff6b7a0f"
   }
 }

@@ -1,10 +1,27 @@
 {
-  "retrievedAt": "2026-12-03",
+  "retrievedAt": "2026-12-04",
   "modelsChecked": 317,
   "sourcesChecked": 327,
-  "findings": 1561,
-  "accepted": 3,
-  "failures": [],
+  "findings": 1547,
+  "accepted": 1,
+  "failures": [
+    {
+      "source": "llm-stats:Claude Opus 4.5",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "llm-stats:GPT-5.1 Medium",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "llm-stats:Gemini 2.5 Pro",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "source": "llm-stats:DeepSeek-V3.2-Speciale",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
   "skippedConfigurations": [],
   "rejected": [],
   "leaderboardCoverage": [
@@ -355,10 +372,11 @@
     {
       "source": "vals:terminal-bench-4",
       "component": "terminal-bench-4.0",
-      "rows": 71,
+      "rows": 72,
       "matched": 57,
       "unmatched": [
         "google/cobalt-c-high-1p00",
+        "minimax/MiniMax-M4",
         "openai/gpt-6-sol",
         "tencent/hy4",
         "alibaba/qwen3.8-max-internal",
@@ -380,69 +398,70 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "artificial-analysis": {
       "status": "ok",
-      "findings": 30,
+      "findings": 27,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "epoch": {
       "status": "ok",
-      "findings": 210,
+      "findings": 211,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 957,
+      "findings": 945,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03",
+      "lastOk": "2026-12-04",
       "pages": 317,
-      "failedPages": 0
+      "failedPages": 4,
+      "error": "HTTP Error 403: Forbidden"
     },
     "toolathlon": {
       "status": "ok",
       "findings": 42,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "vals:gpqa": {
       "status": "ok",
       "findings": 49,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "vals:lcb": {
       "status": "ok",
       "findings": 51,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "vals:mmlu_pro": {
       "status": "ok",
       "findings": 49,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "vals:swebench": {
       "status": "ok",
       "findings": 46,
       "since": "2026-11-10",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
       "findings": 57,
       "since": "2026-11-11",
-      "lastOk": "2026-12-03"
+      "lastOk": "2026-12-04"
     }
   }
 }
