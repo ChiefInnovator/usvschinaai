@@ -71,6 +71,16 @@ class AlreadyPostedTodayTests(unittest.TestCase):
         self._with({"data": []})
         self.assertIsNone(pti.already_posted_today("t", "u", now=NOW))
 
+    def test_posted_since_compares_the_newest_post_with_the_date(self):
+        self._with({"data": [{"id": "1", "timestamp": "2026-09-03T10:07:00+0000"}]})
+        self.assertEqual(pti.posted_since("2026-09-03", "t", "u"), "2026-09-03T10:07:00+0000")
+        self.assertEqual(pti.posted_since("2026-09-01", "t", "u"), "2026-09-03T10:07:00+0000")
+        self.assertIsNone(pti.posted_since("2026-09-04", "t", "u"))
+        self._with({"data": []})
+        self.assertIsNone(pti.posted_since("2026-09-04", "t", "u"))
+        self._with({}, status=500)
+        self.assertTrue(pti.posted_since("2026-09-04", "t", "u").startswith("UNKNOWN"))
+
     def test_api_failure_fails_closed(self):
         """A missed post is recoverable; a duplicate is not."""
         self._with({}, status=500)
@@ -258,9 +268,12 @@ class PlanTests(unittest.TestCase):
             self.assertIsNone(pti.load_plan(Path(d) / "plan.json", now))
             self.assertIsNone(pti.load_plan(Path(d) / "missing.json", now))
 
-    def _run_main(self, plan, env, wait_ok=True):
+    def _run_main(self, plan, env, wait_ok=True, posted_since=None):
         import os
         calls = []
+        self.addCleanup(setattr, pti, "posted_since", pti.posted_since)
+        pti.posted_since = lambda since, *a: (self.asked.append(since), posted_since)[1]
+        self.asked = []
         for name in ("load_plan", "already_posted_today", "snapshot_is_today", "wait_for_urls",
                      "post_carousel", "post_to_instagram", "load_caption_data", "build_caption",
                      "require_comment_permission", "repair_recent_comments"):
@@ -297,6 +310,28 @@ class PlanTests(unittest.TestCase):
         self.assertEqual((kind, slides), ("carousel", self._plan()["urls"]))
         self.assertTrue(caption.startswith("Hook"))
         self.assertIn("@richcrane", caption)
+
+    def test_unchanged_scores_already_posted_are_not_posted_again(self):
+        plan = self._plan(unchanged_since="2026-09-03")
+        self.assertEqual(self._run_main(plan, {}, posted_since="2026-09-03T10:07:00+0000"), [])
+        self.assertEqual(self.asked, ["2026-09-03"])
+
+    def test_unchanged_scores_that_never_went_out_are_posted(self):
+        calls = self._run_main(self._plan(unchanged_since="2026-09-03"), {}, posted_since=None)
+        self.assertEqual(calls[0][0], "carousel")
+
+    def test_unchanged_scores_fail_closed_when_instagram_cannot_be_asked(self):
+        with self.assertRaises(RuntimeError):
+            self._run_main(self._plan(unchanged_since="2026-09-03"), {}, posted_since="UNKNOWN (boom)")
+
+    def test_changed_scores_post_without_asking(self):
+        self.assertEqual(len(self._run_main(self._plan(), {}, posted_since="2026-09-04T10:07:00+0000")), 1)
+        self.assertEqual(self.asked, [])
+
+    def test_force_bypasses_the_unchanged_guard(self):
+        calls = self._run_main(self._plan(unchanged_since="2026-09-03"), {"IG_FORCE": "1"},
+                               posted_since="2026-09-03T10:07:00+0000")
+        self.assertEqual(len(calls), 1)
 
     def test_no_plan_posts_nothing(self):
         self.assertEqual(self._run_main(None, {}), [])

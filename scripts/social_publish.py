@@ -64,8 +64,9 @@ def prune(out_dir: Path, keep_date: str) -> List[str]:
 @preconditions(plan='mapping')
 def history_record(plan: Dict[str, Any]) -> Dict[str, Any]:
     rec = {k: plan[k] for k in ("date", "timestamp", "format", "palette")}
-    if plan.get("benchmark"):
-        rec["benchmark"] = plan["benchmark"]
+    for k in ("benchmark", "scores"):
+        if plan.get(k):
+            rec[k] = plan[k]
     return rec
 
 
@@ -94,8 +95,10 @@ def publish(data: Dict[str, Any], out_dir: Path = SOCIAL_DIR, api_key: Optional[
         "format": fmt, "palette": palette, "weight": plan["weight"],
         "slides": names, "urls": [f"{SITE}/social/{n}" for n in names],
         "caption": render_caption(cap), "caption_source": cap.get("_source", ""),
-        "generated_at": today.isoformat(),
+        "generated_at": today.isoformat(), "scores": plan["scores"],
     }
+    if plan["unchanged_since"]:
+        record["unchanged_since"] = plan["unchanged_since"]   # post_to_instagram.py skips the day
     if fmt == "benchmark_day" and charts.get("benchmark"):
         record["benchmark"] = charts["benchmark"]
     removed = prune(out_dir, facts["date"])
@@ -113,7 +116,9 @@ def main() -> int:
 
     data = load_data(args.models_json)
     record, removed = publish(data, out_dir)
-    if out_dir == SOCIAL_DIR.resolve():
+    if record.get("unchanged_since"):
+        print(f"[social] scores unchanged since {record['unchanged_since']}: history not recorded")
+    elif out_dir == SOCIAL_DIR.resolve():
         append_history(history_record(record))
     else:
         print("[social] rehearsal: history not recorded")

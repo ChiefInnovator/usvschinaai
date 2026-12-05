@@ -227,7 +227,7 @@ def refresh_images(data):
     """Regenerate existing image exports without editing templates or publishing."""
     from generate_og_image import (load_scores, load_top10_models, load_news_items,
                                    build_html, build_ig_html, screenshot_html, compress_png)
-    from social_formats import plan_today, build_chart_facts
+    from social_formats import plan_today, build_chart_facts, read_history, write_history, prior_posts
     from social_caption import fallback_caption, render_caption
     from social_render import fill, render_png
     from social_publish import slides_for, slide_filename, SITE
@@ -239,9 +239,13 @@ def refresh_images(data):
                     ROOT / 'ig-image.png', 1080, 1350)
     compress_png(ROOT / 'ig-image.png')
     when = datetime.fromisoformat(data['history'][0]['timestamp'])
-    plan = plan_today(data, today=when)
+    # The rotation only works if each day's post is recorded: without the
+    # record every day planned against the same stale history and repeated.
+    history = read_history()
+    plan = plan_today(data, history, today=when)
     facts = plan['facts']
-    charts = build_chart_facts(data, today=when)
+    prior = prior_posts(history, facts['date'])
+    charts = build_chart_facts(data, [h['benchmark'] for h in prior if h.get('benchmark')], today=when)
     path = ROOT / 'social/plan.json'
     previous = json.loads(path.read_text()) if path.exists() else {}
     names = []
@@ -254,6 +258,17 @@ def refresh_images(data):
                   urls=[f'{SITE}/social/{name}' for name in names],
                   caption=render_caption(fallback_caption(facts, plan['format'])),
                   caption_source='deterministic', generated_at=when.isoformat())
+    posted = {key: record[key] for key in ('date', 'timestamp', 'format', 'palette')}
+    if plan['format'] == 'benchmark_day' and charts.get('benchmark'):
+        posted['benchmark'] = charts['benchmark']
+    posted['scores'] = plan['scores']
+    if plan['unchanged_since']:
+        # Same scores as the previous post: post_to_instagram.py skips the day,
+        # and it stays out of the history so the rotation is not spent on it.
+        record['unchanged_since'] = plan['unchanged_since']
+        write_history(prior)
+    else:
+        write_history(prior + [posted])
     path.write_text(json.dumps(record, indent=2, ensure_ascii=False)+'\n')
     for name in previous.get('slides', []):
         if name not in names and Path(name).name == name:
