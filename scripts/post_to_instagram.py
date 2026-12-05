@@ -481,13 +481,8 @@ def posted_since(since, access_token, ig_user_id):
     """
     from datetime import datetime, timezone
     try:
-        resp = requests.get(
-            f"{GRAPH_API_BASE}/{ig_user_id}/media",
-            params={"fields": "id,timestamp", "limit": 1, "access_token": access_token},
-            timeout=30,
-        )
-        resp.raise_for_status()
-        items = resp.json().get("data", [])
+        items = graph_get(f"{ig_user_id}/media", access_token,
+                          {"fields": "id,timestamp", "limit": 1}).get("data", [])
         if not items:
             return None
         ts = items[0].get("timestamp")

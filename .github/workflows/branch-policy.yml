@@ -1,7 +1,12 @@
 name: Branch source policy
 
+# pull_request, not pull_request_target: GitHub blocks pull_request_target on
+# public repositories by default (enforced 2026-12-02), which left the required
+# status unposted and every merge blocked. A same-repository pull request still
+# gets a token that can post the status; a fork gets a read-only one, cannot
+# post it, and stays blocked.
 on:
-  pull_request_target:
+  pull_request:
     branches: [main, develop]
     types: [opened, synchronize, reopened, edited, ready_for_review]
 

@@ -80,7 +80,7 @@ def publish(data: Dict[str, Any], out_dir: Path = SOCIAL_DIR, api_key: Optional[
     history = read_history() if history is None else history
     plan = plan_today(data, history, today)
     fmt, palette, facts = plan["format"], plan["palette"], plan["facts"]
-    recent_b = [h.get("benchmark") for h in history if h.get("benchmark")]
+    recent_b = [h["benchmark"] for h in prior_posts(history, facts["date"]) if h.get("benchmark")]
     charts = build_chart_facts(data, recent_b, today)
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -119,6 +119,8 @@ def main() -> int:
     record, removed = publish(data, out_dir)
     if record.get("unchanged_since"):
         print(f"[social] scores unchanged since {record['unchanged_since']}: history not recorded")
+        if out_dir == SOCIAL_DIR.resolve():
+            write_history(prior_posts(read_history(), record["date"]))   # drop an earlier run's record
     elif out_dir == SOCIAL_DIR.resolve():
         # Replace the day's own record: a rerun must not leave two entries for one date.
         write_history(prior_posts(read_history(), record["date"]) + [history_record(record)])

@@ -26,6 +26,7 @@ NOW = datetime(2026, 9, 4, 12, 0, tzinfo=timezone.utc)
 class FakeResp:
     def __init__(self, payload, status=200):
         self._p, self.status_code = payload, status
+        self.ok, self.text = status < 400, json.dumps(payload)
     def raise_for_status(self):
         if self.status_code >= 400:
             raise RuntimeError(f"HTTP {self.status_code}")
