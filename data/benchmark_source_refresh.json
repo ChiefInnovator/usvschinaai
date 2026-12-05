@@ -1,9 +1,9 @@
 {
-  "retrievedAt": "2026-12-02",
-  "modelsChecked": 315,
-  "sourcesChecked": 325,
-  "findings": 1558,
-  "accepted": 6,
+  "retrievedAt": "2026-12-05",
+  "modelsChecked": 319,
+  "sourcesChecked": 329,
+  "findings": 1545,
+  "accepted": 8,
   "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
@@ -12,7 +12,7 @@
       "source": "vals:mmlu_pro",
       "component": "mmlu-pro",
       "rows": 138,
-      "matched": 49,
+      "matched": 48,
       "unmatched": [
         "google/gemini-3.1-pro-preview",
         "google/gemini-3-pro-preview",
@@ -43,6 +43,7 @@
         "fireworks/deepseek-v3p2-thinking",
         "openai/gpt-5.4-mini-2026-03-17",
         "alibaba/qwen3-max",
+        "minimax/MiniMax-M3",
         "alibaba/qwen3.5-flash",
         "google/gemini-2.5-pro-exp-03-25",
         "anthropic/claude-sonnet-4-20250514-thinking",
@@ -109,7 +110,7 @@
       "source": "vals:lcb",
       "component": "livecodebench-v6",
       "rows": 143,
-      "matched": 51,
+      "matched": 50,
       "unmatched": [
         "google/gemini-3.1-pro-preview",
         "google/gemini-3.6-flash",
@@ -136,6 +137,7 @@
         "alibaba/qwen3.5-flash",
         "grok/grok-4-0709",
         "openai/o4-mini-2025-04-16",
+        "minimax/MiniMax-M3",
         "zai/glm-5-thinking",
         "openai/gpt-5.4-mini-2026-03-17",
         "fireworks/deepseek-v3p2-thinking",
@@ -209,7 +211,7 @@
       "source": "vals:swebench",
       "component": "swe-bench-verified",
       "rows": 88,
-      "matched": 46,
+      "matched": 45,
       "unmatched": [
         "meta/muse_spark_1_2",
         "anthropic/claude-opus-4-8-claude-code",
@@ -225,6 +227,7 @@
         "openai/gpt-5.5-factory",
         "openai/gpt-5.2-2025-12-11",
         "google/gemini-3-flash-preview",
+        "minimax/MiniMax-M3",
         "openai/gpt-5.4-mini-2026-03-17",
         "alibaba/qwen3.6-max-preview",
         "grok/grok-4.20-0309-reasoning",
@@ -259,10 +262,11 @@
       "source": "vals:gpqa",
       "component": "gpqa-diamond",
       "rows": 138,
-      "matched": 49,
+      "matched": 48,
       "unmatched": [
         "google/gemini-3.1-pro-preview",
         "google/gemini-3.6-flash",
+        "minimax/MiniMax-M3",
         "google/gemini-3-pro-preview",
         "openai/gpt-5.2-2025-12-11",
         "openai/gpt-5.4-2026-03-05",
@@ -355,8 +359,8 @@
     {
       "source": "vals:terminal-bench-4",
       "component": "terminal-bench-4.0",
-      "rows": 70,
-      "matched": 56,
+      "rows": 72,
+      "matched": 57,
       "unmatched": [
         "google/cobalt-c-high-1p00",
         "openai/gpt-6-sol",
@@ -371,6 +375,7 @@
         "meta/muse_spark_1_2",
         "google/gemini-3.1-pro-preview",
         "openai/gpt-5.4-mini-2026-03-17",
+        "minimax/MiniMax-M3",
         "inception/mercury-2.5"
       ]
     }
@@ -380,69 +385,69 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "artificial-analysis": {
       "status": "ok",
-      "findings": 30,
+      "findings": 29,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "epoch": {
       "status": "ok",
       "findings": 210,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 955,
+      "findings": 947,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02",
-      "pages": 315,
+      "lastOk": "2026-12-05",
+      "pages": 319,
       "failedPages": 0
     },
     "toolathlon": {
       "status": "ok",
-      "findings": 42,
+      "findings": 41,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "vals:gpqa": {
       "status": "ok",
-      "findings": 49,
+      "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "vals:lcb": {
       "status": "ok",
-      "findings": 51,
+      "findings": 50,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "vals:mmlu_pro": {
       "status": "ok",
-      "findings": 49,
+      "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "vals:swebench": {
       "status": "ok",
-      "findings": 46,
+      "findings": 45,
       "since": "2026-11-10",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
-      "findings": 56,
+      "findings": 57,
       "since": "2026-11-11",
-      "lastOk": "2026-12-02"
+      "lastOk": "2026-12-05"
     }
   }
 }

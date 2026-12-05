@@ -64,7 +64,7 @@
   ],
   "history": [
     {
-      "timestamp": "2026-12-02T03:37:50+00:00",
+      "timestamp": "2026-12-05T03:31:36+00:00",
       "teams": {
         "US": [
           {
@@ -78,10 +78,10 @@
           },
           {
             "modelId": "a276059f28b67f49e058",
-            "profileId": "99b99a43627696578d62",
+            "profileId": "de5fecba2c9b620dab60",
             "avgIq": 80.61,
-            "value": 6.72,
-            "unified": 897.26,
+            "value": 3.36,
+            "unified": 894.26,
             "coverage": "9/17",
             "provisional": false
           },
@@ -105,7 +105,7 @@
           },
           {
             "modelId": "e43da5e7a8e3d9626107",
-            "profileId": "4f51340fc8f225a4d980",
+            "profileId": "e845aca69e6d31c77c45",
             "avgIq": 75.92,
             "value": 16.87,
             "unified": 791.1,
@@ -132,7 +132,7 @@
           },
           {
             "modelId": "9b51522f4194e58f3a09",
-            "profileId": "6fbafb2a656ea90109a0",
+            "profileId": "347dbbd92a186822301e",
             "avgIq": 66.45,
             "value": 1.38,
             "unified": 544.96,
@@ -141,10 +141,10 @@
           },
           {
             "modelId": "2695f11d72021d3a19e7",
-            "profileId": "8952f0a552d262f2757a",
+            "profileId": "30ea9c85d541beb784f9",
             "avgIq": 65.25,
-            "value": 5.44,
-            "unified": 519.08,
+            "value": 2.72,
+            "unified": 516.65,
             "coverage": "6/17",
             "provisional": false
           },
@@ -161,7 +161,7 @@
         "CN": [
           {
             "modelId": "27c9865821933f9dafd1",
-            "profileId": "602fecc333deca1ced04",
+            "profileId": "785378c156d9761c41d8",
             "avgIq": 71.39,
             "value": 109.82,
             "unified": 762.82,
@@ -205,15 +205,6 @@
             "provisional": false
           },
           {
-            "modelId": "8c1207eb630867042536",
-            "profileId": "545915ab73ce3c75f2c4",
-            "avgIq": 60.88,
-            "value": 11.71,
-            "unified": 417.42,
-            "coverage": "12/17",
-            "provisional": false
-          },
-          {
             "modelId": "088f3a563d79d06df736",
             "profileId": "1a73d20d9bbed839c9ed",
             "avgIq": 57.85,
@@ -247,6 +238,15 @@
             "value": 71.35,
             "unified": 62.42,
             "coverage": "9/17",
+            "provisional": false
+          },
+          {
+            "modelId": "00304d6b69ead9145b28",
+            "profileId": "9c8feb5c4af80e588fc2",
+            "avgIq": 46.38,
+            "value": 0.0,
+            "unified": 52.39,
+            "coverage": "11/17",
             "provisional": false
           }
         ]
