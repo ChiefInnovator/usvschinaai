@@ -1,20 +1,21 @@
 {
   "schemaVersion": 1,
-  "generationId": "d741ca40a7c957de8a2fca47c893b855f84c975e1f756ea26aaf1c127a4abbdf",
-  "scoringRevision": "bbab35b41bf3f30f6e28d3ac2c17e46091ada4d1b4c14175f9e2257d972791f8",
+  "generationId": "cf071f19860c9992d578233f0905d3bad00f90fa46fc72394a07a5960d8cff7f",
+  "scoringRevision": "4b21923e44d35720aa1b657dece003f494fd59eb256fc669182fbce5030d6ee9",
   "artifacts": {
-    "current.json": "3afacc16684d5b2d431ec9e41f475aeb913d9d7e84f3195ce0f74e57b04f4e4e",
+    "current.json": "d55fa29ebf08e4927b408d2f7a16a97d49e734d08560a904f972006d528349e7",
     "data/core_benchmarks.json": "77da5b02e0e542e34bb1f65ac0562402dc0cb35c188cf6de66860b1d50de2a17",
     "data/historical_benchmark_gaps.json": "f197ad6181f841c4c9ffe5c75ed4866a7a6c5210d64fb982fcc0230b513dda44",
     "data/model_catalog.json": "221f9e37d73a914bdcd472956d4d8ea9f148b1c3c36d09a56e341e0b1cdc2471",
-    "data/scoring_revision.json": "e7306c38d2e00caeeb4d3d63d774011370a4fcd2758970535c18edebd014b1ec",
-    "data/site_summary.json": "0bca83d27b10c5b72d80e260a990aa4f7418dba96029477b4066394a1338f24f",
+    "data/scoring_revision.json": "245c94459c86dd9c8e540b4a4b1c12c273fcc629d39aec797705005dc3ec5632",
+    "data/site_summary.json": "f24c4d1433e0edd4dd18b86daf6f3ea864126c127781b56c9b5757b79abb4e58",
     "data/social_caption_cache.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-    "ig-image.png": "b2153f170671bdedf41e8d2468fbb86d27d7d6797d44295fe081c75f3d660179",
-    "models.json": "aa33e640dbd2e5079b19855052f6ffd743317946cf717908d4b715dab914e5fb",
-    "og-image.png": "6bb3f152104f57c8814897738c05bde5363e07e0ac23d5374f70390942e386eb",
-    "social/2026-12-02-1-price_vs_power-newsprint.png": "86cf6c6fcc643df132e8239884823f26d5646cf01045eaeff2a61080d4a63335",
-    "social/2026-12-02-2-leaderboard-newsprint.png": "468723e5899081392e57396397d7a62cead2e2c77dc5368ceb052649c0d459bb",
-    "social/plan.json": "bd759698b1b31c80b60d32ee8f6881d01e78e4ac7bfda3f1d82009f4a414388c"
+    "data/social_history.jsonl": "5e9891240893b5c440ed34d29f4d455669926a2ba052b3ddba29d9fb09f4fa5e",
+    "ig-image.png": "ae3c82be4837e95f3e37a690284f4084b937ec0a678d6c5bba1561f53489aea1",
+    "models.json": "81c3b5dd4d5a034dd6151a503968ffa562b4888a502c34ef44a2b4144fcefe54",
+    "og-image.png": "09ed2705d454fa89ab99a5203c1f1ad8a83b7858c03b3744eec5a48cc367ca2f",
+    "social/2026-12-02-1-head_to_head-midnight.png": "123ed02a80f56ef27f759a5086633c00d2e680bd266d0f5f0320199972a3c44a",
+    "social/2026-12-02-2-leaderboard-midnight.png": "fc807f63ae7f0b9a92b63f97229ab869097839249880726331ba4b98b2765e92",
+    "social/plan.json": "6b937cc6de2cfa78e8ad37c8a18ad028f057b3b8920d81f5ea94e54d018bdf38"
   }
 }

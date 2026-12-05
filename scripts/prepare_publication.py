@@ -20,8 +20,9 @@ JOURNAL = '.publication-pending.json'
 MANIFEST = 'data/publication.json'
 JSON_OUTPUTS = (*SOURCE_PATHS, 'data/scoring_revision.json', 'data/historical_benchmark_gaps.json',
                 'data/site_summary.json', 'data/social_caption_cache.json', 'social/plan.json')
-FIXED_OUTPUTS = frozenset((*JSON_OUTPUTS, 'og-image.png', 'ig-image.png', MANIFEST))
-INPUTS = (*SOURCE_PATHS, 'news.json', 'data/social_history.jsonl', 'social/plan.json')
+SOCIAL_HISTORY = 'data/social_history.jsonl'
+FIXED_OUTPUTS = frozenset((*JSON_OUTPUTS, SOCIAL_HISTORY, 'og-image.png', 'ig-image.png', MANIFEST))
+INPUTS = (*SOURCE_PATHS, 'news.json', SOCIAL_HISTORY, 'social/plan.json')
 
 
 @preconditions(path='nonempty')
@@ -202,6 +203,9 @@ def build_staged(root, render_images):
     generation = generation_id(root, revision)
     plan = json.loads((root / 'social/plan.json').read_text())
     paths = set(JSON_OUTPUTS) | {'og-image.png', 'ig-image.png'} | {'social/'+name for name in plan['slides']}
+    if (root / SOCIAL_HISTORY).exists():
+        # Rendering records the day's post here; installing it is what lets tomorrow rotate.
+        paths.add(SOCIAL_HISTORY)
     manifest = {'schemaVersion': 1, 'generationId': generation, 'scoringRevision': revision,
                 'artifacts': {path: file_digest(root, path) for path in sorted(paths)}}
     from model_store import atomic_json

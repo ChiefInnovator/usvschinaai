@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The daily post must vary by story and by colour, driven by the data."""
+import json
 import sys
+import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
@@ -9,7 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
 from social_formats import (CHART_FORMATS, FORMAT_PALETTES, NO_REPEAT_DAYS, PALETTES, build_day_facts,
                             build_chart_facts, choose_benchmark, choose_format, choose_palette,
-                            detect_events, per_day_series, plan_today)
+                            detect_events, per_day_series, plan_today, prior_posts,
+                            read_history, score_signature, write_history)
 
 
 def row(model, origin, unified, iq=50.0, value=1.0, price_in=1.0):
@@ -205,6 +208,57 @@ class ChartFactsTests(unittest.TestCase):
 
 
 class PlanTests(unittest.TestCase):
+    NOW = datetime(2026, 9, 4, tzinfo=timezone.utc)
+
+    def _posted(self, plan, date):
+        return {"date": date, "format": plan["format"], "palette": plan["palette"], "scores": plan["scores"]}
+
+    def test_same_scores_as_the_previous_post_are_flagged(self):
+        d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
+        first = plan_today(d, history=[], today=self.NOW)
+        self.assertIsNone(first["unchanged_since"])
+        self.assertEqual(first["scores"], score_signature(first["facts"]))
+        hist = json.loads(json.dumps([self._posted(first, "2026-09-03")]))   # as read back from disk
+        self.assertEqual(plan_today(d, history=hist, today=self.NOW)["unchanged_since"], "2026-09-03")
+
+    def test_any_top_ten_score_change_is_a_new_post(self):
+        d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
+        first = plan_today(d, history=[], today=self.NOW)
+        moved = self._posted(first, "2026-09-03")
+        moved["scores"] = [[m, u + 0.1] for m, u in moved["scores"]]
+        self.assertIsNone(plan_today(d, history=[moved], today=self.NOW)["unchanged_since"])
+        # A record from before scores were stored never suppresses a post.
+        old = {"date": "2026-09-03", "format": "leaderboard", "palette": "midnight"}
+        self.assertIsNone(plan_today(d, history=[old], today=self.NOW)["unchanged_since"])
+
+    def test_a_rerun_does_not_compare_the_day_with_itself(self):
+        d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
+        first = plan_today(d, history=[], today=self.NOW)
+        own = self._posted(first, first["facts"]["date"])
+        self.assertEqual(prior_posts([own], first["facts"]["date"]), [])
+        self.assertIsNone(plan_today(d, history=[own], today=self.NOW)["unchanged_since"])
+
+    def test_recorded_history_rotates_the_format_every_day(self):
+        d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
+        hist, formats = [], []
+        for day in range(1, 9):
+            plan = plan_today(d, history=hist, today=datetime(2026, 9, 7 + day, tzinfo=timezone.utc))
+            formats.append(plan["format"])
+            hist.append(self._posted(plan, f"2026-08-{day:02d}"))
+        for a, b in zip(formats, formats[1:]):
+            self.assertNotEqual(a, b)
+        self.assertGreaterEqual(len(set(formats)), 4)
+
+    def test_history_round_trips_through_the_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "h.jsonl"
+            records = [{"date": "2026-09-03", "format": "leaderboard", "palette": "midnight",
+                        "scores": [["A", 900.0], ["B", 832.5]]}]
+            write_history(records, path)
+            self.assertEqual(read_history(path), records)
+            write_history(records, path)
+            self.assertEqual(len(path.read_text().splitlines()), 1)
+
     def test_plan_is_stable_across_reruns_on_the_same_day(self):
         d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
         first = plan_today(d, history=[], today=datetime(2026, 9, 4, tzinfo=timezone.utc))

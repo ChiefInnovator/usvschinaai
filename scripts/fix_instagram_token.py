@@ -125,6 +125,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--token", action="store_true", help="prompt privately for a Graph API Explorer user token")
     ap.add_argument("--ig-user-id", required=True, help="expected Instagram account ID; refuse another account")
+    ap.add_argument("--write-env", action="store_true", help="also store the token in the local .env")
     ap.add_argument("--days", type=int, default=14, help="backfill link comments on posts this recent")
     args = ap.parse_args()
 
@@ -143,6 +144,12 @@ def main():
 
     set_secret("INSTAGRAM_ACCESS_TOKEN", page["access_token"])
     print(f"Updated INSTAGRAM_ACCESS_TOKEN for {page['name']} (IG {ig_user_id}).")
+    if args.write_env:
+        from pathlib import Path
+        from dotenv import set_key
+        set_key(Path(__file__).resolve().parent.parent / ".env", "INSTAGRAM_ACCESS_TOKEN",
+                page["access_token"], quote_mode="never")
+        print("Updated INSTAGRAM_ACCESS_TOKEN in .env.")
 
 
 if __name__ == "__main__":
