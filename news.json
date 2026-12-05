@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-12-04T03:33:20.177038+00:00",
+  "lastUpdated": "2026-12-05T03:32:40.665953+00:00",
   "items": [
+    {
+      "id": "a3311b4f0be9e28e",
+      "headline": "AWS reinvents the cloud for its newest customers: AI agents",
+      "url": "https://siliconangle.com/2026/12/04/aws-reinvents-the-cloud-for-its-newest-customers-ai-agents/",
+      "source": "Siliconangle",
+      "country": "US",
+      "publishedAt": "2026-12-04 15:00:49",
+      "relevanceScore": 0.53
+    },
+    {
+      "id": "05f894c9225d628a",
+      "headline": "PODCAST: Bitcoin's OpenAI problem",
+      "url": "https://www.bundle.app/en/breaking-news/podcast-bitcoins-openai-problem-DF1E55E2-33CB-5315-84CC-00452BCBDEFA",
+      "source": "Bundle",
+      "country": "US",
+      "publishedAt": "2026-12-04 14:25:44",
+      "relevanceScore": 0.3
+    },
     {
       "id": "84419fd959886cb5",
       "headline": "December 3, Hour 1: Final Appeals, Second Amendment Showdowns, and AI Chips for China",
@@ -162,24 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-11-22 15:30:07",
       "relevanceScore": 0.32
-    },
-    {
-      "id": "b00935c4c3fa9882",
-      "headline": "3 Canadian Rare Earth Stocks With Revenue Growth Up To 68%",
-      "url": "https://biztoc.com/x/e92ea953338f5067",
-      "source": "Biztoc",
-      "country": "Both",
-      "publishedAt": "2026-11-22 05:04:45",
-      "relevanceScore": 0.23
-    },
-    {
-      "id": "07dde3d5a95536d2",
-      "headline": "Can Anthropic afford to put safety first?",
-      "url": "https://www.theverge.com/podcast/1038701/anthropic-ipo-ai-safety-openai-nvidia-structure",
-      "source": "The Verge",
-      "country": "US",
-      "publishedAt": "2026-11-21 15:00:00",
-      "relevanceScore": 0.45
     }
   ]
 }

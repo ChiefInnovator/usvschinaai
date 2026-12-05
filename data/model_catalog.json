@@ -104263,8 +104263,8 @@
           "Model": "GPT-5.5 Pro",
           "Country": "🇺🇸",
           "License": "Closed",
-          "Multimodal": "Yes",
-          "KnowledgeCutoff": "Dec. 2025"
+          "KnowledgeCutoff": "Dec. 2025",
+          "Multimodal": "Yes"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106382,11 +106382,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Model": "GPT-6 Luna",
           "Context": "1.1M",
+          "Model": "GPT-6 Luna",
           "Country": "🇺🇸",
-          "Multimodal": "Yes",
-          "KnowledgeCutoff": "May 2026"
+          "KnowledgeCutoff": "May 2026",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -125156,6 +125156,152 @@
             "confidence": "high",
             "modelAvailableFrom": "2026-12-03",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          }
+        }
+      }
+    },
+    "50a8654725b7b634f05d": {
+      "name": "Qwen4-35B-A3B",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "3d00a6c429fc17c7": {
+            "benchmark": "MMMU-Pro",
+            "score": 76.3,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/qwen4-35b-a3b",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Artificial Analysis independent evaluation of Qwen4 35B A3B (Xhigh).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-05",
+            "notes": "AA record qwen4-35b-a3b; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          }
+        },
+        "deepswe-1.1": {
+          "a877d88d8ab930b0": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 61.8,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/qwen4-35b-a3b",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-12-05"
+          }
+        },
+        "gpqa-diamond": {
+          "40f25e268d71a1dd": {
+            "benchmark": "GPQA Diamond",
+            "score": 86.9,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/qwen4-35b-a3b",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-05"
+          }
+        }
+      }
+    },
+    "337687ae276f64e85286": {
+      "name": "MiniMax M4",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "c17753c480939aaa": {
+            "benchmark": "MMMU-Pro",
+            "score": 81.4,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/minimax-m4",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Artificial Analysis independent evaluation of MiniMax-M4.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-05",
+            "notes": "AA record minimax-m4; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          }
+        },
+        "terminal-bench-4.0": {
+          "13fb241f75ee437f": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 44.9,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID minimax/MiniMax-M4; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-05",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          }
+        }
+      }
+    },
+    "9bb84a83e9804052c09c": {
+      "name": "GLM-5.4",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "cab600f77153088e": {
+            "benchmark": "MMMU-Pro",
+            "score": 79.4,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/glm-5-4",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Artificial Analysis independent evaluation of GLM-5.4 (Max).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-05",
+            "notes": "AA record glm-5-4; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          }
+        },
+        "gpqa-diamond": {
+          "304c755375f80fb7": {
+            "benchmark": "GPQA Diamond",
+            "score": 90.5,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Epoch AI evaluation of glm-5.4_max; evaluation started 2026-12-03",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-05",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row glm-5.4_max."
+          }
+        },
+        "frontiermath-1-3-v2": {
+          "a48652cd1c84d2b9": {
+            "benchmark": "FrontierMath — Tiers 1–3 v2",
+            "score": 67.4,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-05",
+            "retrievedAt": "2026-12-05",
+            "configuration": "Epoch AI evaluation of glm-5.4_max; evaluation started 2026-12-03",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-12",
+            "modelAvailableFrom": "2026-12-05",
+            "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row glm-5.4_max."
           }
         }
       }
