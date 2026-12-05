@@ -1,4 +1,4 @@
-// Executed only from the trusted pull_request_target base checkout.
+// Executed only from the trusted base-branch checkout, never from pull request code.
 module.exports = async ({ github, context, core }) => {
   const { owner, repo } = context.repo;
   const { data: pr } = await github.rest.pulls.get({ owner, repo, pull_number: context.issue.number });
