@@ -29,7 +29,8 @@ from typing import Any, Dict, List, Optional, Tuple
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from social_formats import plan_today, build_chart_facts, read_history, append_history  # noqa: E402
+from social_formats import (plan_today, build_chart_facts, read_history, write_history,  # noqa: E402
+                            prior_posts)
 from social_caption import generate_caption, render_caption  # noqa: E402
 import social_render as sr  # noqa: E402
 
@@ -119,7 +120,8 @@ def main() -> int:
     if record.get("unchanged_since"):
         print(f"[social] scores unchanged since {record['unchanged_since']}: history not recorded")
     elif out_dir == SOCIAL_DIR.resolve():
-        append_history(history_record(record))
+        # Replace the day's own record: a rerun must not leave two entries for one date.
+        write_history(prior_posts(read_history(), record["date"]) + [history_record(record)])
     else:
         print("[social] rehearsal: history not recorded")
 

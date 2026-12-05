@@ -600,7 +600,9 @@ def main():
     # single tile is the monotonous grid the rotation replaces, and posting it
     # would spend the day's one post. IG_LEGACY_TILE=1 allows it explicitly.
     plan = load_plan()
-    if plan and plan.get("unchanged_since") and not force:
+    slides = [u.strip() for u in os.environ.get("IG_CAROUSEL_URLS", "").split(",") if u.strip()]
+    use_plan = plan is not None and not slides
+    if use_plan and plan.get("unchanged_since") and not force:
         shown = posted_since(plan["unchanged_since"], access_token, ig_user_id)
         if shown and shown.startswith("UNKNOWN"):
             raise RuntimeError("Could not verify existing Instagram posts; refusing to publish")
@@ -610,8 +612,6 @@ def main():
             return
         print(f"Scores are unchanged since {plan['unchanged_since']}, but no post has gone out "
               "since then - posting.")
-    slides = [u.strip() for u in os.environ.get("IG_CAROUSEL_URLS", "").split(",") if u.strip()]
-    use_plan = plan is not None and not slides
     if use_plan:
         slides = list(plan["urls"])
         print(f"Plan: {plan.get('format')} / {plan.get('palette')} ({len(slides)} slides, "

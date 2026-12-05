@@ -333,6 +333,13 @@ class PlanTests(unittest.TestCase):
                                posted_since="2026-09-03T10:07:00+0000")
         self.assertEqual(len(calls), 1)
 
+    def test_manual_override_is_not_held_back_by_the_plans_unchanged_scores(self):
+        calls = self._run_main(self._plan(unchanged_since="2026-09-03"),
+                               {"IG_CAROUSEL_URLS": "https://x/1.png,https://x/2.png", "IG_CAPTION": "Manual"},
+                               posted_since="2026-09-03T10:07:00+0000")
+        self.assertEqual(calls[0][1], ["https://x/1.png", "https://x/2.png"])
+        self.assertEqual(self.asked, [])
+
     def test_no_plan_posts_nothing(self):
         self.assertEqual(self._run_main(None, {}), [])
 

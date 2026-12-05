@@ -24,8 +24,7 @@ import webbrowser
 import requests
 
 SCOPES = ["pages_show_list", "pages_read_engagement", "business_management",
-          "instagram_basic", "instagram_content_publish", "instagram_manage_comments",
-          "instagram_manage_contents"]   # deleting posts; requested, not required to publish
+          "instagram_basic", "instagram_content_publish", "instagram_manage_comments"]
 REQUIRED = {"instagram_basic", "instagram_content_publish", "instagram_manage_comments", "pages_read_engagement"}
 REDIRECT_URI = "https://usvschina.ai/"
 GH = "/opt/homebrew/bin/gh" if os.path.exists("/opt/homebrew/bin/gh") else "gh"
