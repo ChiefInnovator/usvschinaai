@@ -470,6 +470,28 @@ def already_posted_today(access_token, ig_user_id, now=None):
     return today[0].get("timestamp", "")
 
 
+@preconditions(since='nonempty', access_token='nonempty', ig_user_id='nonempty')
+def posted_since(since, access_token, ig_user_id):
+    """Timestamp of the newest post if it is from `since` (YYYY-MM-DD, UTC) or later, else None.
+
+    The plan says the scores have not changed since the post planned for
+    `since`. That post may never have gone out (a failed run, an unmerged
+    pull request), so Instagram decides: only a post that exists makes today
+    a repeat. Fails CLOSED like already_posted_today().
+    """
+    from datetime import datetime, timezone
+    try:
+        items = graph_get(f"{ig_user_id}/media", access_token,
+                          {"fields": "id,timestamp", "limit": 1}).get("data", [])
+        if not items:
+            return None
+        ts = items[0].get("timestamp")
+        posted = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(timezone.utc)
+    except Exception as exc:  # network, auth, schema - anything
+        return f"UNKNOWN (could not query Instagram: {exc})"
+    return ts if posted.strftime("%Y-%m-%d") >= since else None
+
+
 @preconditions(models_path='path', now='?datetime')
 def snapshot_is_today(models_path, now=None):
     """Only publish a board that was scraped today - never re-post stale data."""
@@ -575,6 +597,16 @@ def main():
     plan = load_plan()
     slides = [u.strip() for u in os.environ.get("IG_CAROUSEL_URLS", "").split(",") if u.strip()]
     use_plan = plan is not None and not slides
+    if use_plan and plan.get("unchanged_since") and not force:
+        shown = posted_since(plan["unchanged_since"], access_token, ig_user_id)
+        if shown and shown.startswith("UNKNOWN"):
+            raise RuntimeError("Could not verify existing Instagram posts; refusing to publish")
+        if shown:
+            print(f"Skipping: scores are unchanged since the {plan['unchanged_since']} post "
+                  f"(latest post {shown}). Nothing new to show.")
+            return
+        print(f"Scores are unchanged since {plan['unchanged_since']}, but no post has gone out "
+              "since then - posting.")
     if use_plan:
         slides = list(plan["urls"])
         print(f"Plan: {plan.get('format')} / {plan.get('palette')} ({len(slides)} slides, "

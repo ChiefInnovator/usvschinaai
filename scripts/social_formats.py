@@ -262,6 +262,37 @@ def append_history(record: Dict[str, Any], path: Path = SOCIAL_HISTORY) -> None:
         f.write(json.dumps(record) + "\n")
 
 
+@preconditions(records='sequence', path='path')
+def write_history(records: List[Dict[str, Any]], path: Path = SOCIAL_HISTORY) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("".join(json.dumps(r) + "\n" for r in records))
+
+
+@preconditions(history='sequence', date='?text')
+def prior_posts(history: List[Dict[str, Any]], date: Optional[str]) -> List[Dict[str, Any]]:
+    """Posts from other days: a re-run must not see its own earlier record."""
+    return [h for h in history if h.get("date") != date]
+
+
+@preconditions(facts='mapping')
+def score_signature(facts: Dict[str, Any]) -> List[List[Any]]:
+    """The scores a post shows: the top 10, in order. Team totals follow from it."""
+    return [[r["model"], r["unified"]] for r in facts["top10"]]
+
+
+@preconditions(facts='mapping', prior='sequence')
+def unchanged_since(facts: Dict[str, Any], prior: List[Dict[str, Any]]) -> Optional[str]:
+    """Date of the previous post when it showed exactly today's scores, else None.
+
+    The account posted the same numbers five days running. A day whose scores
+    match the previous post is not recorded in the history, so this keeps
+    pointing at the post that first showed them.
+    """
+    if prior and prior[-1].get("scores") == score_signature(facts):
+        return prior[-1].get("date")
+    return None
+
+
 @preconditions(data='mapping', history='?sequence', today='?datetime')
 def plan_today(data: Dict[str, Any], history: Optional[List[Dict[str, Any]]] = None,
                today: Optional[datetime] = None) -> Dict[str, Any]:
@@ -269,12 +300,13 @@ def plan_today(data: Dict[str, Any], history: Optional[List[Dict[str, Any]]] = N
     facts = build_day_facts(data)
     history = read_history() if history is None else history
     # Ignore an earlier plan from the same day so a re-run picks the same story.
-    prior = [h for h in history if h.get("date") != facts["date"]]
+    prior = prior_posts(history, facts["date"])
     recent_formats = [h["format"] for h in prior]
     recent_palettes = [h["palette"] for h in prior]
     fmt = choose_format(facts, recent_formats, today)
     palette = choose_palette(fmt, facts, recent_palettes)
-    return {"facts": facts, "format": fmt, "palette": palette, "weight": FORMAT_WEIGHT[fmt]}
+    return {"facts": facts, "format": fmt, "palette": palette, "weight": FORMAT_WEIGHT[fmt],
+            "scores": score_signature(facts), "unchanged_since": unchanged_since(facts, prior)}
 
 
 # ---------------------------------------------------------------------------
