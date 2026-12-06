@@ -104260,11 +104260,11 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
-          "Model": "GPT-5.5 Pro",
-          "Country": "🇺🇸",
-          "License": "Closed",
           "KnowledgeCutoff": "Dec. 2025",
-          "Multimodal": "Yes"
+          "Multimodal": "Yes",
+          "License": "Closed",
+          "Country": "🇺🇸",
+          "Model": "GPT-5.5 Pro"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106382,11 +106382,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Context": "1.1M",
-          "Model": "GPT-6 Luna",
-          "Country": "🇺🇸",
           "KnowledgeCutoff": "May 2026",
-          "Multimodal": "Yes"
+          "Multimodal": "Yes",
+          "Context": "1.1M",
+          "Country": "🇺🇸",
+          "Model": "GPT-6 Luna"
         }
       },
       "benchmarks": {
