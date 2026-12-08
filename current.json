@@ -64,7 +64,7 @@
   ],
   "history": [
     {
-      "timestamp": "2026-12-06T03:30:44+00:00",
+      "timestamp": "2026-12-08T03:31:19+00:00",
       "teams": {
         "US": [
           {
@@ -105,7 +105,7 @@
           },
           {
             "modelId": "e43da5e7a8e3d9626107",
-            "profileId": "e845aca69e6d31c77c45",
+            "profileId": "324e28b857f31534e6ea",
             "avgIq": 75.92,
             "value": 16.87,
             "unified": 791.1,
@@ -132,7 +132,7 @@
           },
           {
             "modelId": "9b51522f4194e58f3a09",
-            "profileId": "347dbbd92a186822301e",
+            "profileId": "aab8abdc6b8f13fcfb9e",
             "avgIq": 66.45,
             "value": 1.38,
             "unified": 544.96,
@@ -161,7 +161,7 @@
         "CN": [
           {
             "modelId": "27c9865821933f9dafd1",
-            "profileId": "785378c156d9761c41d8",
+            "profileId": "aaebd1ad4d074ee99786",
             "avgIq": 71.39,
             "value": 109.82,
             "unified": 762.82,

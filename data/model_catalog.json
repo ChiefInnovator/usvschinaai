@@ -39204,6 +39204,25 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "0.15"
+        },
+        "aaebd1ad4d074ee99786": {
+          "model": "GLM-5.3-Flash",
+          "organization": "Zhipu AI",
+          "link": "https://llm-stats.com/models/glm-5.3-flash",
+          "origin": "CN",
+          "description": "GLM-5.3-Flash by Zhipu AI — released Aug 26, 2026; $0.150/M input, $0.030/M cached input, $0.500/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-08-26",
+          "Model": "GLM-5.3-Flash",
+          "Country": "🇨🇳",
+          "Context": "1.0M",
+          "Output$/M": "0.5",
+          "Speed": "71c/s",
+          "License": "Open",
+          "Parameters(B)": "320",
+          "Latency": "2197 ms",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.15"
         }
       },
       "benchmarks": {
@@ -70409,6 +70428,25 @@
           "License": "Closed",
           "Parameters(B)": "-",
           "Latency": "18384 ms",
+          "KnowledgeCutoff": "Mar. 2026",
+          "Multimodal": "Yes",
+          "Input$/M": "0.75"
+        },
+        "324e28b857f31534e6ea": {
+          "model": "Gemini 3.8 Flash",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-3.8-flash",
+          "origin": "US",
+          "description": "Gemini 3.8 Flash by Google — released Sep 2, 2026; $0.750/M input and $3.75/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-09-02",
+          "Model": "Gemini 3.8 Flash",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "3.75",
+          "Speed": "55c/s",
+          "License": "Closed",
+          "Parameters(B)": "-",
+          "Latency": "23089 ms",
           "KnowledgeCutoff": "Mar. 2026",
           "Multimodal": "Yes",
           "Input$/M": "0.75"
@@ -104260,11 +104298,11 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
-          "KnowledgeCutoff": "Dec. 2025",
-          "Multimodal": "Yes",
           "License": "Closed",
+          "KnowledgeCutoff": "Dec. 2025",
           "Country": "🇺🇸",
-          "Model": "GPT-5.5 Pro"
+          "Model": "GPT-5.5 Pro",
+          "Multimodal": "Yes"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106383,10 +106421,10 @@
           "Input$/M": "0.1",
           "Output$/M": "0.5",
           "KnowledgeCutoff": "May 2026",
-          "Multimodal": "Yes",
-          "Context": "1.1M",
           "Country": "🇺🇸",
-          "Model": "GPT-6 Luna"
+          "Model": "GPT-6 Luna",
+          "Multimodal": "Yes",
+          "Context": "1.1M"
         }
       },
       "benchmarks": {
@@ -124658,6 +124696,25 @@
           "License": "",
           "Parameters(B)": "-",
           "Latency": "5492 ms",
+          "KnowledgeCutoff": "May 2026",
+          "Multimodal": "Yes",
+          "Input$/M": "8"
+        },
+        "aab8abdc6b8f13fcfb9e": {
+          "model": "GPT-6.2 Astra",
+          "organization": "OpenAI",
+          "link": "https://llm-stats.com/models/gpt-6.2-astra",
+          "origin": "US",
+          "description": "GPT-6.2 Astra by OpenAI — released Nov 17, 2026; $8.00/M input, $0.400/M cached input, $40.00/M output; 1.1M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-11-17",
+          "Model": "GPT-6.2 Astra",
+          "Country": "🇺🇸",
+          "Context": "1.1M",
+          "Output$/M": "40",
+          "Speed": "18c/s",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "2203 ms",
           "KnowledgeCutoff": "May 2026",
           "Multimodal": "Yes",
           "Input$/M": "8"
