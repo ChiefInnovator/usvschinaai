@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-08T03:32:42.790727+00:00",
+  "lastUpdated": "2026-12-11T03:35:58.205844+00:00",
   "items": [
+    {
+      "id": "648feab455c3ee2e",
+      "headline": "Meet the man who designed Anthropic’s wild corporate structure",
+      "url": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
+      "source": "The Verge",
+      "country": "US",
+      "publishedAt": "2026-12-10 15:00:00",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "ddecdbea3acb9412",
+      "headline": "Gigabyte Chairman Says Firm Will Vet Customers Before Building Servers After Restricted NVIDIA Blackwell Unit...",
+      "url": "https://wccftech.com/gigabyte-chairman-says-firm-will-vet-customers-before-building-servers-after-restricted-nvidia-blackwell-unit-allegedly-surfaced-in-shanghai-data-center/",
+      "source": "Wccftech",
+      "country": "Both",
+      "publishedAt": "2026-12-10 14:22:18",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "a8fb317acbafb484",
+      "headline": "Anthropic’s Dario Amodei is Named Time’s 2026 Person of the Year",
+      "url": "https://www.today.com/video/exclusive-time-names-dario-amodei-its-2026-person-of-the-year-275018821575",
+      "source": "Nbc News",
+      "country": "US",
+      "publishedAt": "2026-12-10 12:47:52",
+      "relevanceScore": 0.38
+    },
     {
       "id": "7ae3685c98a98c69",
       "headline": "Top AI Companies Keep Urging Caution With Its Development, But Anthropic's Amodei Says U.S. Should Only Pause if...",
@@ -153,33 +180,6 @@
       "country": "US",
       "publishedAt": "2026-11-27 13:57:45",
       "relevanceScore": 0.31
-    },
-    {
-      "id": "78b63cc86410b07d",
-      "headline": "MIT Professor: Anthropic Staff Talks Openly About Overthrowing the U.S. Government, Ruling the World",
-      "url": "https://www.breitbart.com/tech/2026/11/26/mit-professor-anthropic-staff-talks-openly-about-overthrowing-the-u-s-government-ruling-the-world/",
-      "source": "Brietbart",
-      "country": "US",
-      "publishedAt": "2026-11-26 14:43:19",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "471b9d928506fb56",
-      "headline": "US Chip Curbs Can't Shake China's Appetite For Nvidia. Another Chinese Firm Is Buying 5,000 Blackwell GPUs.",
-      "url": "https://www.ibtimes.com/weimob-buying-5000-nvidia-blackwell-gpus-3810225",
-      "source": "International Business Times",
-      "country": "CN",
-      "publishedAt": "2026-11-26 12:37:05",
-      "relevanceScore": 0.31
-    },
-    {
-      "id": "e25c2595ded65250",
-      "headline": "US Stock Market: Nvidia, Dell & Anthropic Slide as AI Spending Fears Grow",
-      "url": "https://www.analyticsinsight.net/stocks/us-stock-market-nvidia-dell-anthropic-slide-as-ai-spending-fears-grow",
-      "source": "Analytics And Insight",
-      "country": "US",
-      "publishedAt": "2026-11-25 15:00:00",
-      "relevanceScore": 0.46
     }
   ]
 }
