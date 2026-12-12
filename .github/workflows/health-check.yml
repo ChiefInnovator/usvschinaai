@@ -52,7 +52,7 @@ jobs:
             --jq '.[].headRefName | select(startswith("feature/daily-scrape-"))' || true)
           for REF in develop $OPEN; do
             gh api "repos/$GITHUB_REPOSITORY/contents/current.json?ref=$REF" -H "Accept: application/vnd.github.raw" 2>/dev/null \
-              | python3 -c "import json,sys; print(json.load(sys.stdin)['history'][0]['timestamp'])" >> produced.txt || true
+              | python3 -c "import json,sys; print(json.load(sys.stdin)['history'][0]['timestamp'], sys.argv[1])" "$REF" >> produced.txt || true
           done
           python3 - <<'EOF'
           import json, sys
@@ -71,7 +71,10 @@ jobs:
           now = datetime.now(timezone.utc)
           live = parse(data["history"][0]["timestamp"])
           with open("produced.txt") as f:
-              produced = max([live, *(parse(line.strip()) for line in f if line.strip())])
+              snapshots = [line.split() for line in f if line.strip()]
+              produced, ref = max([(live, "main")] + [(parse(ts), source) for ts, source in snapshots])
+          recovery = ("review the daily pull request for " + ref + " and any superseded reviews before merging into develop"
+                      if ref.startswith("feature/") else "check the deployment and promote develop to main if pending")
           print(f"published snapshot: {live.isoformat()} (age {now - live}); newest produced: {produced.isoformat()}")
           if now - live < -timedelta(minutes=5):
               print('::error::Snapshot timestamp is more than five minutes in the future')
@@ -80,10 +83,10 @@ jobs:
               print(f"::error::No snapshot produced for {now - produced} — daily scrape may be failing silently")
               sys.exit(1)
           if now - live > timedelta(hours=72):
-              print(f"::error::Published data is {now - live} old; a newer snapshot is waiting — promote develop to main")
+              print(f"::error::Published data is {now - live} old; a newer snapshot is waiting — {recovery}")
               sys.exit(1)
           if now - live > timedelta(hours=30):
-              print(f"::warning::Published data is {now - live} old; the {produced.isoformat()} snapshot awaits promotion to main")
+              print(f"::warning::Published data is {now - live} old; the {produced.isoformat()} snapshot awaits promotion — {recovery}")
           EOF
 
       - name: Publication revision and summary agreement

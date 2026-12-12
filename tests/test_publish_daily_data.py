@@ -269,6 +269,7 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertEqual((code, github.merged, github.asked), (1, [], []))
         self.assertIn('#5, whose data this pull request carries, has an open review thread', log)
         self.assertIn('Resolve the thread on #5', log)
+        self.assertIn(f'https://github.com/{REPO}/pull/5/files', log)
         # Merged, not a daily scrape, or not among this pull request's commits: not carried.
         for other in (dict(SUPERSEDED, merged_at='2026-11-09T03:40:00Z'),
                       dict(SUPERSEDED, head={'ref': 'feature/site', 'sha': CARRIED}),

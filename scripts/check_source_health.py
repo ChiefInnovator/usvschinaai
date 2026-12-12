@@ -37,7 +37,7 @@ def assess(report, grace_days=GRACE_DAYS):
         status = record['status']
         if status == 'ok':
             failed = record.get('failedPages', 0)
-            level = 'ok'
+            level = 'partial' if failed else 'ok'
             detail = f"{record['findings']} results" + (
                 f"; {failed} of {record['pages']} pages unavailable" if failed else '')
         elif status == 'empty' and not record.get('lastOk'):
@@ -56,11 +56,11 @@ def render(report, rows):
     """Markdown for the job summary and the data pull request."""
     if not rows:
         return '### Benchmark source health\n\nNo source health record; the source refresh did not run.\n'
-    healthy = sum(row['level'] == 'ok' for row in rows)
+    healthy = sum(row['level'] in ('ok', 'partial') for row in rows)
     lines = [f"### Benchmark source health ({report['retrievedAt']})", '',
              f"{healthy} of {len(rows)} sources returned results; "
              f"{report.get('accepted', 0)} new evidence records accepted."]
-    marks = dict(alert='🔴', warn='🟡', info='⚪')
+    marks = dict(partial='🟡', alert='🔴', warn='🟡', info='⚪')
     lines += [''] + [f"- {marks[row['level']]} `{row['source']}`: {row['detail']}"
                      for row in rows if row['level'] != 'ok']
     return '\n'.join(lines).rstrip() + '\n'
@@ -82,7 +82,7 @@ def main():
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as handle:
             handle.write(summary)
     for row in rows:
-        if row['level'] in ('alert', 'warn'):
+        if row['level'] in ('alert', 'warn', 'partial'):
             kind = 'error' if row['level'] == 'alert' else 'warning'
             print(f"::{kind}::Benchmark source {row['source']} {row['detail']}")
     return 1 if any(row['level'] == 'alert' for row in rows) else 0

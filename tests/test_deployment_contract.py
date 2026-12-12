@@ -103,7 +103,7 @@ class DeploymentContractTests(unittest.TestCase):
                       'scoring_revision.json', 'publication.json', 'generationId', 'scoringRevision'):
             self.assertIn(token, text)
 
-    def freshness(self, live_hours, produced_hours=None):
+    def freshness(self, live_hours, produced_hours=None, ref='develop'):
         """Run the workflow's own freshness verdict for a published and a produced snapshot age."""
         import json, subprocess, sys, tempfile, textwrap
         from datetime import datetime, timedelta, timezone
@@ -114,7 +114,7 @@ class DeploymentContractTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             snapshot = {'history': [{'timestamp': stamp(live_hours), 'teams': {'US': [1], 'CN': [1]}}]}
             (Path(directory) / 'current.json').write_text(json.dumps(snapshot))
-            (Path(directory) / 'produced.txt').write_text('' if produced_hours is None else stamp(produced_hours) + '\n')
+            (Path(directory) / 'produced.txt').write_text('' if produced_hours is None else stamp(produced_hours) + ' ' + ref + '\n')
             done = subprocess.run([sys.executable, '-c', program], cwd=directory, capture_output=True, text=True)
         return done.returncode, done.stdout
 
@@ -134,6 +134,10 @@ class DeploymentContractTests(unittest.TestCase):
         code, log = self.freshness(80, produced_hours=3)
         self.assertEqual(code, 1, 'a fresh snapshot unpublished for three days is an outage')
         self.assertIn('promote develop to main', log)
+        code, log = self.freshness(80, 3, 'feature/daily-scrape-123')
+        self.assertEqual(code, 1)
+        self.assertIn('review the daily pull request for feature/daily-scrape-123', log)
+        self.assertNotIn('promote develop to main', log)
         self.assertEqual(self.freshness(-1)[0], 1)
 
     def test_build_command_never_runs_paid_research_or_social_publishing(self):

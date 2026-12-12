@@ -28,6 +28,7 @@ and the workflow-failure email tells a person to merge it by hand.
 """
 from preconditions import preconditions
 import argparse
+import os
 import json
 import re
 import subprocess
@@ -387,11 +388,15 @@ def publish(repo, branch, head, started_from):
         raise NeedsPerson('develop changed while the scrape ran')
     # This review sees the carried data again, but a finding left open on the
     # pull request it first appeared in still has to be answered there.
-    for carried in carried_pulls(repo, data['number']):
-        if open_threads(repo, carried):
-            raise NeedsPerson(f'#{carried}, whose data this pull request carries, has an open review thread',
-                              f'Resolve the thread on #{carried} and the next run publishes, or review the open '
-                              'data pull request, then merge it and promote develop by hand.')
+    blocked = [number for number in carried_pulls(repo, data['number']) if open_threads(repo, number)]
+    if blocked:
+        links = ', '.join(f'https://github.com/{repo}/pull/{number}/files' for number in blocked)
+        if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+            with open(summary, 'a', encoding='utf-8') as handle:
+                print(f"\n### Daily publication blocked by superseded reviews\n\n{links}\n", file=handle)
+        raise NeedsPerson(f'#{blocked[0]}, whose data this pull request carries, has an open review thread',
+                          f'Resolve the thread on #{blocked[0]} and any other outstanding reviews ({links}). '
+                          'Review and merge the current daily pull request before promoting develop to main.')
     wait_for_checks(repo, data['number'], head, CHECK_TIMEOUT)
     wait_for_review(repo, data['number'], head, REVIEW_TIMEOUT)
     if open_threads(repo, data['number']):
