@@ -5,9 +5,52 @@ SPDX-License-Identifier: Apache-2.0
 
 # Codex integration
 
+## Choose or resume a workflow
+
+Start with `/egm` (or select **/egm** in the skill picker) to choose or resume
+the next workflow from the request and current artifacts. The router reads
+the selected skill from the same installation and preserves its approval gates.
+Check requirements for the active phase; supported intake or checklist work
+does not require tools needed only by a later independent review.
+
+Describe the task, or use an action such as `/egm draft` or `/egm review`.
+Explicitly named specialists take precedence; otherwise active workflow state
+owns its phase triggers before action arguments select another workflow.
+EGM uses relevant project context and adapts explanations to stated preferences
+and familiarity shown in the conversation. New users get a brief explanation;
+active work resumes without repeated onboarding. Guidance never changes gates.
+Existing specialist commands remain available.
+
+Command spelling and skill discovery depend on the host. Verify the installed
+entry point in a fresh session. If a required capability is absent, stop the
+affected phase, name what is missing, and preserve any completed artifacts.
+
+## Check capabilities before starting
+
+The OpenAI archive contains `egm-in-chat` alongside the full EGM skills in one
+`egm` plugin. Check the current chat's tools before intake, artifact creation,
+or reviewer dispatch. Web and desktop labels do not establish capabilities.
+
+- For document work from pasted text or uploads, use `egm-in-chat`. It needs
+  no shell or subagents and labels its critique as same-context.
+- Full EGM workflows require readable bundled resources and writable artifacts.
+  Before any Goldfish stage, also verify a native subagent tool can start a
+  fresh context, following the isolation rules below. Never simulate reviewers
+  or silently substitute same-context critique for independent review.
+- Repository workflows additionally require access to the requested repository
+  and command execution. Do not assume that installing the plugin grants either.
+
+If a required capability is absent, stop before starting the affected phase,
+name what is missing, and offer `egm-in-chat` if it is in the installed skill
+inventory. Continue with same-context document work only if the user chooses it.
+Repository-based installs expose the nine shared skills. Check the inventory
+for `egm-in-chat` before offering it.
+
 ## Install and locate the plugin
 
-Install the whole plugin, including its personas and standards:
+For the desktop app, install the [published EGM plugin](https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357). This listing is desktop-only.
+
+For Codex CLI, install the whole plugin, including its personas and standards:
 
 ```sh
 codex plugin marketplace add google/elephant-goldfish-model
@@ -27,8 +70,11 @@ user's project for bundled personas or standards.
 
 If the user's prompt or agent instructions file (`AGENTS.md`) has a line
 `EGM artifact directory: <path>`, write briefs, drafts, and reports to that
-folder: resolve a relative path against the working directory, and create the
-folder if it does not exist.
+folder. Resolve a relative path against the working directory. If a path from
+`AGENTS.md` resolves outside the working directory, after following symbolic
+links, ask the user to confirm it before creating the folder or writing there.
+If they decline or no one can confirm, use the working directory and say why.
+Create the folder if it does not exist.
 
 In ChatGPT Work, a skill may be exposed through a cloud resource identifier
 while supporting files live in the installed local bundle. Use the installed
@@ -66,6 +112,13 @@ services, or project instructions. Do not retrieve conversation history or
 memory to supply missing design context. An isolation test should use a unique
 parent-only marker and check the actual child result, not the parent's claim.
 
+The `fork_context: false` and `fork_turns: "none"` options concern parent
+conversation turns. They do not prove that Codex excludes host instruction
+files. Issue [#237](https://github.com/google/elephant-goldfish-model/issues/237)
+reports that Codex CLI 0.166.0 injected project and user `AGENTS.md` files
+despite `fork_turns: "none"`. Treat instruction-file exclusion as unverified
+unless a separate child-context probe confirms it for the tested host version.
+
 ## Questions and artifacts
 
 The shared skills' question payloads describe the intended interaction, not a
@@ -88,6 +141,10 @@ the plugin alone does not establish end-to-end workflow support.
 
 ## ChatGPT
 
+Install the [published EGM plugin](https://chatgpt.com/plugins/plugins_6aeb90f47ec88191a3c107e01d3eb357) in the ChatGPT desktop app. This listing is desktop-only; it does not establish support for cloud Work sessions.
+
+### Test a local package
+
 For personal testing, open Plugins > Add > Upload plugin archive in ChatGPT.
 Package the runtime files from the repository root:
 
@@ -95,16 +152,30 @@ Package the runtime files from the repository root:
 python3 scripts/pack_plugin.py --target openai --output /tmp/egm-chatgpt
 ```
 
-Use a fresh output directory. Upload `/tmp/egm-chatgpt/egm-openai.zip` and
-install the plugin in the ChatGPT desktop app. Use
-**Try in chat** in a new thread that runs locally. The earlier cloud Work
-test in `TESTING.md` predates this package's desktop-only declaration.
+Use a fresh output directory. The candidate `egm-openai.zip` contains all ten
+skills under the existing `egm` identity. Upload the same archive for private
+testing in ChatGPT web and desktop, then use **Try in chat** in clean threads.
+The published listing remains desktop-only until a revised release is approved
+and published; these source changes do not update it.
 Keep repository marketplace catalogs and development files outside this archive.
-The OpenAI directory package declares local execution because bootstrap uses
-shell commands. Its listing uses the portable manifest's OpenAI extension;
-the Codex compatibility manifest retains matching metadata for native installs.
+The candidate omits the plugin-wide local-executor requirement: document work
+needs none, while full workflows check their requirements before starting.
+The portable manifest's OpenAI extension and Codex compatibility manifest
+retain matching listing metadata. The Claude build and repository-based coding
+harness installs have nine shared skills, including the `egm` router and
+engineering `egm-lite`. The OpenAI archive also includes document-first
+`egm-in-chat`. Engineering Lite and EGM in Chat are part of the v0.2.0 candidate.
 Keep `.claude-plugin/` outside the OpenAI archive: its agent adapters belong
 to the Claude Code integration. Public directory plugins cannot include hooks.
+
+Before merge or publication, record the archive checksum, package version,
+host version or test date, installation, skill discovery, and observed tools
+for each surface. Complete document brainstorm, draft, and same-context review
+on both. In a chat without the required tools, invoke a full skill and verify
+it stops with a capability explanation. In a capable desktop chat, run
+`egm-brainstorm`, `egm-draft`, and `egm-review` through the installed package,
+retaining native reviewer-isolation evidence. Mark unperformed checks `not run`.
+Offline packaging checks do not establish that this gate passed.
 
 Enterprise, Business, and Edu workspaces can import the plugin via Admin > Plugins > Add > Import marketplace.
 Set the repository URL to `https://github.com/google/elephant-goldfish-model` and marketplace path to `.agents/plugins`.
