@@ -1,6 +1,51 @@
 {
-  "lastUpdated": "2026-12-05T03:32:40.665953+00:00",
+  "lastUpdated": "2026-12-12T03:34:54.750843+00:00",
   "items": [
+    {
+      "id": "b4d5cba08b1388eb",
+      "headline": "Chinese Executive Wanted by US in Nvidia Chip Case Runs Firm With Military Ties",
+      "url": "https://www.theepochtimes.com/china/chinese-executive-wanted-by-us-in-nvidia-chip-case-runs-firm-with-military-ties-6135610",
+      "source": "The Epoch Times",
+      "country": "Both",
+      "publishedAt": "2026-12-11 14:15:43",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "648feab455c3ee2e",
+      "headline": "Meet the man who designed Anthropic’s wild corporate structure",
+      "url": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
+      "source": "The Verge",
+      "country": "US",
+      "publishedAt": "2026-12-10 15:00:00",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "ddecdbea3acb9412",
+      "headline": "Gigabyte Chairman Says Firm Will Vet Customers Before Building Servers After Restricted NVIDIA Blackwell Unit...",
+      "url": "https://wccftech.com/gigabyte-chairman-says-firm-will-vet-customers-before-building-servers-after-restricted-nvidia-blackwell-unit-allegedly-surfaced-in-shanghai-data-center/",
+      "source": "Wccftech",
+      "country": "Both",
+      "publishedAt": "2026-12-10 14:22:18",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "a8fb317acbafb484",
+      "headline": "Anthropic’s Dario Amodei is Named Time’s 2026 Person of the Year",
+      "url": "https://www.today.com/video/exclusive-time-names-dario-amodei-its-2026-person-of-the-year-275018821575",
+      "source": "Nbc News",
+      "country": "US",
+      "publishedAt": "2026-12-10 12:47:52",
+      "relevanceScore": 0.38
+    },
+    {
+      "id": "7ae3685c98a98c69",
+      "headline": "Top AI Companies Keep Urging Caution With Its Development, But Anthropic's Amodei Says U.S. Should Only Pause if...",
+      "url": "https://www.ibtimes.com/anthropic-ceo-global-ai-pause-china-3810582",
+      "source": "International Business Times",
+      "country": "Both",
+      "publishedAt": "2026-12-07 14:29:01",
+      "relevanceScore": 0.3
+    },
     {
       "id": "a3311b4f0be9e28e",
       "headline": "AWS reinvents the cloud for its newest customers: AI agents",
@@ -135,51 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-11-28 14:00:00",
       "relevanceScore": 0.24
-    },
-    {
-      "id": "aab3b6ba38dd00c6",
-      "headline": "Who Should Decide Which AI Models America Restricts?",
-      "url": "https://www.geopoliticalmonitor.com/who-should-decide-which-ai-models-america-restricts/",
-      "source": "Geopolitical Monitor",
-      "country": "US",
-      "publishedAt": "2026-11-27 13:57:45",
-      "relevanceScore": 0.31
-    },
-    {
-      "id": "78b63cc86410b07d",
-      "headline": "MIT Professor: Anthropic Staff Talks Openly About Overthrowing the U.S. Government, Ruling the World",
-      "url": "https://www.breitbart.com/tech/2026/11/26/mit-professor-anthropic-staff-talks-openly-about-overthrowing-the-u-s-government-ruling-the-world/",
-      "source": "Brietbart",
-      "country": "US",
-      "publishedAt": "2026-11-26 14:43:19",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "471b9d928506fb56",
-      "headline": "US Chip Curbs Can't Shake China's Appetite For Nvidia. Another Chinese Firm Is Buying 5,000 Blackwell GPUs.",
-      "url": "https://www.ibtimes.com/weimob-buying-5000-nvidia-blackwell-gpus-3810225",
-      "source": "International Business Times",
-      "country": "CN",
-      "publishedAt": "2026-11-26 12:37:05",
-      "relevanceScore": 0.31
-    },
-    {
-      "id": "e25c2595ded65250",
-      "headline": "US Stock Market: Nvidia, Dell & Anthropic Slide as AI Spending Fears Grow",
-      "url": "https://www.analyticsinsight.net/stocks/us-stock-market-nvidia-dell-anthropic-slide-as-ai-spending-fears-grow",
-      "source": "Analytics And Insight",
-      "country": "US",
-      "publishedAt": "2026-11-25 15:00:00",
-      "relevanceScore": 0.46
-    },
-    {
-      "id": "6843fd6a404f16da",
-      "headline": "Alice Huang Has Links to Nvidia Chips Smuggling Underworld: Report",
-      "url": "https://www.benzinga.com/news/26/11/63517174/alice-huang-has-links-to-nvidia-chips-smuggling-underworld-report",
-      "source": "Benzinga",
-      "country": "Both",
-      "publishedAt": "2026-11-22 15:30:07",
-      "relevanceScore": 0.32
     }
   ]
 }
