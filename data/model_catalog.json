@@ -39204,6 +39204,44 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "0.15"
+        },
+        "aaebd1ad4d074ee99786": {
+          "model": "GLM-5.3-Flash",
+          "organization": "Zhipu AI",
+          "link": "https://llm-stats.com/models/glm-5.3-flash",
+          "origin": "CN",
+          "description": "GLM-5.3-Flash by Zhipu AI — released Aug 26, 2026; $0.150/M input, $0.030/M cached input, $0.500/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-08-26",
+          "Model": "GLM-5.3-Flash",
+          "Country": "🇨🇳",
+          "Context": "1.0M",
+          "Output$/M": "0.5",
+          "Speed": "71c/s",
+          "License": "Open",
+          "Parameters(B)": "320",
+          "Latency": "2197 ms",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.15"
+        },
+        "e316486c1187c6ccdb90": {
+          "model": "GLM-5.3-Flash",
+          "organization": "Zhipu AI",
+          "link": "https://llm-stats.com/models/glm-5.3-flash",
+          "origin": "CN",
+          "description": "GLM-5.3-Flash by Zhipu AI — released Aug 26, 2026; $0.150/M input, $0.030/M cached input, $0.500/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-08-26",
+          "Model": "GLM-5.3-Flash",
+          "Country": "🇨🇳",
+          "Context": "1.0M",
+          "Output$/M": "0.5",
+          "Speed": "47c/s",
+          "License": "Open",
+          "Parameters(B)": "320",
+          "Latency": "2300 ms",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.15"
         }
       },
       "benchmarks": {
@@ -70409,6 +70447,44 @@
           "License": "Closed",
           "Parameters(B)": "-",
           "Latency": "18384 ms",
+          "KnowledgeCutoff": "Mar. 2026",
+          "Multimodal": "Yes",
+          "Input$/M": "0.75"
+        },
+        "324e28b857f31534e6ea": {
+          "model": "Gemini 3.8 Flash",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-3.8-flash",
+          "origin": "US",
+          "description": "Gemini 3.8 Flash by Google — released Sep 2, 2026; $0.750/M input and $3.75/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-09-02",
+          "Model": "Gemini 3.8 Flash",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "3.75",
+          "Speed": "55c/s",
+          "License": "Closed",
+          "Parameters(B)": "-",
+          "Latency": "23089 ms",
+          "KnowledgeCutoff": "Mar. 2026",
+          "Multimodal": "Yes",
+          "Input$/M": "0.75"
+        },
+        "3e388d12afcb088bad06": {
+          "model": "Gemini 3.8 Flash",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-3.8-flash",
+          "origin": "US",
+          "description": "Gemini 3.8 Flash by Google — released Sep 2, 2026; $0.750/M input and $3.75/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-09-02",
+          "Model": "Gemini 3.8 Flash",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "3.75",
+          "Speed": "48c/s",
+          "License": "Closed",
+          "Parameters(B)": "-",
+          "Latency": "6566 ms",
           "KnowledgeCutoff": "Mar. 2026",
           "Multimodal": "Yes",
           "Input$/M": "0.75"
@@ -104260,11 +104336,11 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
+          "License": "Closed",
           "Model": "GPT-5.5 Pro",
           "Country": "🇺🇸",
-          "License": "Closed",
-          "KnowledgeCutoff": "Dec. 2025",
-          "Multimodal": "Yes"
+          "Multimodal": "Yes",
+          "KnowledgeCutoff": "Dec. 2025"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106385,8 +106461,8 @@
           "Context": "1.1M",
           "Model": "GPT-6 Luna",
           "Country": "🇺🇸",
-          "KnowledgeCutoff": "May 2026",
-          "Multimodal": "Yes"
+          "Multimodal": "Yes",
+          "KnowledgeCutoff": "May 2026"
         }
       },
       "benchmarks": {
@@ -122522,6 +122598,20 @@
             "confidence": "medium",
             "modelAvailableFrom": "2026-11-11",
             "notes": "AA record qwen3-8-max; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          },
+          "0ec380d459f9fd40": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 38.9,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID alibaba/qwen3.8-max-0902; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-11",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
         }
       }
@@ -122993,6 +123083,25 @@
           "License": "",
           "Parameters(B)": "-",
           "Latency": "10298 ms",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "4"
+        },
+        "81d4d002ef1b856bb3b1": {
+          "model": "Gemini 4 Carbon",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-4-carbon",
+          "origin": "US",
+          "description": "Gemini 4 Carbon by Google — released Oct 28, 2026; $4.00/M input, $0.200/M cached input, $20.00/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-10-28",
+          "Model": "Gemini 4 Carbon",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "20",
+          "Speed": "1c/s",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "32296 ms",
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "4"
@@ -124461,7 +124570,27 @@
     },
     "54cda66d0263fd129045": {
       "name": "Gemini 4 Neon",
-      "profiles": {},
+      "profiles": {
+        "48dc5ee2184592b135ca": {
+          "model": "Gemini 4 Neon",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-4-neon",
+          "origin": "US",
+          "description": "Gemini 4 Neon by Google — released Nov 18, 2026; $3.00/M input, $0.150/M cached input, $15.00/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-11-18",
+          "Model": "Gemini 4 Neon",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "15",
+          "Speed": "–",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "–",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "3"
+        }
+      },
       "benchmarks": {
         "terminal-bench-4.0": {
           "57991bf4a98929b8": {
@@ -124477,6 +124606,20 @@
             "confidence": "medium",
             "modelAvailableFrom": "2026-11-19",
             "notes": "AA record gemini-4-neon; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          },
+          "3c60b2af29b694c3": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 61.6,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID google/gemini-4-neon; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-11",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
         },
         "gpqa-diamond": {
@@ -124658,6 +124801,25 @@
           "License": "",
           "Parameters(B)": "-",
           "Latency": "5492 ms",
+          "KnowledgeCutoff": "May 2026",
+          "Multimodal": "Yes",
+          "Input$/M": "8"
+        },
+        "aab8abdc6b8f13fcfb9e": {
+          "model": "GPT-6.2 Astra",
+          "organization": "OpenAI",
+          "link": "https://llm-stats.com/models/gpt-6.2-astra",
+          "origin": "US",
+          "description": "GPT-6.2 Astra by OpenAI — released Nov 17, 2026; $8.00/M input, $0.400/M cached input, $40.00/M output; 1.1M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-11-17",
+          "Model": "GPT-6.2 Astra",
+          "Country": "🇺🇸",
+          "Context": "1.1M",
+          "Output$/M": "40",
+          "Speed": "18c/s",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "2203 ms",
           "KnowledgeCutoff": "May 2026",
           "Multimodal": "Yes",
           "Input$/M": "8"
@@ -124999,6 +125161,20 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-11-24"
+          },
+          "6a5101523513ce8f": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 6.6,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID thinkingmachines/inkling-2-mini; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-11",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
         },
         "browsecomp": {
@@ -125089,6 +125265,20 @@
             "confidence": "medium",
             "modelAvailableFrom": "2026-11-27",
             "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row inkling-2-mini_xhigh."
+          },
+          "baa33da178d60492": {
+            "benchmark": "GPQA Diamond",
+            "score": 86.9,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Epoch AI evaluation of inkling-2-mini_xhigh; evaluation started 2026-11-25",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-11",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row inkling-2-mini_xhigh."
           }
         },
         "frontiermath-1-3-v2": {
@@ -125162,7 +125352,27 @@
     },
     "50a8654725b7b634f05d": {
       "name": "Qwen4-35B-A3B",
-      "profiles": {},
+      "profiles": {
+        "479dd8e732f4aa1c890d": {
+          "model": "Qwen4-35B-A3B",
+          "organization": "Alibaba Cloud / Qwen Team",
+          "link": "https://llm-stats.com/models/qwen4-35b-a3b",
+          "origin": "CN",
+          "description": "",
+          "created": "2026-12-04",
+          "Model": "Qwen4-35B-A3B",
+          "Country": "🇨🇳",
+          "Context": "983k",
+          "Output$/M": "0.36",
+          "Speed": "–",
+          "License": "",
+          "Parameters(B)": "35",
+          "Latency": "–",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.06"
+        }
+      },
       "benchmarks": {
         "mmmu-pro": {
           "3d00a6c429fc17c7": {
@@ -125209,6 +125419,37 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-12-05"
+          },
+          "4b701575992ccc0e": {
+            "benchmark": "GPQA Diamond",
+            "score": 88.0,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of Qwen4-35B-A3B_xhigh; evaluation started 2026-12-08",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row Qwen4-35B-A3B_xhigh."
+          }
+        },
+        "frontiermath-1-3-v2": {
+          "2fd4a86e4d8d732f": {
+            "benchmark": "FrontierMath — Tiers 1–3 v2",
+            "score": 49.5,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of Qwen4-35B-A3B_xhigh; evaluation started 2026-12-10",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-12",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row Qwen4-35B-A3B_xhigh."
           }
         }
       }
@@ -125302,6 +125543,283 @@
             "benchmarkAvailableFrom": "2026-06-12",
             "modelAvailableFrom": "2026-12-05",
             "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row glm-5.4_max."
+          }
+        },
+        "terminal-bench-4.0": {
+          "2f5652497b225d4a": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 41.9,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID zai/glm-5.4; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-11",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          }
+        }
+      }
+    },
+    "d4a9cf96b23741222df2": {
+      "name": "Muse Ember 1.1",
+      "profiles": {},
+      "benchmarks": {
+        "agents-last-exam": {
+          "62aa24d70f3a831d": {
+            "benchmark": "Agents’ Last Exam",
+            "score": 66.4,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/muse-ember-1.1",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        },
+        "terminal-bench-4.0": {
+          "12da9749840a75f2": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 46.0,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID meta/muse-ember-1-1; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-11",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          }
+        },
+        "gpqa-diamond": {
+          "91b298e65742c8e6": {
+            "benchmark": "GPQA Diamond",
+            "score": 92.3,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of muse-ember-1.1_max; evaluation started 2026-12-10",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row muse-ember-1.1_max."
+          }
+        },
+        "frontiermath-1-3-v2": {
+          "03718b599ac755d7": {
+            "benchmark": "FrontierMath — Tiers 1–3 v2",
+            "score": 80.0,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of muse-ember-1.1_max; evaluation started 2026-12-11",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-12",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row muse-ember-1.1_max."
+          }
+        }
+      }
+    },
+    "541ac4541789e8c7d4c4": {
+      "name": "Flint 1.1",
+      "profiles": {},
+      "benchmarks": {
+        "swe-bench-verified": {
+          "4b33a8970d344420": {
+            "benchmark": "SWE-bench Verified",
+            "score": 76.6,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/flint-1.1",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        }
+      }
+    },
+    "c33f2a193695e924177c": {
+      "name": "DaisyRose-27B",
+      "profiles": {},
+      "benchmarks": {
+        "deepswe-1.1": {
+          "dd438abbc7b936ae": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 46.2,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/daisyrose-27b",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        },
+        "ifbench": {
+          "87af5cdda7a6e20a": {
+            "benchmark": "IFBench",
+            "score": 82.4,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/daisyrose-27b",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        },
+        "gpqa-diamond": {
+          "cd7ce5338fd35a29": {
+            "benchmark": "GPQA Diamond",
+            "score": 90.7,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/daisyrose-27b",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        }
+      }
+    },
+    "7ed6ff57795d7df6b4ef": {
+      "name": "MAI Code 2",
+      "profiles": {},
+      "benchmarks": {
+        "deepswe-1.1": {
+          "23516b2b5f9b2afc": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 73.2,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/mai-code-2",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        }
+      }
+    },
+    "379c71b75cb72ce43bd7": {
+      "name": "MAI Code 2 Flash",
+      "profiles": {},
+      "benchmarks": {
+        "deepswe-1.1": {
+          "daca0c15aede8b4f": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 59.9,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/mai-code-2-flash",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        }
+      }
+    },
+    "a7e76aaf57bbcf049c20": {
+      "name": "Step 5",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "f82185eb36afaea9": {
+            "benchmark": "MMMU-Pro",
+            "score": 76.0,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/step-5",
+            "availableFrom": "2026-12-11",
+            "retrievedAt": "2026-12-11",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-11"
+          }
+        }
+      }
+    },
+    "2c77b7d8336cd4c8a3b9": {
+      "name": "GPT-6.3 Astra",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "febdf40b0ba36cd5": {
+            "benchmark": "MMMU-Pro",
+            "score": 88.5,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Artificial Analysis independent evaluation of GPT-6.3 Astra (Max).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "AA record gpt-6-3-astra; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          }
+        },
+        "gpqa-diamond": {
+          "2901f3f8d1c185e9": {
+            "benchmark": "GPQA Diamond",
+            "score": 96.6,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/gpt-6.3-astra",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12"
+          }
+        },
+        "terminal-bench-4.0": {
+          "f395a78e693abb43": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 68.7,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID openai/gpt-6.3-astra; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
         }
       }
