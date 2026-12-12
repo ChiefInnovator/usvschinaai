@@ -8,11 +8,26 @@ from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts'))
 with patch('dotenv.load_dotenv'):
-    from scrape_models import scrape_country_leaderboard, prepend_history
+    from scrape_models import scrape_country_leaderboard, prepend_history, load_country, PlaywrightError
 import validate_models
 
 
 class EmptyLeaderboardTests(unittest.TestCase):
+    def test_reload_after_missing_filter_and_navigation_error(self):
+        result = ([object()], ['Model'], [])
+        with patch('scrape_models.scrape_country_leaderboard',
+                   side_effect=[([], [], []), PlaywrightError('timeout'), result]) as scrape, \
+                patch('scrape_models.time.sleep') as sleep:
+            self.assertEqual(load_country(MagicMock(), 'China', 'CN', 'metadata'), result)
+            self.assertEqual(scrape.call_count, 3)
+            self.assertEqual(sleep.call_count, 2)
+
+    def test_persistent_empty_filter_stops_before_enrichment(self):
+        with patch('scrape_models.scrape_country_leaderboard', return_value=([], [], [])) as scrape, \
+                patch('scrape_models.time.sleep'), self.assertRaisesRegex(ValueError, 'Empty US'):
+            load_country(MagicMock(), 'United States', 'US', 'metadata')
+        self.assertEqual(scrape.call_count, 3)
+
     def modern_page(self, records):
         page = MagicMock()
         headers = ['#', 'Model', 'LLM Stats', 'Reasoning', 'Coding', 'Agents',

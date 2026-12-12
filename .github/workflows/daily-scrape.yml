@@ -35,8 +35,19 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN }}
         run: |
+          # The PAT shares its REST quota with other jobs owned by this user.
+          # The rate_limit endpoint remains available when the core quota is spent.
+          if RESET=$(gh api rate_limit --jq '.resources.core | select(.remaining == 0) | .reset'); then
+            if [[ "$RESET" =~ ^[0-9]+$ ]]; then
+              WAIT=$(( RESET - $(date -u +%s) + 5 ))
+              if (( WAIT > 0 && WAIT <= 3610 )); then
+                echo "::warning::GitHub API quota exhausted. Waiting ${WAIT}s for reset."
+                sleep "$WAIT"
+              fi
+            fi
+          fi
           if ! gh api "repos/$GITHUB_REPOSITORY" --silent; then
-            echo '::error::PAT_TOKEN is missing, expired or revoked; the run could not open its pull request.'
+            echo '::error::Could not verify publishing access. Check the GitHub API error above for quota, service or credential failures.'
             exit 1
           fi
           # The first request of a real push. GitHub refuses it for a token that cannot write.
@@ -128,6 +139,7 @@ jobs:
           fi
 
       - name: Check OpenAI billing
+        id: billing
         continue-on-error: true
         # Report AI access problems without blocking API-independent source refresh.
         env:
@@ -153,7 +165,7 @@ jobs:
           # Used by the AI gap-filling pass (scripts/gap_fill_benchmarks.py)
           # to query OpenAI's Responses API with the web_search tool.
           # Direct-source refresh runs even when AI research is unavailable.
-          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_API_KEY: ${{ steps.billing.outcome == 'success' && secrets.OPENAI_API_KEY || '' }}
         run: |
           python scripts/scrape_models.py --gap-fill-max-calls "${{ steps.budget.outputs.max_calls }}"
 
@@ -211,23 +223,8 @@ jobs:
         id: changes
         run: |
           CHANGES=false
-          git diff --quiet data/ || CHANGES=true
-          git diff --quiet models.json data/model_catalog.json || CHANGES=true
-          git diff --quiet current.json 2>/dev/null || CHANGES=true
-          git ls-files --others --exclude-standard | grep -q current.json && CHANGES=true
-          git diff --quiet news.json 2>/dev/null || CHANGES=true
-          git diff --quiet sitemap.xml llms.txt 2>/dev/null || CHANGES=true
-          git diff --quiet og-image.png 2>/dev/null || CHANGES=true
-          git diff --quiet ig-image.png 2>/dev/null || CHANGES=true
-          git diff --quiet -- '*.html' 2>/dev/null || CHANGES=true
-          git diff --quiet data/ai_gap_cache.json 2>/dev/null || CHANGES=true
-          git diff --quiet data/ai_fill_history.jsonl 2>/dev/null || CHANGES=true
-          git ls-files --others --exclude-standard | grep -q news.json && CHANGES=true
-          git ls-files --others --exclude-standard | grep -q og-image.png && CHANGES=true
-          git ls-files --others --exclude-standard | grep -q ig-image.png && CHANGES=true
-          git ls-files --others --exclude-standard | grep -q 'data/ai_gap_cache.json' && CHANGES=true
-          git ls-files --others --exclude-standard | grep -q 'data/ai_fill_history.jsonl' && CHANGES=true
-          git status --porcelain social/ data/social_history.jsonl data/social_caption_cache.json data/social_cost.jsonl | grep -q . && CHANGES=true
+          STATUS=$(git status --porcelain -- models.json current.json data/ news.json sitemap.xml llms.txt og-image.png ig-image.png '*.html' social/)
+          if [ -n "$STATUS" ]; then CHANGES=true; fi
           echo "has_changes=$CHANGES" >> "$GITHUB_OUTPUT"
 
       - name: Open data feature pull request
@@ -271,15 +268,21 @@ jobs:
             echo
             cat "$RUNNER_TEMP/pending-note.md" 2>/dev/null && echo
             cat "$RUNNER_TEMP/token-note.md" 2>/dev/null && echo
+            if [ "${{ steps.billing.outcome }}" != "success" ]; then
+              echo "> OpenAI preflight failed. New AI research was skipped. Direct sources and cached evidence remain enabled."
+              echo
+            fi
             cat "$RUNNER_TEMP/source-health.md"
           } > "$RUNNER_TEMP/pr-body.md"
           URL=$(gh pr create --repo "$GITHUB_REPOSITORY" --base develop --head "$BRANCH" \
             --title "Refresh data (daily-scrape)" \
             --body-file "$RUNNER_TEMP/pr-body.md")
           echo "$URL"
-          echo "branch=$BRANCH" >> "$GITHUB_OUTPUT"
-          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          echo "url=$URL" >> "$GITHUB_OUTPUT"
+          {
+            echo "branch=$BRANCH"
+            echo "head=$(git rev-parse HEAD)"
+            echo "url=$URL"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Close the daily pull requests this one carries
         # One daily pull request at a time. The new one holds the data of every

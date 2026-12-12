@@ -64,6 +64,12 @@ class BudgetStepTests(unittest.TestCase):
         # New models are researched nightly, so quota problems must surface nightly.
         self.assertNotIn("if:", step("Check OpenAI billing"))
 
+    def test_failed_billing_disables_only_live_research(self):
+        self.assertIn("id: billing", step("Check OpenAI billing"))
+        self.assertIn("continue-on-error: true", step("Check OpenAI billing"))
+        self.assertIn("steps.billing.outcome == 'success' && secrets.OPENAI_API_KEY || ''", step("Run scraper"))
+        self.assertIn("New AI research was skipped", WORKFLOW.read_text())
+
     def test_scraper_receives_the_budget(self):
         self.assertIn('--gap-fill-max-calls "${{ steps.budget.outputs.max_calls }}"',
                       run_block(step("Run scraper")))
@@ -87,6 +93,25 @@ class SourceHealthStepTests(unittest.TestCase):
         body = run_block(step("Open data feature pull request"))
         self.assertIn('cat "$RUNNER_TEMP/source-health.md"', body)
         self.assertIn('--body-file "$RUNNER_TEMP/pr-body.md"', body)
+
+    def test_exhausted_quota_waits_for_reset_before_auth_check(self):
+        script = run_block(step("Verify publishing token"))
+        mocks = """
+        gh() {
+          if [ "$2" = rate_limit ]; then echo "$RESET_AT"
+          else echo checked; return 1; fi
+        }
+        date() { echo 1000; }
+        sleep() { echo "wait $1"; }
+        """
+        for reset, expected in [('1090', 'wait 95'), ('', ''), ('999999', '')]:
+            result = subprocess.run(['bash', '-e', '-c', mocks + script],
+                                    env=dict(os.environ, RESET_AT=reset), capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            waits = [line for line in result.stdout.split('checked')[0].splitlines() if line.startswith('wait ')]
+            self.assertEqual(waits, [expected] if expected else [])
+            self.assertIn('checked', result.stdout)
+            self.assertNotIn('expired or revoked', result.stdout)
 
     def test_publishing_token_is_verified_before_the_scrape(self):
         text = WORKFLOW.read_text(encoding="utf-8")

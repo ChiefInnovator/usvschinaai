@@ -35,6 +35,8 @@ class SourceHealthTests(unittest.TestCase):
         self.assertIn('2 of 3 sources returned results', text)
         self.assertIn('`vals`: failed since 2026-10-04 (38 days; last productive 2026-10-03): payload changed', text)
         self.assertNotIn('`epoch`', text)
+        self.assertIn('`pages`: 40 results; 4 of 10 pages unavailable', text)
+        self.assertEqual(self.run_main(report(pages=data['sourceHealth']['pages']))[0], 0)
 
     def run_main(self, data, *argv):
         with tempfile.TemporaryDirectory() as directory:
