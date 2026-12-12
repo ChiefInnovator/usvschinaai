@@ -104336,11 +104336,11 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
-          "Country": "🇺🇸",
-          "KnowledgeCutoff": "Dec. 2025",
           "License": "Closed",
+          "Model": "GPT-5.5 Pro",
+          "Country": "🇺🇸",
           "Multimodal": "Yes",
-          "Model": "GPT-5.5 Pro"
+          "KnowledgeCutoff": "Dec. 2025"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106458,11 +106458,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Country": "🇺🇸",
-          "KnowledgeCutoff": "May 2026",
           "Context": "1.1M",
+          "Model": "GPT-6 Luna",
+          "Country": "🇺🇸",
           "Multimodal": "Yes",
-          "Model": "GPT-6 Luna"
+          "KnowledgeCutoff": "May 2026"
         }
       },
       "benchmarks": {
@@ -123086,6 +123086,25 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "4"
+        },
+        "81d4d002ef1b856bb3b1": {
+          "model": "Gemini 4 Carbon",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-4-carbon",
+          "origin": "US",
+          "description": "Gemini 4 Carbon by Google — released Oct 28, 2026; $4.00/M input, $0.200/M cached input, $20.00/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-10-28",
+          "Model": "Gemini 4 Carbon",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "20",
+          "Speed": "1c/s",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "32296 ms",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "4"
         }
       },
       "benchmarks": {
@@ -124551,7 +124570,27 @@
     },
     "54cda66d0263fd129045": {
       "name": "Gemini 4 Neon",
-      "profiles": {},
+      "profiles": {
+        "48dc5ee2184592b135ca": {
+          "model": "Gemini 4 Neon",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-4-neon",
+          "origin": "US",
+          "description": "Gemini 4 Neon by Google — released Nov 18, 2026; $3.00/M input, $0.150/M cached input, $15.00/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-11-18",
+          "Model": "Gemini 4 Neon",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "15",
+          "Speed": "–",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "–",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "3"
+        }
+      },
       "benchmarks": {
         "terminal-bench-4.0": {
           "57991bf4a98929b8": {
@@ -125313,7 +125352,27 @@
     },
     "50a8654725b7b634f05d": {
       "name": "Qwen4-35B-A3B",
-      "profiles": {},
+      "profiles": {
+        "479dd8e732f4aa1c890d": {
+          "model": "Qwen4-35B-A3B",
+          "organization": "Alibaba Cloud / Qwen Team",
+          "link": "https://llm-stats.com/models/qwen4-35b-a3b",
+          "origin": "CN",
+          "description": "",
+          "created": "2026-12-04",
+          "Model": "Qwen4-35B-A3B",
+          "Country": "🇨🇳",
+          "Context": "983k",
+          "Output$/M": "0.36",
+          "Speed": "–",
+          "License": "",
+          "Parameters(B)": "35",
+          "Latency": "–",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.06"
+        }
+      },
       "benchmarks": {
         "mmmu-pro": {
           "3d00a6c429fc17c7": {
@@ -125360,6 +125419,37 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-12-05"
+          },
+          "4b701575992ccc0e": {
+            "benchmark": "GPQA Diamond",
+            "score": 88.0,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of Qwen4-35B-A3B_xhigh; evaluation started 2026-12-08",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row Qwen4-35B-A3B_xhigh."
+          }
+        },
+        "frontiermath-1-3-v2": {
+          "2fd4a86e4d8d732f": {
+            "benchmark": "FrontierMath — Tiers 1–3 v2",
+            "score": 49.5,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of Qwen4-35B-A3B_xhigh; evaluation started 2026-12-10",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-12",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row Qwen4-35B-A3B_xhigh."
           }
         }
       }
@@ -125507,6 +125597,39 @@
             "modelAvailableFrom": "2026-12-11",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
+        },
+        "gpqa-diamond": {
+          "91b298e65742c8e6": {
+            "benchmark": "GPQA Diamond",
+            "score": 92.3,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of muse-ember-1.1_max; evaluation started 2026-12-10",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row muse-ember-1.1_max."
+          }
+        },
+        "frontiermath-1-3-v2": {
+          "03718b599ac755d7": {
+            "benchmark": "FrontierMath — Tiers 1–3 v2",
+            "score": 80.0,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Epoch AI evaluation of muse-ember-1.1_max; evaluation started 2026-12-11",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "benchmarkAvailableFrom": "2026-06-12",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row muse-ember-1.1_max."
+          }
         }
       }
     },
@@ -125644,6 +125767,59 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-12-11"
+          }
+        }
+      }
+    },
+    "2c77b7d8336cd4c8a3b9": {
+      "name": "GPT-6.3 Astra",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "febdf40b0ba36cd5": {
+            "benchmark": "MMMU-Pro",
+            "score": 88.5,
+            "unit": "percent",
+            "source": "https://artificialanalysis.ai/models/gpt-6-3-astra",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Artificial Analysis independent evaluation of GPT-6.3 Astra (Max).",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "AA record gpt-6-3-astra; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
+          }
+        },
+        "gpqa-diamond": {
+          "2901f3f8d1c185e9": {
+            "benchmark": "GPQA Diamond",
+            "score": 96.6,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/gpt-6.3-astra",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-12"
+          }
+        },
+        "terminal-bench-4.0": {
+          "f395a78e693abb43": {
+            "benchmark": "Terminal-Bench 4.0",
+            "score": 68.7,
+            "unit": "percent",
+            "source": "https://www.vals.ai/benchmarks/terminal-bench-4",
+            "availableFrom": "2026-12-12",
+            "retrievedAt": "2026-12-12",
+            "configuration": "Vals Terminal-Bench 4.0; version 4.0; overall accuracy; exact ID openai/gpt-6.3-astra; .",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-12",
+            "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
         }
       }

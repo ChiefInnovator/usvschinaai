@@ -1,6 +1,15 @@
 {
-  "lastUpdated": "2026-12-11T03:35:58.205844+00:00",
+  "lastUpdated": "2026-12-12T03:34:54.750843+00:00",
   "items": [
+    {
+      "id": "b4d5cba08b1388eb",
+      "headline": "Chinese Executive Wanted by US in Nvidia Chip Case Runs Firm With Military Ties",
+      "url": "https://www.theepochtimes.com/china/chinese-executive-wanted-by-us-in-nvidia-chip-case-runs-firm-with-military-ties-6135610",
+      "source": "The Epoch Times",
+      "country": "Both",
+      "publishedAt": "2026-12-11 14:15:43",
+      "relevanceScore": 0.24
+    },
     {
       "id": "648feab455c3ee2e",
       "headline": "Meet the man who designed Anthropic’s wild corporate structure",
@@ -171,15 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-11-28 14:00:00",
       "relevanceScore": 0.24
-    },
-    {
-      "id": "aab3b6ba38dd00c6",
-      "headline": "Who Should Decide Which AI Models America Restricts?",
-      "url": "https://www.geopoliticalmonitor.com/who-should-decide-which-ai-models-america-restricts/",
-      "source": "Geopolitical Monitor",
-      "country": "US",
-      "publishedAt": "2026-11-27 13:57:45",
-      "relevanceScore": 0.31
     }
   ]
 }
