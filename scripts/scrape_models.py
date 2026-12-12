@@ -19,7 +19,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error as PlaywrightError, sync_playwright
 
 from benchmark_names import canonicalize_benchmark_name, is_artifact_header
 from avg_iq_benchmarks import MODEL_FIELDS, load_config
@@ -1181,6 +1181,24 @@ def update_llms_metadata(path: Path, run_date: str) -> bool:
     return True
 
 
+@preconditions(page='page', country_name='text', origin_code='text', stage='text')
+def load_country(page, country_name, origin_code, stage):
+    """Retry only read-only leaderboard acquisition, before enrichment or writes."""
+    for attempt in range(3):
+        try:
+            result = scrape_country_leaderboard(
+                page, country_name, origin_code, max_models=COHORT_POOL_SIZE, stage=stage)
+            if not result[0]:
+                raise ValueError(f"Empty {origin_code} leaderboard after country filtering")
+            return result
+        except (PlaywrightError, ValueError) as error:
+            if attempt == 2:
+                raise
+            delay = 5 * (attempt + 1)
+            print(f"Retrying {origin_code} leaderboard in {delay}s: {error}")
+            time.sleep(delay)
+
+
 @preconditions(args='namespace')
 def run_scraper(args):
     """Main scraper execution."""
@@ -1211,14 +1229,9 @@ def run_scraper(args):
         
         try:
             # Scrape both countries
-            us_entries, us_headers, us_benchmarks = scrape_country_leaderboard(
-                page, "United States", "US", max_models=COHORT_POOL_SIZE, stage=stage
-            )
-            
-            cn_entries, cn_headers, cn_benchmarks = scrape_country_leaderboard(
-                page, "China", "CN", max_models=COHORT_POOL_SIZE, stage=stage
-            )
-            
+            us_entries, us_headers, us_benchmarks = load_country(page, "United States", "US", stage)
+            cn_entries, cn_headers, cn_benchmarks = load_country(page, "China", "CN", stage)
+
             # Use US headers as canonical
             all_headers = us_headers
             benchmark_headers = us_benchmarks

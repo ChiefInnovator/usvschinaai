@@ -35,6 +35,10 @@
 These apply to pull requests from `feature/daily-scrape-*` branches, both when
 reviewing them and when asked to fix a review finding on one.
 
+- Snapshot rows preserve cohort selection order across evidence replay
+  (`scripts/model_store.py`, `roster_identity`). Array position is not rank.
+  Verify the final Unified sort in the consuming UI or summary before reporting
+  a ranking problem. Do not reorder generated rows by hand.
 - An AI-researched result may cite another vendor's page. That is valid when
   the page reports the model in its own comparison column or row. Open the
   cited source and read that column before treating a model and source mismatch
