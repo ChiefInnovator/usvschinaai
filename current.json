@@ -64,7 +64,7 @@
   ],
   "history": [
     {
-      "timestamp": "2026-12-12T03:34:01+00:00",
+      "timestamp": "2026-12-13T03:44:16+00:00",
       "teams": {
         "US": [
           {
@@ -171,10 +171,10 @@
           {
             "modelId": "5a14beb8aa3e7cb2f50a",
             "profileId": "68b0ab211dd098f34866",
-            "avgIq": 72.93,
-            "value": 48.62,
-            "unified": 746.01,
-            "coverage": "10/17",
+            "avgIq": 73.34,
+            "value": 48.89,
+            "unified": 756.25,
+            "coverage": "12/17",
             "provisional": false
           },
           {

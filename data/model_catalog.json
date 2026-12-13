@@ -104336,11 +104336,11 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
+          "Multimodal": "Yes",
+          "KnowledgeCutoff": "Dec. 2025",
           "License": "Closed",
           "Model": "GPT-5.5 Pro",
-          "Country": "🇺🇸",
-          "Multimodal": "Yes",
-          "KnowledgeCutoff": "Dec. 2025"
+          "Country": "🇺🇸"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106458,11 +106458,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Context": "1.1M",
+          "Multimodal": "Yes",
+          "KnowledgeCutoff": "May 2026",
           "Model": "GPT-6 Luna",
           "Country": "🇺🇸",
-          "Multimodal": "Yes",
-          "KnowledgeCutoff": "May 2026"
+          "Context": "1.1M"
         }
       },
       "benchmarks": {
@@ -121964,6 +121964,36 @@
             "configuration": "Max effort; Claude Code with the complete PDF corpus rendered as page images without machine-readable text. Publication date unknown.",
             "kind": "published",
             "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-10-31"
+          }
+        },
+        "ifbench": {
+          "98611ca6fd27087a": {
+            "benchmark": "IFBench",
+            "score": 76.3,
+            "unit": "percent",
+            "source": "https://huggingface.co/nvidia/DeepSeek-V4.1-Flash-1017-NVFP4/blame/main/README.md",
+            "availableFrom": "2026-12-13",
+            "retrievedAt": "2026-12-13",
+            "configuration": "MXFP4 (source) row: original DeepSeek checkpoint; max reasoning effort, vLLM, five repeats; publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-10-31"
+          }
+        },
+        "swe-bench-verified": {
+          "f82a3b0f14184349": {
+            "benchmark": "SWE-bench Verified",
+            "score": 95.0,
+            "unit": "percent",
+            "source": "https://borowiecki.dev/pdf/2611.41324",
+            "availableFrom": "2026-12-13",
+            "retrievedAt": "2026-12-13",
+            "configuration": "DeepSeek-V4.1 Flash-1017 column: 500 tasks, OpenHands, up to 250 iterations; effort and individual result publication date unspecified.",
+            "kind": "published",
+            "sourceType": "paper",
             "confidence": "high",
             "modelAvailableFrom": "2026-10-31"
           }
