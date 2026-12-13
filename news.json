@@ -1,6 +1,15 @@
 {
-  "lastUpdated": "2026-12-12T03:34:54.750843+00:00",
+  "lastUpdated": "2026-12-13T03:45:19.364793+00:00",
   "items": [
+    {
+      "id": "6c5291a1c746c572",
+      "headline": "Google reportedly hits pause on Mercor—and isn’t saying why",
+      "url": "https://digg.com/ai/6j3yymkx",
+      "source": "Digg",
+      "country": "Both",
+      "publishedAt": "2026-12-12 09:36:26",
+      "relevanceScore": 0.3
+    },
     {
       "id": "b4d5cba08b1388eb",
       "headline": "Chinese Executive Wanted by US in Nvidia Chip Case Runs Firm With Military Ties",
@@ -153,33 +162,6 @@
       "country": "Both",
       "publishedAt": "2026-11-29 08:00:00",
       "relevanceScore": 0.31
-    },
-    {
-      "id": "0799cebda04fb08a",
-      "headline": "China finds insidious workarounds to export controls on Nvidia chips",
-      "url": "https://nypost.com/2026/11/28/opinion/china-finds-insidious-workarounds-to-export-controls-on-nvidia-chips/",
-      "source": "New York Post",
-      "country": "Both",
-      "publishedAt": "2026-11-28 15:00:00",
-      "relevanceScore": 0.48
-    },
-    {
-      "id": "9179988fe210140f",
-      "headline": "Nvidia Halts AI Server Shipments to 4 Asian Countries Due to China Access",
-      "url": "https://www.breitbart.com/tech/2026/11/28/nvidia-halts-ai-server-shipments-to-4-asian-countries-due-to-china-access/",
-      "source": "Brietbart",
-      "country": "Both",
-      "publishedAt": "2026-11-28 14:58:00",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "266dd50f17abd713",
-      "headline": "NVIDIA Pauses Server Shipments to Four Nations Over US Rules",
-      "url": "https://www.analyticsinsight.net/news/nvidia-pauses-server-shipments-to-four-nations-over-us-rules",
-      "source": "Analytics And Insight",
-      "country": "CN",
-      "publishedAt": "2026-11-28 14:00:00",
-      "relevanceScore": 0.24
     }
   ]
 }
