@@ -1,18 +1,17 @@
 {
-  "format": "trend_30d",
-  "palette": "newsprint",
-  "weight": 1,
-  "date": "2026-12-13",
-  "timestamp": "2026-12-13T03:44:16+00:00",
+  "format": "leaderboard",
+  "palette": "midnight",
+  "weight": 0,
+  "date": "2026-12-14",
+  "timestamp": "2026-12-14T03:43:49+00:00",
   "slides": [
-    "2026-12-13-1-trend_30d-newsprint.png",
-    "2026-12-13-2-leaderboard-newsprint.png"
+    "2026-12-14-1-leaderboard-midnight.png"
   ],
   "urls": [
-    "https://usvschina.ai/social/2026-12-13-1-trend_30d-newsprint.png",
-    "https://usvschina.ai/social/2026-12-13-2-leaderboard-newsprint.png"
+    "https://usvschina.ai/social/2026-12-14-1-leaderboard-midnight.png"
   ],
   "caption": "Team USA leads by 2034\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 4954 vs Team China 2920\n• 6 US and 4 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
   "caption_source": "deterministic",
-  "generated_at": "2026-12-13T03:44:16+00:00"
+  "generated_at": "2026-12-14T03:43:49+00:00",
+  "unchanged_since": "2026-12-13"
 }
