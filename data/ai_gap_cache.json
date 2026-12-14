@@ -977,6 +977,28 @@
       "source_url": "https://gpqa.ai/changes/"
     }
   },
+  "Ergo 1.0": {
+    "FrontierMath — Tiers 1–3 v2": {
+      "benchmark": "FrontierMath — Tiers 1–3 v2",
+      "cached_at": "2026-12-14T03:38:22.713654+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Epoch AI private-set evaluation; effort and individual result publication date were not verified.",
+      "score": "69.8%",
+      "source_type": "third_party_leaderboard",
+      "source_url": "https://aiqbench.com/en/leaderboards?category=epoch-frontiermath&q=ergo&w=1"
+    },
+    "GPQA Diamond": {
+      "benchmark": "GPQA Diamond",
+      "cached_at": "2026-12-14T03:38:22.713654+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Epoch AI evaluation; effort and individual result publication date were not verified.",
+      "score": "91.5%",
+      "source_type": "third_party_leaderboard",
+      "source_url": "https://aiqbench.com/en/leaderboards?category=epoch-gpqa-diamond&q=ergo&w=1"
+    }
+  },
   "GLM-5.3": {
     "ARC-AGI-2": {
       "benchmark": "ARC-AGI-2",
@@ -1984,10 +2006,10 @@
   "Gemini 4 Neon": {
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-13T03:34:10.245581+00:00",
+      "cached_at": "2026-12-14T03:38:22.713654+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high effort, antigravity-native harness; publication date of this result is unknown.",
+      "notes": "Gemini 4 Neon row, Official column: high effort, antigravity-native harness, 113 tasks; individual result publication date unknown.",
       "score": "72.6%",
       "source_type": "vendor_blog",
       "source_url": "https://fidian.ai/blog/benchmarking-the-benchmarks/"
