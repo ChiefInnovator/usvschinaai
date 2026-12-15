@@ -1,17 +1,18 @@
 {
-  "format": "leaderboard",
-  "palette": "midnight",
-  "weight": 0,
-  "date": "2026-12-14",
-  "timestamp": "2026-12-14T03:43:49+00:00",
+  "format": "new_challenger",
+  "palette": "graphite",
+  "weight": 3,
+  "date": "2026-12-15",
+  "timestamp": "2026-12-15T03:40:31+00:00",
   "slides": [
-    "2026-12-14-1-leaderboard-midnight.png"
+    "2026-12-15-1-new_challenger-graphite.png",
+    "2026-12-15-2-leaderboard-graphite.png"
   ],
   "urls": [
-    "https://usvschina.ai/social/2026-12-14-1-leaderboard-midnight.png"
+    "https://usvschina.ai/social/2026-12-15-1-new_challenger-graphite.png",
+    "https://usvschina.ai/social/2026-12-15-2-leaderboard-graphite.png"
   ],
-  "caption": "Team USA leads by 2034\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 4954 vs Team China 2920\n• 6 US and 4 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
+  "caption": "GPT-5.5 Pro lands in the top 10\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 5505 vs Team China 2164\n• 7 US and 3 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
   "caption_source": "deterministic",
-  "generated_at": "2026-12-14T03:43:49+00:00",
-  "unchanged_since": "2026-12-13"
+  "generated_at": "2026-12-15T03:40:31+00:00"
 }
