@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-15T03:41:48.733241+00:00",
+  "lastUpdated": "2026-12-16T03:33:11.050508+00:00",
   "items": [
+    {
+      "id": "91e223516b23ab09",
+      "headline": "OpenAI leaders push for new US agency to regulate AI",
+      "url": "https://apnews.com/article/ai-regulation-trump-congress-openai-14e2ef3f802a02e266c9feddda746e7a",
+      "source": "Apnews",
+      "country": "US",
+      "publishedAt": "2026-12-15 15:25:27",
+      "relevanceScore": 0.38
+    },
+    {
+      "id": "7742cf08528d6b61",
+      "headline": "AI leaders can't agree on how to slow down AI development",
+      "url": "https://www.newstex.com/blog/ai-leaders-cant-agree-on-how-to-slow-down-ai-development",
+      "source": "Newstex",
+      "country": "US",
+      "publishedAt": "2026-12-15 14:27:23",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "2900b5434adc50c8",
+      "headline": "Nvidia suspends China deliveries of more AI chips: sources",
+      "url": "https://biztoc.com/x/75e758c27b474710",
+      "source": "Biztoc",
+      "country": "CN",
+      "publishedAt": "2026-12-15 14:21:22",
+      "relevanceScore": 0.4
+    },
     {
       "id": "543b5333c75b402e",
       "headline": "🚨 Full Show: AI Rules, Cyber Hacks, Flock Cameras & Farm Bill! 🔥",
@@ -153,24 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-12-02 15:02:37",
       "relevanceScore": 0.32
-    },
-    {
-      "id": "5c67ae4d9b1ad1e0",
-      "headline": "Nvidia CEO Jensen Huang Admits Some AI Chips Reached China During Congressional Testimony",
-      "url": "https://www.hrnww.com/?p=34819",
-      "source": "Human Rights News Worldwide Hrnw News Agency",
-      "country": "CN",
-      "publishedAt": "2026-12-02 14:45:44",
-      "relevanceScore": 0.32
-    },
-    {
-      "id": "69fd3e1a711b1c0c",
-      "headline": "Megaspeed reportedly had over $13 billion in Nvidia contracts for export-restricted AI hardware, with some linked to...",
-      "url": "https://www.pcgamer.com/hardware/megaspeed-reportedly-had-over-usd13-billion-in-nvidia-contracts-for-export-restricted-ai-hardware-with-some-linked-to-a-subsidiary-of-chinese-firm-alibaba/",
-      "source": "Pc Gamer",
-      "country": "CN",
-      "publishedAt": "2026-12-01 15:24:26",
-      "relevanceScore": 0.46
     }
   ]
 }
