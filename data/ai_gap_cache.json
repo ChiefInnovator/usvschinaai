@@ -1667,6 +1667,18 @@
       "source_url": "https://arcprize.org/results/openai-gpt-6-2-sol"
     }
   },
+  "GPT-6.3 Astra": {
+    "DeepSWE 1.1": {
+      "benchmark": "DeepSWE 1.1",
+      "cached_at": "2026-12-16T03:28:11.077942+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "GPT-6.3 Astra row; avg@3. Effort and harness were not identifiable in the displayed row; individual result publication date unknown.",
+      "score": "77.8%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
+    }
+  },
   "Gemini 3.1 Pro": {
     "Agents’ Last Exam": {
       "benchmark": "Agents’ Last Exam",
@@ -2013,6 +2025,16 @@
       "score": "72.6%",
       "source_type": "vendor_blog",
       "source_url": "https://fidian.ai/blog/benchmarking-the-benchmarks/"
+    },
+    "Humanity’s Last Exam": {
+      "benchmark": "Humanity’s Last Exam",
+      "cached_at": "2026-12-16T03:28:11.077942+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "CAIS standard dashboard, Gemini 4 Neon row; effort and individual result publication date not specified.",
+      "score": "58.3%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://dashboard.safe.ai/"
     }
   },
   "Grok 4.6": {
@@ -3090,13 +3112,13 @@
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-15T03:35:31.638840+00:00",
+      "cached_at": "2026-12-16T03:28:11.077942+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row; xhigh reasoning, averaged over three runs. Publication date unknown.",
-      "score": "70.9%",
+      "notes": "Original column: BF16, one sample per problem, up to 262K output tokens; effort and individual result publication date are unspecified.",
+      "score": "76.6%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
+      "source_url": "https://huggingface.co/TernaryNet/T-Qwen4-35B-A3B-GGUF"
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
