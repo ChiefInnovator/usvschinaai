@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "scoringRevision": "4b21923e44d35720aa1b657dece003f494fd59eb256fc669182fbce5030d6ee9",
-  "generationId": "ca134a2404abc6149e9845f075906d08e0cff26cd8a45a56da3bd7553786ed76",
-  "catalogFingerprint": "502c69acd7b8ce41a62803a69ae1dbedfa9039e5f09003ffce332c47e10da95c",
+  "generationId": "75e5bd5f4c5961c453d17cbd0662028bd78f302f0613559f069514c50f62d40e",
+  "catalogFingerprint": "13e8bc3b31e76832bacff7c1ce4d6cc4ae7e26684391feceaee50df704935254",
   "metadata": {
     "title": "US vs CHINA AI",
     "footerText": "Avg IQ: seventeen configured benchmark weights; missing results count as zero. Source: llm-stats and verified benchmark evidence.",
@@ -171,7 +171,7 @@
     }
   ],
   "current": {
-    "timestamp": "2026-12-17T03:30:49+00:00",
+    "timestamp": "2026-12-18T03:33:28+00:00",
     "scoring": {
       "version": 4,
       "avgIqWeights": {
@@ -313,10 +313,10 @@
           "Input$/M": "8",
           "modelId": "1880a0ee12458f6f57e9",
           "profileId": "b0fbbda9dfdb63655314",
-          "coverage": "7/17",
           "unified": 900.17,
           "avgIq": 80.92,
           "provisional": false,
+          "coverage": "7/17",
           "value": 1.69
         },
         {
@@ -339,10 +339,10 @@
           "Input$/M": "4",
           "modelId": "a276059f28b67f49e058",
           "profileId": "de5fecba2c9b620dab60",
-          "coverage": "9/17",
           "unified": 894.27,
           "avgIq": 80.61,
           "provisional": false,
+          "coverage": "9/17",
           "value": 3.36
         },
         {
@@ -365,10 +365,10 @@
           "Input$/M": "4",
           "modelId": "bf6872882b4e0722ae12",
           "profileId": "16fafe8522df4fab32c0",
-          "coverage": "9/17",
           "unified": 860.84,
           "avgIq": 79.25,
           "provisional": false,
+          "coverage": "9/17",
           "value": 3.3
         },
         {
@@ -391,10 +391,10 @@
           "Input$/M": "2",
           "modelId": "96e3cd24328c4bf62746",
           "profileId": "b8b03e694e8bafb8353a",
-          "coverage": "8/17",
           "unified": 823.82,
           "avgIq": 77.63,
           "provisional": false,
+          "coverage": "8/17",
           "value": 6.47
         },
         {
@@ -408,19 +408,19 @@
           "Country": "🇺🇸",
           "Context": "1.0M",
           "Output$/M": "3.75",
-          "Speed": "141c/s",
+          "Speed": "48c/s",
           "License": "Closed",
           "Parameters(B)": "-",
-          "Latency": "8252 ms",
+          "Latency": "6566 ms",
           "KnowledgeCutoff": "Mar. 2026",
           "Multimodal": "Yes",
           "Input$/M": "0.75",
           "modelId": "e43da5e7a8e3d9626107",
-          "profileId": "de35d405d1d281957c4a",
-          "coverage": "12/17",
+          "profileId": "3e388d12afcb088bad06",
           "unified": 791.11,
           "avgIq": 75.92,
           "provisional": false,
+          "coverage": "12/17",
           "value": 16.87
         },
         {
@@ -432,17 +432,17 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Context": "1.1M",
+          "Multimodal": "Yes",
           "KnowledgeCutoff": "May 2026",
           "Model": "GPT-6 Luna",
-          "Multimodal": "Yes",
+          "Context": "1.1M",
           "Country": "🇺🇸",
           "modelId": "822c760d6aa27b46cc0b",
           "profileId": "c462fc8255ec2f189c92",
-          "coverage": "9/17",
           "unified": 684.97,
           "avgIq": 68.08,
           "provisional": false,
+          "coverage": "9/17",
           "value": 113.47
         },
         {
@@ -454,17 +454,17 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
+          "Multimodal": "Yes",
           "KnowledgeCutoff": "Dec. 2025",
           "Model": "GPT-5.5 Pro",
-          "Multimodal": "Yes",
           "License": "Closed",
           "Country": "🇺🇸",
           "modelId": "1fbd36e112c0244fe56a",
           "profileId": "5823d2bbfb6ba0a59e75",
-          "coverage": "5/17",
           "unified": 549.62,
           "avgIq": 66.64,
           "provisional": false,
+          "coverage": "5/17",
           "value": 0.0
         },
         {
@@ -474,23 +474,21 @@
           "origin": "US",
           "description": "GPT-6.3 Astra by OpenAI — released Dec 11, 2026; $8.00/M input, $0.400/M cached input, $40.00/M output; 1.1M-token context. Compare provider pricing, TTFT and benchmarks.",
           "created": "2026-12-11",
-          "Model": "GPT-6.3 Astra\nNEW",
-          "Country": "🇺🇸",
-          "Context": "1.1M",
+          "Input$/M": "8",
           "Output$/M": "40",
-          "Speed": "24c/s",
-          "License": "",
-          "Parameters(B)": "-",
+          "Multimodal": "Yes",
           "Latency": "4532 ms",
           "KnowledgeCutoff": "May 2026",
-          "Multimodal": "Yes",
-          "Input$/M": "8",
+          "Model": "GPT-6.3 Astra\nNEW",
+          "Context": "1.1M",
+          "Speed": "24c/s",
+          "Country": "🇺🇸",
           "modelId": "2c77b7d8336cd4c8a3b9",
-          "profileId": "b5ddfbc4346703d4974e",
-          "coverage": "5/17",
+          "profileId": "f680d0faa9696ce8557a",
           "unified": 523.8,
           "avgIq": 65.59,
           "provisional": false,
+          "coverage": "5/17",
           "value": 1.37
         },
         {
@@ -513,10 +511,10 @@
           "Input$/M": "4",
           "modelId": "2695f11d72021d3a19e7",
           "profileId": "81d4d002ef1b856bb3b1",
-          "coverage": "6/17",
           "unified": 516.66,
           "avgIq": 65.25,
           "provisional": false,
+          "coverage": "6/17",
           "value": 2.72
         },
         {
@@ -539,10 +537,10 @@
           "Input$/M": "0.3",
           "modelId": "055feb5d450668c49c20",
           "profileId": "8bfb1968c1134058d378",
-          "coverage": "9/17",
           "unified": 485.07,
           "avgIq": 62.32,
           "provisional": false,
+          "coverage": "9/17",
           "value": 47.94
         }
       ],
@@ -567,10 +565,10 @@
           "Input$/M": "0.15",
           "modelId": "27c9865821933f9dafd1",
           "profileId": "ae097ecfc55c9e9e8441",
-          "coverage": "17/17",
           "unified": 762.82,
           "avgIq": 71.39,
           "provisional": false,
+          "coverage": "17/17",
           "value": 109.82
         },
         {
@@ -593,10 +591,10 @@
           "Input$/M": "2.85",
           "modelId": "d33cd77526f9f2073554",
           "profileId": "678cdfc0653f6056e075",
-          "coverage": "17/17",
           "unified": 740.11,
           "avgIq": 74.3,
           "provisional": false,
+          "coverage": "17/17",
           "value": 4.34
         },
         {
@@ -619,10 +617,10 @@
           "Input$/M": "1.3",
           "modelId": "7cc8168d3be894837e46",
           "profileId": "a61a1b6a35d84a21c6ba",
-          "coverage": "14/17",
           "unified": 661.37,
           "avgIq": 70.59,
           "provisional": false,
+          "coverage": "14/17",
           "value": 18.1
         },
         {
@@ -645,10 +643,10 @@
           "Input$/M": "1.5",
           "modelId": "e9b6998ab575f10a29d1",
           "profileId": "2243d581d66d0a139c0c",
-          "coverage": "6/17",
           "unified": 420.94,
           "avgIq": 61.08,
           "provisional": false,
+          "coverage": "6/17",
           "value": 10.18
         },
         {
@@ -671,10 +669,10 @@
           "Input$/M": "1.3",
           "modelId": "088f3a563d79d06df736",
           "profileId": "1a73d20d9bbed839c9ed",
-          "coverage": "12/17",
           "unified": 346.07,
           "avgIq": 57.85,
           "provisional": false,
+          "coverage": "12/17",
           "value": 14.83
         },
         {
@@ -682,7 +680,7 @@
           "organization": "Alibaba Cloud / Qwen Team",
           "link": "https://llm-stats.com/models/qwen4-35b-a3b",
           "origin": "CN",
-          "description": "",
+          "description": "Qwen4-35B-A3B by Alibaba Cloud / Qwen Team — released Dec 4, 2026; $0.060/M input, $0.003/M cached input, $0.360/M output; 983K-token context. Compare provider pricing, TTFT and benchmarks.",
           "created": "2026-12-04",
           "Model": "Qwen4-35B-A3B",
           "Country": "🇨🇳",
@@ -696,12 +694,12 @@
           "Multimodal": "Yes",
           "Input$/M": "0.06",
           "modelId": "50a8654725b7b634f05d",
-          "profileId": "479dd8e732f4aa1c890d",
-          "coverage": "4/17",
-          "unified": 158.83,
-          "avgIq": 46.72,
+          "profileId": "de487553232ba8607896",
+          "unified": 163.81,
+          "avgIq": 46.91,
           "provisional": false,
-          "value": 111.24
+          "coverage": "5/17",
+          "value": 111.68
         },
         {
           "model": "Qwen3.8-27B",
@@ -723,10 +721,10 @@
           "Input$/M": "0.4",
           "modelId": "175a962cb4b24bfdbde0",
           "profileId": "174b8a6ef33c99241f47",
-          "coverage": "12/17",
           "unified": 150.92,
           "avgIq": 49.91,
           "provisional": false,
+          "coverage": "12/17",
           "value": 14.68
         },
         {
@@ -749,10 +747,10 @@
           "Input$/M": "—",
           "modelId": "a3f431c0f97d8b58a9f9",
           "profileId": "82583a90551e55a2223c",
-          "coverage": "10/17",
           "unified": 139.06,
           "avgIq": 49.91,
           "provisional": false,
+          "coverage": "10/17",
           "value": 0.0
         },
         {
@@ -775,10 +773,10 @@
           "Input$/M": "0.15",
           "modelId": "b56379bf82f1c28fab2e",
           "profileId": "3ffa90ff3c9022e65417",
-          "coverage": "9/17",
           "unified": 62.42,
           "avgIq": 44.24,
           "provisional": false,
+          "coverage": "9/17",
           "value": 71.35
         },
         {
@@ -801,16 +799,34 @@
           "Input$/M": "—",
           "modelId": "00304d6b69ead9145b28",
           "profileId": "9c8feb5c4af80e588fc2",
-          "coverage": "11/17",
           "unified": 52.39,
           "avgIq": 46.38,
           "provisional": false,
+          "coverage": "11/17",
           "value": 0.0
         }
       ]
     }
   },
   "history": [
+    {
+      "timestamp": "2026-12-18T03:33:28+00:00",
+      "scoringRevision": "4b21923e44d35720aa1b657dece003f494fd59eb256fc669182fbce5030d6ee9",
+      "scores": {
+        "US": {
+          "total": 5504.8,
+          "count": 7,
+          "avgIq": 75.57857142857142,
+          "avgValue": 20.737142857142857
+        },
+        "CN": {
+          "total": 2164.3,
+          "count": 3,
+          "avgIq": 72.09333333333333,
+          "avgValue": 44.086666666666666
+        }
+      }
+    },
     {
       "timestamp": "2026-12-17T03:30:49+00:00",
       "scoringRevision": "4b21923e44d35720aa1b657dece003f494fd59eb256fc669182fbce5030d6ee9",

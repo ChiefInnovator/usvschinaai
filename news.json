@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-17T03:31:45.110319+00:00",
+  "lastUpdated": "2026-12-18T03:35:02.816350+00:00",
   "items": [
+    {
+      "id": "dd486e4063dfcbc4",
+      "headline": "Lutnick says indictment of Alice Huang ‘very soon’ amid Nvidia chip scandal",
+      "url": "https://www.aljazeera.com/economy/2026/12/17/lutnick-says-indictment-of-alice-huang-very-soon-amid-nvidia-chip-scandal",
+      "source": "Al Jazeera",
+      "country": "CN",
+      "publishedAt": "2026-12-17 15:30:49",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "5a898665a15984fd",
+      "headline": "Foxconn fires subsidiary employees for stealing Nvidia B200 GPUs",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china",
+      "source": "Whatfinger News",
+      "country": "CN",
+      "publishedAt": "2026-12-17 15:15:00",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "15803822175d90a8",
+      "headline": "Apple supplier Foxconn gets dragged into the Nvidia Chinese chip sale scandal",
+      "url": "https://9to5mac.com/2026/12/17/apple-supplier-foxconn-gets-dragged-into-the-nvidia-chinese-chip-sale-scandal/",
+      "source": "9to5 Mac",
+      "country": "CN",
+      "publishedAt": "2026-12-17 13:30:58",
+      "relevanceScore": 0.24
+    },
     {
       "id": "daa36793bc1a790c",
       "headline": "AI companies sued by 4 states seeking more safety measures before ‘high-risk’ technology is released (World)",
@@ -153,15 +180,6 @@
       "country": "US",
       "publishedAt": "2026-12-04 14:25:44",
       "relevanceScore": 0.3
-    },
-    {
-      "id": "84419fd959886cb5",
-      "headline": "December 3, Hour 1: Final Appeals, Second Amendment Showdowns, and AI Chips for China",
-      "url": "https://www.audacy.com/podcasts/964ec58c9eb6bd49cea1b7630147fc33/episodes/december_3_hour_1_final_appeal-9132418",
-      "source": "Audacy",
-      "country": "CN",
-      "publishedAt": "2026-12-03 14:45:04",
-      "relevanceScore": 0.24
     }
   ]
 }

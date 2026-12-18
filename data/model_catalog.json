@@ -104431,9 +104431,9 @@
           "created": "2026-04-23",
           "Input$/M": "—",
           "Output$/M": "—",
+          "Multimodal": "Yes",
           "KnowledgeCutoff": "Dec. 2025",
           "Model": "GPT-5.5 Pro",
-          "Multimodal": "Yes",
           "License": "Closed",
           "Country": "🇺🇸"
         },
@@ -106553,10 +106553,10 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Context": "1.1M",
+          "Multimodal": "Yes",
           "KnowledgeCutoff": "May 2026",
           "Model": "GPT-6 Luna",
-          "Multimodal": "Yes",
+          "Context": "1.1M",
           "Country": "🇺🇸"
         }
       },
@@ -125600,6 +125600,25 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "0.06"
+        },
+        "de487553232ba8607896": {
+          "model": "Qwen4-35B-A3B",
+          "organization": "Alibaba Cloud / Qwen Team",
+          "link": "https://llm-stats.com/models/qwen4-35b-a3b",
+          "origin": "CN",
+          "description": "Qwen4-35B-A3B by Alibaba Cloud / Qwen Team — released Dec 4, 2026; $0.060/M input, $0.003/M cached input, $0.360/M output; 983K-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-12-04",
+          "Model": "Qwen4-35B-A3B",
+          "Country": "🇨🇳",
+          "Context": "983k",
+          "Output$/M": "0.36",
+          "Speed": "–",
+          "License": "",
+          "Parameters(B)": "35",
+          "Latency": "–",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "0.06"
         }
       },
       "benchmarks": {
@@ -125679,6 +125698,21 @@
             "benchmarkAvailableFrom": "2026-06-12",
             "modelAvailableFrom": "2026-12-12",
             "notes": "Epoch AI benchmark dump, frontiermath_tiers_1_3_v2.csv, row Qwen4-35B-A3B_xhigh."
+          }
+        },
+        "swe-bench-verified": {
+          "795f26372f79d823": {
+            "benchmark": "SWE-bench Verified",
+            "score": 74.8,
+            "unit": "percent",
+            "source": "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4",
+            "availableFrom": "2026-12-18",
+            "retrievedAt": "2026-12-18",
+            "configuration": "Qwen4-35B-A3B BF16 column: 374/500, Inspect harness, xhigh reasoning effort; result publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-12"
           }
         }
       }
@@ -126021,6 +126055,23 @@
           "KnowledgeCutoff": "May 2026",
           "Multimodal": "Yes",
           "Input$/M": "8"
+        },
+        "f680d0faa9696ce8557a": {
+          "model": "GPT-6.3 Astra",
+          "organization": "OpenAI",
+          "link": "https://llm-stats.com/models/gpt-6.3-astra",
+          "origin": "US",
+          "description": "GPT-6.3 Astra by OpenAI — released Dec 11, 2026; $8.00/M input, $0.400/M cached input, $40.00/M output; 1.1M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-12-11",
+          "Input$/M": "8",
+          "Output$/M": "40",
+          "Multimodal": "Yes",
+          "Latency": "4532 ms",
+          "KnowledgeCutoff": "May 2026",
+          "Model": "GPT-6.3 Astra\nNEW",
+          "Context": "1.1M",
+          "Speed": "24c/s",
+          "Country": "🇺🇸"
         }
       },
       "benchmarks": {
@@ -126115,6 +126166,20 @@
             "sourceType": "official_leaderboard",
             "confidence": "high",
             "modelAvailableFrom": "2026-12-17"
+          },
+          "bb971d80d3829fe7": {
+            "benchmark": "ARC-AGI-2",
+            "score": 95.8,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-18",
+            "retrievedAt": "2026-12-18",
+            "configuration": "Epoch AI evaluation of gpt-6.3-astra_max; Epoch publishes no evaluation date for this table",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-17",
+            "notes": "Epoch AI benchmark dump, arc_agi_2_external.csv, row gpt-6.3-astra_max."
           }
         }
       }
