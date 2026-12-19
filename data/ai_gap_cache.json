@@ -2060,10 +2060,10 @@
   "Gemini 4 Neon": {
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-15T03:35:31.638840+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high effort, antigravity-native harness; individual result publication date unknown.",
+      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high reasoning effort, antigravity-native harness; individual result publication date not independently verified.",
       "score": "72.6%",
       "source_type": "vendor_blog",
       "source_url": "https://fidian.ai/blog/benchmarking-the-benchmarks/"
@@ -3144,33 +3144,33 @@
   "Qwen4-35B-A3B": {
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-17T03:27:18.317103+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column; BF16, xhigh reasoning, five-seed average; publication date unknown.",
-      "score": "43.8%",
+      "notes": "BF16 row: original Qwen baseline, xhigh effort, up to 131,072 new tokens; publication date unknown.",
+      "score": "51.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-17T03:27:18.317103+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row; xhigh reasoning, averaged over three runs; publication date unknown.",
+      "notes": "Base (BF16) row: xhigh effort, mean of three runs; publication date unknown.",
       "score": "70.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/blob/59927ab/README.md"
+      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-17T03:27:18.317103+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column; BF16, xhigh reasoning, five-seed average over 12,032 items; publication date unknown.",
+      "notes": "Base column: BF16, xhigh effort, five seeds over 12,032 questions; publication date unknown.",
       "score": "84.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B/blob/main/README.md"
     },
     "SWE-bench Verified": {
       "benchmark": "SWE-bench Verified",

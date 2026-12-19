@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-12-18T03:35:02.816350+00:00",
+  "lastUpdated": "2026-12-19T03:32:17.239748+00:00",
   "items": [
+    {
+      "id": "edf582fe3358e0e8",
+      "headline": "US Will Not Sell to China AI Chips More Advanced Than Nvidia’s H200, Bessent Says",
+      "url": "https://www.theepochtimes.com/us/us-will-not-sell-to-china-ai-chips-more-advanced-than-nvidias-h200-bessent-says-6138656/?src_cmp=whatfinger&src_src=partner",
+      "source": "Whatfinger News",
+      "country": "Both",
+      "publishedAt": "2026-12-18 15:20:04",
+      "relevanceScore": 0.4
+    },
+    {
+      "id": "76813e4d1e851be7",
+      "headline": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
+      "url": "https://siliconangle.com/2026/12/18/ai-hits-the-government-buzzsaw-encryption-hits-its-y2k-moment-and-ai-gets-physical/",
+      "source": "Siliconangle",
+      "country": "US",
+      "publishedAt": "2026-12-18 15:00:03",
+      "relevanceScore": 0.53
+    },
     {
       "id": "dd486e4063dfcbc4",
       "headline": "Lutnick says indictment of Alice Huang ‘very soon’ amid Nvidia chip scandal",
@@ -161,24 +179,6 @@
       "source": "International Business Times",
       "country": "Both",
       "publishedAt": "2026-12-07 14:29:01",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "a3311b4f0be9e28e",
-      "headline": "AWS reinvents the cloud for its newest customers: AI agents",
-      "url": "https://siliconangle.com/2026/12/04/aws-reinvents-the-cloud-for-its-newest-customers-ai-agents/",
-      "source": "Siliconangle",
-      "country": "US",
-      "publishedAt": "2026-12-04 15:00:49",
-      "relevanceScore": 0.53
-    },
-    {
-      "id": "05f894c9225d628a",
-      "headline": "PODCAST: Bitcoin's OpenAI problem",
-      "url": "https://www.bundle.app/en/breaking-news/podcast-bitcoins-openai-problem-DF1E55E2-33CB-5315-84CC-00452BCBDEFA",
-      "source": "Bundle",
-      "country": "US",
-      "publishedAt": "2026-12-04 14:25:44",
       "relevanceScore": 0.3
     }
   ]
