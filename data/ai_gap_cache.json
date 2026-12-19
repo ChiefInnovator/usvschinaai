@@ -955,6 +955,28 @@
       "score": null
     }
   },
+  "DeepSeek-V4.1-Flash-1214": {
+    "GPQA Diamond": {
+      "benchmark": "GPQA Diamond",
+      "cached_at": "2026-12-18T03:30:52.403814+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Original column: 91.79%, four samples, default reasoning effort 75, vLLM and 131,072 output tokens; publication date unknown.",
+      "score": "91.8%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/TernaryNet/T-DeepSeek-V4.1-Flash-1214-GGUF"
+    },
+    "LiveCodeBench v6": {
+      "benchmark": "LiveCodeBench v6",
+      "cached_at": "2026-12-18T03:30:52.403814+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Original column: 89.86%, four samples, default reasoning effort 75, vLLM and 131,072 output tokens; publication date unknown.",
+      "score": "89.9%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/TernaryNet/T-DeepSeek-V4.1-Flash-1214-GGUF"
+    }
+  },
   "Ember-1": {
     "DeepSWE": {
       "benchmark": "DeepSWE",
@@ -1668,6 +1690,26 @@
     }
   },
   "GPT-6.3 Astra": {
+    "ARC-AGI-2": {
+      "benchmark": "ARC-AGI-2",
+      "cached_at": "2026-12-17T03:27:18.317103+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Max reasoning; verified semi-private evaluation. Individual result publication date not independently verified.",
+      "score": "95.8%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://arcprize.org/results/openai-gpt-6-3-astra"
+    },
+    "Agents’ Last Exam": {
+      "benchmark": "Agents’ Last Exam",
+      "cached_at": "2026-12-18T03:30:52.403814+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "GPT-6.3 Astra row: v1.1 full set, pass rate, Codex harness, xhigh effort; individual result publication date unknown.",
+      "score": "50.8%",
+      "source_type": "third_party_leaderboard",
+      "source_url": "https://snorkel.ai/leaderboard/agents-last-exam/"
+    },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
       "cached_at": "2026-12-16T03:28:11.077942+00:00",
@@ -2018,10 +2060,10 @@
   "Gemini 4 Neon": {
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-15T03:35:31.638840+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high effort, antigravity-native harness; individual result publication date unknown.",
+      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high reasoning effort, antigravity-native harness; individual result publication date not independently verified.",
       "score": "72.6%",
       "source_type": "vendor_blog",
       "source_url": "https://fidian.ai/blog/benchmarking-the-benchmarks/"
@@ -3102,33 +3144,43 @@
   "Qwen4-35B-A3B": {
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-15T03:35:31.638840+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column; BF16, xhigh reasoning, five seeds. Publication date unknown.",
-      "score": "43.8%",
+      "notes": "BF16 row: original Qwen baseline, xhigh effort, up to 131,072 new tokens; publication date unknown.",
+      "score": "51.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-16T03:28:11.077942+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Original column: BF16, one sample per problem, up to 262K output tokens; effort and individual result publication date are unspecified.",
-      "score": "76.6%",
+      "notes": "Base (BF16) row: xhigh effort, mean of three runs; publication date unknown.",
+      "score": "70.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/TernaryNet/T-Qwen4-35B-A3B-GGUF"
+      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-15T03:35:31.638840+00:00",
+      "cached_at": "2026-12-19T03:28:46.697482+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column; BF16, xhigh reasoning, five seeds across 12,032 items. Publication date unknown.",
+      "notes": "Base column: BF16, xhigh effort, five seeds over 12,032 questions; publication date unknown.",
       "score": "84.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B/blob/main/README.md"
+    },
+    "SWE-bench Verified": {
+      "benchmark": "SWE-bench Verified",
+      "cached_at": "2026-12-18T03:30:52.403814+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Qwen4-35B-A3B BF16 column: 374/500, Inspect harness, xhigh reasoning effort; result publication date unknown.",
+      "score": "74.8%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4"
     }
   },
   "Qwen4-Max": {
