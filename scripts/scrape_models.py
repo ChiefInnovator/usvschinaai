@@ -1551,11 +1551,17 @@ def run_scraper(args):
                 qualified_benchmarks = scoring.qualified_benchmarks
 
                 # -----------------------------------------------------------------
-                # Pick each country's published top 10 solely by Unified Score.
-                # Benchmark coverage is descriptive; it never gates selection.
+                # Pick each country's published top 10 by Unified Score. A model
+                # whose Avg IQ or Value cannot be calculated (no benchmark
+                # results, or no public pricing) is never listed. Benchmark
+                # coverage is otherwise descriptive; it never gates selection.
                 # -----------------------------------------------------------------
                 def _final_unified(e: LeaderboardEntry) -> float:
                     return scoring.scores_for(e)["unified"]
+
+                def _scorable(e: LeaderboardEntry) -> bool:
+                    s = scoring.scores_for(e, round_results=False)
+                    return s["avgIq"] > 0 and s["value"] > 0
 
                 def _coverage(e: LeaderboardEntry) -> int:
                     return scoring.coverage(e)[0]
@@ -1569,12 +1575,14 @@ def run_scraper(args):
                       f"(US {len(us_entries)}, CN {len(cn_entries)}):")
                 picked = {}
                 for code, pool in (("US", us_entries), ("CN", cn_entries)):
-                    chosen = select_team(pool, _final_unified, TEAM_SIZE)
+                    chosen = select_team(pool, _final_unified, TEAM_SIZE, eligible=_scorable)
                     left_out = [e for e in pool if e not in chosen]
                     picked[code] = chosen
                     print(f"  {code}: {len(chosen)} chosen, {len(left_out)} left out")
                     for e in left_out:
-                        print(f"     -- {e.name} — {_coverage(e)}/{len(qualified_set)}, unified {_final_unified(e):.1f}")
+                        reason = "" if _scorable(e) else " (no Avg IQ or Value: ineligible)"
+                        print(f"     -- {e.name} — {_coverage(e)}/{len(qualified_set)}, "
+                              f"unified {_final_unified(e):.1f}{reason}")
                 us_entries = picked["US"]
                 cn_entries = picked["CN"]
                 combined_entries = us_entries + cn_entries

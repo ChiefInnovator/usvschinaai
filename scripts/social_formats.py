@@ -172,7 +172,9 @@ def build_day_facts(data: Dict[str, Any]) -> Dict[str, Any]:
         "timestamp": today.get("timestamp", ""),
         "totals": totals, "leader": leader,
         "prev_totals": prev_totals, "prev_leader": prev_leader,
-        "margin": round(abs(totals["US"] - totals["CN"]), 1),
+        # Margin of the whole-number totals the posts display, so "leads by N"
+        # always equals the difference of the two totals shown beside it.
+        "margin": float(abs(round(totals["US"]) - round(totals["CN"]))),
         "top10": [slim(r) for r in rows[:10]],
         "first_us": slim(first_us) if first_us else None,
         "first_cn": slim(first_cn) if first_cn else None,

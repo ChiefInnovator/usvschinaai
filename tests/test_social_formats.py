@@ -42,6 +42,14 @@ class FactsTests(unittest.TestCase):
         self.assertEqual(f["totals"]["CN"], 890 + 870 + 850 + 830 + 810)
         self.assertEqual(f["leader"], "US")
 
+    def test_margin_matches_the_displayed_whole_number_totals(self):
+        us = [row(f"US{i}", "US", 1100.96) for i in range(5)]   # 5504.8 -> shown 5505
+        cn = [row(f"CN{i}", "CN", 432.86) for i in range(5)]    # 2164.3 -> shown 2164
+        f = build_day_facts(data(snapshot(T, us, cn)))
+        shown = f"{f['totals']['US']:.0f}", f"{f['totals']['CN']:.0f}"
+        self.assertEqual(shown, ("5505", "2164"))
+        self.assertEqual(f"{f['margin']:.0f}", "3341")
+
     def test_previous_day_is_a_prior_date_not_an_earlier_run_today(self):
         earlier_today = snapshot("2026-09-04T05:10:00+00:00", US, CN)
         f = build_day_facts(data(snapshot(T, US, CN), earlier_today, snapshot(Y, CN, US)))
