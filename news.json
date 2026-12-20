@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-20T03:37:06.170132+00:00",
+  "lastUpdated": "2026-12-20T18:40:47.463011+00:00",
   "items": [
+    {
+      "id": "ada02af101171d0b",
+      "headline": "'We Must Listen:' Bernie Sanders Urges Democrats to Pause Advanced AI as Google DeepMind Researcher Quits Over...",
+      "url": "https://www.benzinga.com/markets/tech/26/12/64326401/bernie-sanders-ai-pause-superintelligence-treaty",
+      "source": "Benzinga",
+      "country": "US",
+      "publishedAt": "2026-12-20 02:25:07",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "243126288c1e76a1",
+      "headline": "Articles On: Huawei’s HarmonyOS, DeepSeek, AI Investment Risks, U.S.-China AI Dialogue, OpenAI, AI Model...",
+      "url": "https://cms.hoover.org/research/articles-huaweis-harmonyos-deepseek-ai-investment-risks-us-china-ai-dialogue-openai-ai",
+      "source": "Hoover Institution",
+      "country": "Both",
+      "publishedAt": "2026-12-20 00:00:00",
+      "relevanceScore": 1.0
+    },
+    {
+      "id": "05fba153d8a03741",
+      "headline": "Anthropic expands safeguards to block AI research on pretraining in next Claude Opus model",
+      "url": "https://completeaitraining.com/news/anthropic-expands-safeguards-to-block-ai-research-on/",
+      "source": "Complete Ai Training",
+      "country": "Both",
+      "publishedAt": "2026-12-19 22:40:20",
+      "relevanceScore": 0.6
+    },
     {
       "id": "edf582fe3358e0e8",
       "headline": "US Will Not Sell to China AI Chips More Advanced Than Nvidia’s H200, Bessent Says",
@@ -152,33 +179,6 @@
       "source": "The Verge",
       "country": "US",
       "publishedAt": "2026-12-10 15:00:00",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "ddecdbea3acb9412",
-      "headline": "Gigabyte Chairman Says Firm Will Vet Customers Before Building Servers After Restricted NVIDIA Blackwell Unit...",
-      "url": "https://wccftech.com/gigabyte-chairman-says-firm-will-vet-customers-before-building-servers-after-restricted-nvidia-blackwell-unit-allegedly-surfaced-in-shanghai-data-center/",
-      "source": "Wccftech",
-      "country": "Both",
-      "publishedAt": "2026-12-10 14:22:18",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "a8fb317acbafb484",
-      "headline": "Anthropic’s Dario Amodei is Named Time’s 2026 Person of the Year",
-      "url": "https://www.today.com/video/exclusive-time-names-dario-amodei-its-2026-person-of-the-year-275018821575",
-      "source": "Nbc News",
-      "country": "US",
-      "publishedAt": "2026-12-10 12:47:52",
-      "relevanceScore": 0.38
-    },
-    {
-      "id": "7ae3685c98a98c69",
-      "headline": "Top AI Companies Keep Urging Caution With Its Development, But Anthropic's Amodei Says U.S. Should Only Pause if...",
-      "url": "https://www.ibtimes.com/anthropic-ceo-global-ai-pause-china-3810582",
-      "source": "International Business Times",
-      "country": "Both",
-      "publishedAt": "2026-12-07 14:29:01",
       "relevanceScore": 0.3
     }
   ]
