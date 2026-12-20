@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generationId": "9cc8b1c8a35ed48d5cdbaf3ea40f7ae2f7d7c676fbc108915f4c8435a104d5ef",
+  "generationId": "6a0d0c1f83ec8c99068daa06beae817c308c94f6ff0e57bb8413ecd4552ab247",
   "scoringRevision": "4b21923e44d35720aa1b657dece003f494fd59eb256fc669182fbce5030d6ee9",
   "artifacts": {
-    "current.json": "4ecc50056a69f6333e766ec3697daece8848e567184c1030e15aa2f91875b487",
+    "current.json": "566423070f25520845d16a0a241a9e606314fbbbe5a651eaa5c1ccce574932c3",
     "data/core_benchmarks.json": "77da5b02e0e542e34bb1f65ac0562402dc0cb35c188cf6de66860b1d50de2a17",
-    "data/historical_benchmark_gaps.json": "f8db282007f6a7743914efd4f2abc46dce147faae83fee51b6e665529f076a6b",
-    "data/model_catalog.json": "d90ddf457a857494e9588fcec6b98638a984c6bd5278a7e10583b08af80b509c",
+    "data/historical_benchmark_gaps.json": "88c1770eb71123ec572f7e60e81c5bb325c0462dae5b6d43fbb300b9f55301ac",
+    "data/model_catalog.json": "0424db47a06b74d5d0028fa5a5bcffec42686579c92f7457f09f2863effa5f5a",
     "data/scoring_revision.json": "245c94459c86dd9c8e540b4a4b1c12c273fcc629d39aec797705005dc3ec5632",
-    "data/site_summary.json": "bcf098b63a9f0be2913de3e86e997c03cb8c8c8fe3cc478778fc433070cc7986",
+    "data/site_summary.json": "3599350ebc5c1b9ea3e8b0ef293806cc21dc01962350a4f3357139daa374dcc8",
     "data/social_caption_cache.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-    "data/social_history.jsonl": "8aa51880718bf4e0d32b64ae0623e2911bf204e985cad639ea885b3888c0505f",
-    "ig-image.png": "9bd8439cd3e1ba852f24f392645ec497ae9993b985a85b28836193ec4a6e5114",
-    "models.json": "3cac57c273631e702211f0caa753a268a4f45b766b5eafe47685223c1590cf71",
-    "og-image.png": "0060e37f0a352cc00afde857441bcc2caf5b7765e83891f27fadb8777d174c4e",
-    "social/2026-12-19-1-head_to_head-midnight.png": "587bf57147b4d979d7c31baec91e2562df5a8af14c370c1948ff11fcc821bf56",
-    "social/2026-12-19-2-leaderboard-midnight.png": "eba3e49460bd99536f5e64ba172314802546e2fc1d7d61a3110c6c22f9d561e0",
-    "social/plan.json": "159e7ab315a1afeb2754b106fff3320d812e09f0a0f028a68acccfef25972529"
+    "data/social_history.jsonl": "3f4e66f50849aa31f61380d66a1c8f94a5e774eb5b472219cfe54ffaee10be10",
+    "ig-image.png": "00263c708c1ab9baea515089ef0383d1e76f49bbd9dbcc5a0d9ded7630d6040b",
+    "models.json": "8585da1417d6ff3e38e7ada73b4b9061f496bda22f590b952c71b6fb81181fa8",
+    "og-image.png": "4c0a6593bda44ecbe337251d118460b209bc57c91ea6dd6933e45522d7ee274e",
+    "social/2026-12-20-1-biggest_mover-graphite.png": "48e188e689ce6da4602ea44d8ba28c00d7bfce37f127988d1f1ce78b29107769",
+    "social/2026-12-20-2-leaderboard-graphite.png": "4e01d8f54d3776135f873dd01187f4e99d1660612bac668728eb9a6705bd2d38",
+    "social/plan.json": "78244f8739d81ab280da95a124b529c9cbcb46744354c89816c517aa316c7632"
   }
 }

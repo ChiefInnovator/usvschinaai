@@ -104433,9 +104433,9 @@
           "Output$/M": "—",
           "KnowledgeCutoff": "Dec. 2025",
           "Model": "GPT-5.5 Pro",
-          "Multimodal": "Yes",
           "Country": "🇺🇸",
-          "License": "Closed"
+          "License": "Closed",
+          "Multimodal": "Yes"
         },
         "ac70abc4f31af4e7aedb": {
           "model": "GPT-5.5 Pro",
@@ -106556,8 +106556,8 @@
           "KnowledgeCutoff": "May 2026",
           "Context": "1.1M",
           "Model": "GPT-6 Luna",
-          "Multimodal": "Yes",
-          "Country": "🇺🇸"
+          "Country": "🇺🇸",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -123342,6 +123342,22 @@
             "modelAvailableFrom": "2026-11-12",
             "notes": "Epoch AI benchmark dump, arc_agi_2_external.csv, row gemini-4-carbon_medium."
           }
+        },
+        "deepswe-1.1": {
+          "5edab238ebc98f5f": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 76.4,
+            "unit": "percent",
+            "source": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+            "availableFrom": "2026-12-20",
+            "retrievedAt": "2026-12-20",
+            "configuration": "Gemini 4 Carbon row; avg@3. The leaderboard does not specify the effort setting or an individual result publication date.",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "high",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-11-12"
+          }
         }
       }
     },
@@ -126199,6 +126215,21 @@
             "confidence": "medium",
             "modelAvailableFrom": "2026-12-17",
             "notes": "Epoch AI benchmark dump, arc_agi_2_external.csv, row gpt-6.3-astra_max."
+          }
+        },
+        "agents-last-exam": {
+          "e780d3a09110c63b": {
+            "benchmark": "Agents’ Last Exam",
+            "score": 50.8,
+            "unit": "percent",
+            "source": "https://agents-last-exam.org/leaderboard",
+            "availableFrom": "2026-12-20",
+            "retrievedAt": "2026-12-20",
+            "configuration": "ALE v1.1 full set; pass rate with Codex and xhigh effort. Individual result publication date unknown.",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-17"
           }
         }
       }
