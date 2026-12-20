@@ -2,30 +2,9 @@
   "retrievedAt": "2026-12-20",
   "modelsChecked": 327,
   "sourcesChecked": 337,
-  "findings": 1546,
+  "findings": 1558,
   "accepted": 0,
-  "failures": [
-    {
-      "source": "llm-stats:Gemini 3 Pro",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:Claude Opus 4.1",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:GPT-5.1 Medium",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:Gemini 2.5 Pro",
-      "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "source": "llm-stats:Kimi K2 0905",
-      "error": "HTTP Error 403: Forbidden"
-    }
-  ],
+  "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
   "leaderboardCoverage": [
@@ -426,12 +405,11 @@
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 942,
+      "findings": 954,
       "since": "2026-11-10",
       "lastOk": "2026-12-20",
       "pages": 327,
-      "failedPages": 5,
-      "error": "HTTP Error 403: Forbidden"
+      "failedPages": 0
     },
     "toolathlon": {
       "status": "ok",
