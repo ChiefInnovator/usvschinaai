@@ -22682,6 +22682,24 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "No",
           "Input$/M": "0.09"
+        },
+        "1e1effbb7a1352813138": {
+          "model": "DeepSeek-V4-Flash-Max",
+          "organization": "DeepSeek",
+          "link": "https://llm-stats.com/models/deepseek-v4-flash-max",
+          "origin": "CN",
+          "description": "DeepSeek-V4-Flash-Max is the maximum reasoning effort mode of DeepSeek-V4-Flash, a 284B-parameter MoE model with 13B activated parameters and a 1M-token context window. Sharing the V4 series' hybrid a",
+          "created": "2026-04-23",
+          "Input$/M": "0.09",
+          "Output$/M": "0.18",
+          "Country": "🇨🇳",
+          "Context": "1.0M",
+          "Parameters(B)": "284",
+          "Model": "DeepSeek-V4-Flash-Max",
+          "Multimodal": "No",
+          "License": "Open",
+          "Latency": "14.8s",
+          "Speed": "69c/s"
         }
       },
       "benchmarks": {
@@ -71019,6 +71037,36 @@
             "modelAvailableFrom": "2026-09-03",
             "notes": "AA record gemini-3-8-flash-medium; highest verified result across effort settings for this exact model and benchmark. AA publishes no per-result evaluation date."
           }
+        },
+        "toolathlon": {
+          "438a3e4230a1ca49": {
+            "benchmark": "Toolathlon",
+            "score": 54.6,
+            "unit": "percent",
+            "source": "https://arxiv.org/pdf/2610.00797",
+            "availableFrom": "2026-12-20",
+            "retrievedAt": "2026-12-20",
+            "configuration": "Full 108-task suite, NoPolicy baseline, 59/108 tasks; effort not reported. Paper published September 30, 2026.",
+            "kind": "published",
+            "sourceType": "paper",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-09-03"
+          }
+        },
+        "officeqa-pro": {
+          "c34f1d755d351af6": {
+            "benchmark": "OfficeQA Pro",
+            "score": 18.1,
+            "unit": "percent",
+            "source": "https://arxiv.org/pdf/2610.13075",
+            "availableFrom": "2026-12-20",
+            "retrievedAt": "2026-12-20",
+            "configuration": "Gemini-3.8-Flash row, V1 exact match; maximum effort, full-corpus BM25 retrieval into a 256K-token prompt, no agent harness, benchmark-author parsed documents. Paper published October 9, 2026.",
+            "kind": "published",
+            "sourceType": "paper",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-09-03"
+          }
         }
       }
     },
@@ -108409,7 +108457,18 @@
     },
     "8916ed94f85d6bb503d5": {
       "name": "Kimi K2.7 Code",
-      "profiles": {},
+      "profiles": {
+        "e8282b65318ffb60c3c6": {
+          "model": "Kimi K2.7 Code",
+          "organization": "Moonshot AI",
+          "link": "https://llm-stats.com/models/kimi-k2.7-code",
+          "origin": "CN",
+          "description": "",
+          "created": "2026-06-12",
+          "Input$/M": "0.68",
+          "Output$/M": "3.4"
+        }
+      },
       "benchmarks": {
         "gpqa-diamond": {
           "f5a9ba1ec1e16c49": {
