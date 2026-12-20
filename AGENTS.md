@@ -12,19 +12,20 @@
 - GitHub Copilot automatically reviews pull requests targeting develop only.
 - Daily scrape and backfill open feature pull requests into develop. Data goes
   live only after develop is promoted to main through a pull request.
-- The daily scrape publishes its own data: it merges its pull request and
-  promotes develop to main, both as merge-commit pull requests, only when its
-  pull request is the exact commit the run pushed and changes only generated
-  data, required checks pass, the automatic review is complete with no open
-  thread, develop held nothing unpromoted before the run and did not move
-  during it, and no daily pull request whose data it carries has an open
-  review thread. A page counts as generated data only when the scrape's month
-  and year stamps are all that changed in it.
-  Otherwise it stops and a person merges.
+- The daily scrape always publishes its own data: it merges its pull request
+  and promotes develop to main, both as merge-commit pull requests. Review
+  findings never block publication; an incomplete or blocking review and any
+  open thread, on its pull request or on a daily pull request whose data it
+  carries, are reported as warnings for a person to follow up. It stops for a
+  person only when its pull request is not the exact commit the run pushed or
+  changes anything but generated data, required checks fail, or develop held
+  something unpromoted before the run or moved during it. A page counts as
+  generated data only when the scrape's month and year stamps are all that
+  changed in it.
   When the automatic review leaves a thread open, the run asks Copilot once to
   fix it. Copilot's commits on top of the run's commit are published under the
   same gates. When Copilot has finished, the run resolves each thread it
-  answered with "Fixed:" or "No change needed:"; any other thread needs a person.
+  answered with "Fixed:" or "No change needed:" and leaves any other open.
   A run that finds an unmerged daily pull request builds on its data and closes
   it as superseded, so one daily pull request is open at a time.
   Code changes and backfill pull requests are always merged and promoted by a

@@ -172,30 +172,30 @@ class PublishDailyDataTests(unittest.TestCase):
             self.assertEqual((code, github.merged), (1, []), bucket)
             self.assertIn('::error::Daily data was not published automatically', log)
 
-    def test_review_must_cover_the_exact_head_by_the_automatic_reviewer(self):
-        # A look-alike account must not satisfy the gate.
+    def test_review_that_does_not_cover_the_exact_head_is_reported_and_the_data_published(self):
+        # A look-alike account does not count as the review; the data still publishes.
         for options in (dict(review_head='d' * 40), dict(reviewer='someone'), dict(reviewer='copilot-reviewer'),
                         dict(reviewer='Copilot-Pull-Request-Reviewer[bot]x')):
             code, github, log = self.run_publish(**options)
-            self.assertEqual((code, github.merged), (1, []))
-            self.assertIn('automatic review did not finish', log)
+            self.assertEqual((code, github.merged), (0, [7, 8]))
+            self.assertIn('::warning::The automatic review did not finish', log)
 
-    def test_blocking_or_dismissed_review_needs_a_person(self):
+    def test_blocking_or_dismissed_review_is_reported_and_the_data_published(self):
         # A body-only review leaves no thread, so its state has to be read.
         for state in ('CHANGES_REQUESTED', 'DISMISSED', 'PENDING'):
             code, github, log = self.run_publish(review_state=state)
-            self.assertEqual((code, github.merged), (1, []), state)
-            self.assertIn('automatic review is', log)
+            self.assertEqual((code, github.merged), (0, [7, 8]), state)
+            self.assertIn('::warning::The automatic review on #7 is', log)
         # Only the latest review on the commit counts.
         code, github, _ = self.run_publish(earlier_state='CHANGES_REQUESTED', review_state='APPROVED')
         self.assertEqual((code, github.merged), (0, [7, 8]))
 
     def test_open_review_thread_is_handed_to_copilot_once(self):
-        # Copilot is asked; a thread it leaves open still needs a person.
+        # Copilot is asked; a thread it leaves open is reported and the data still publishes.
         code, github, log = self.run_publish(threads=1)
-        self.assertEqual((code, github.merged, len(github.asked)), (1, [], 1))
+        self.assertEqual((code, github.merged, len(github.asked)), (0, [7, 8], 1))
         self.assertTrue(github.asked[0].startswith('@copilot '))
-        self.assertIn('did not clear the open review threads', log)
+        self.assertIn('::warning::Copilot did not clear the open review threads', log)
 
     def test_copilot_fix_is_merged_when_it_is_only_data_reviewed_and_clean(self):
         fixed = dict(threads=2, threads_after_fix=0, fix_head=FIXED, merge_parents=[STARTED, FIXED])
@@ -219,11 +219,14 @@ class PublishDailyDataTests(unittest.TestCase):
                                 (dict(fix_commits=[other]), 'not Copilot fixes'),
                                 (dict(fix_commits=[]), 'not Copilot fixes'),
                                 (dict(fix_status='diverged'), 'not Copilot fixes'),
-                                (dict(fix_files=['models.json', 'scripts/scoring.py']), 'not generated data'),
-                                (dict(fix_reviewed='d' * 40), 'automatic review did not finish')):
+                                (dict(fix_files=['models.json', 'scripts/scoring.py']), 'not generated data')):
             code, github, log = self.run_publish(**fixed, **refused)
             self.assertEqual((code, github.merged), (1, []), refused)
             self.assertIn(reason, log)
+        # An unreviewed fix is reported, not held back.
+        code, github, log = self.run_publish(**fixed, fix_reviewed='d' * 40)
+        self.assertEqual((code, github.merged), (0, [7, 8]))
+        self.assertIn('automatic review did not finish', log)
 
     def test_threads_copilot_answered_are_resolved_and_the_data_published(self):
         # The November 16 stall: Copilot showed the finding wrong, changed nothing, and the thread stayed open.
@@ -237,38 +240,39 @@ class PublishDailyDataTests(unittest.TestCase):
         code, github, _ = self.run_publish(**answered, fix_head=FIXED, merge_parents=[STARTED, FIXED])
         self.assertEqual((code, github.merged, github.released), (0, [7, 8], ['11']))
 
-    def test_thread_copilot_did_not_settle_needs_a_person(self):
+    def test_thread_copilot_did_not_settle_is_left_open_and_the_data_published(self):
         settled = {'body': 'Fixed: retracted.'}
         for reply in ({'body': 'Needs a person: the label is set in code.'}, {'body': 'I looked at this.'},
                       {'body': 'Fixed: x', 'createdAt': '2026-11-10T03:40:00Z'},
                       {'body': 'Fixed: x', 'author': {'login': 'copilot-swe-agent', '__typename': 'User'}},
                       {'body': 'Fixed: x', 'author': {'login': 'someone', '__typename': 'Bot'}}):
             code, github, log = self.run_publish(threads=2, fix_event='copilot_work_finished', replies=[settled, reply])
-            self.assertEqual((code, github.merged, github.resolved), (1, [], []), reply)
-            self.assertIn('left a review thread for a person', log)
+            self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']), reply)
+            self.assertIn('::warning::Copilot left 1 review thread(s) on #7 for a person', log)
         # A thread Copilot never reached is not settled either.
         code, github, log = self.run_publish(threads=2, fix_event='copilot_work_finished', replies=[settled])
-        self.assertEqual((code, github.merged, github.resolved), (1, [], []))
-        # Replies alone are not the end of the work: a commit may still follow.
+        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']))
+        # Replies alone are not the end of the work: nothing is resolved before Copilot finishes.
         code, github, log = self.run_publish(threads=1, replies=[settled])
-        self.assertEqual((code, github.merged, github.resolved), (1, [], []))
+        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], []))
         self.assertIn('did not clear the open review threads', log)
-        # Only the fixer's own events count, and its failure stops at once.
+        # Only the fixer's own events count.
         code, github, log = self.run_publish(threads=1, replies=[settled], fix_event='copilot_work_finished',
                                              fix_app='copilot-pull-request-reviewer')
-        self.assertEqual((code, github.resolved), (1, []))
+        self.assertEqual((code, github.resolved), (0, []))
+        # Its failure ends the wait at once; only settled threads are resolved.
         code, github, log = self.run_publish(threads=1, replies=[settled], fix_event='copilot_work_finished_failure')
-        self.assertEqual((code, github.merged, github.resolved), (1, [], []))
+        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']))
         self.assertIn('could not finish', log)
 
-    def test_data_carried_from_a_superseded_pull_request_publishes_unless_its_thread_is_open(self):
+    def test_data_carried_from_a_superseded_pull_request_publishes_and_reports_its_open_thread(self):
         carried = dict(commits=[CARRIED, HEAD], pulls=[SUPERSEDED])
-        code, github, _ = self.run_publish(**carried)
+        code, github, log = self.run_publish(**carried)
         self.assertEqual((code, github.merged), (0, [7, 8]))
+        self.assertNotIn('::warning::', log)
         code, github, log = self.run_publish(**carried, carried_threads=1)
-        self.assertEqual((code, github.merged, github.asked), (1, [], []))
-        self.assertIn('#5, whose data this pull request carries, has an open review thread', log)
-        self.assertIn('Resolve the thread on #5', log)
+        self.assertEqual((code, github.merged, github.asked), (0, [7, 8], []))
+        self.assertIn('::warning::#5, whose data this pull request carries, has an open review thread', log)
         self.assertIn(f'https://github.com/{REPO}/pull/5/files', log)
         # Merged, not a daily scrape, or not among this pull request's commits: not carried.
         for other in (dict(SUPERSEDED, merged_at='2026-11-09T03:40:00Z'),
@@ -332,7 +336,7 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertIn('develop changed while the checks and review ran', log)
 
     def test_recovery_message_matches_how_far_publication_got(self):
-        _, _, log = self.run_publish(threads=1)
+        _, _, log = self.run_publish(data_checks='fail')
         self.assertIn('Review the open data pull request', log)
         # The data is merged; only the promotion is left.
         _, github, log = self.run_publish(promotion_checks='fail')
