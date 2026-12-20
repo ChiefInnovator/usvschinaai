@@ -2,6 +2,10 @@
 
 - Never display benchmark weight percentages in the UI; show benchmark names only.
 
+- A model goes on a country's list only when both its Avg IQ and its Value can
+  be calculated. One without benchmark results or public pricing is never listed
+  (`scripts/cohort_selection.py`).
+
 - Always upgrade dependencies. Keep Playwright unpinned so workflows install its
   latest stable release; retain dependency freshness and compatibility checks.
 
