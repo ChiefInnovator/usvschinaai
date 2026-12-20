@@ -67,25 +67,27 @@ rollback source; restore a complete verified artifact for immediate site rollbac
 
 ## Unmerged daily publications
 
-The daily scrape publishes its own data when nothing needs a person
+The daily scrape always publishes its own data
 (`scripts/publish_daily_data.py`): it merges its pull request into develop and
-promotes develop to main, both as merge-commit pull requests. It does so only
-when the pull request is the exact commit the run pushed and changes only
-generated data files, the required checks pass on that commit, the automatic
-reviewer's latest review of it neither requests changes nor was dismissed and
-left no open thread, every develop commit was already on main before the run,
-develop did not move during it, and no daily pull request whose data it carries
-has an open review thread. Otherwise the step fails, the pull request stays
-open, and the failure email asks for a manual merge. Backfill pull requests and
-code changes are never published automatically.
+promotes develop to main, both as merge-commit pull requests. Review findings
+never hold the data back: a review that requests changes, was dismissed or did
+not finish, a thread left open, and an open thread on a daily pull request whose
+data it carries are reported as workflow warnings and in the step summary for a
+person to follow up. Publication stops only when the data's integrity is in
+question: the pull request is not the exact commit the run pushed (plus
+Copilot's fix commits) or changes anything but generated data files, the
+required checks fail, a develop commit was not on main before the run, or
+develop moved during it. Then the step fails, the pull request stays open, and
+the failure email asks for a manual merge. Backfill pull requests and code
+changes are never published automatically.
 
 A run that finds an unmerged daily pull request builds on its data, then closes
 it as superseded, so one daily pull request is open at a time and a stopped
 publication is retried the next night with that night's data. Every open pull
 request holds an Azure staging environment; when stopped runs stacked six of
 them in November 2026, the preview deploy failed on every pull request. The
-new pull request is reviewed as a whole, but a thread left open on a superseded
-one still stops publication: resolve it there, or merge by hand.
+new pull request is reviewed as a whole; a thread left open on a superseded one
+is reported as a warning and answered there.
 
 When the automatic review leaves a thread open, the step asks Copilot once, in
 a pull request comment, to fix it. Copilot follows "Review findings on daily
@@ -95,9 +97,9 @@ regenerates the publication. Its commits are accepted only on top of the run's
 commit and only when they change generated data. Copilot replies on every
 thread, starting with "Fixed:", "No change needed:" or "Needs a person:". When
 GitHub records the end of its work, the step resolves the threads whose latest
-comment is Copilot's "Fixed:" or "No change needed:" reply. Any other thread
-fails the step, as does work that is not finished after 45 minutes. The same
-checks, review and thread gates then apply to the new commit.
+comment is Copilot's "Fixed:" or "No change needed:" reply. Any other thread,
+or work not finished after 45 minutes, is reported as a warning and the data
+publishes. The same checks then apply to the new commit.
 
 A Copilot commit is recognised by how GitHub records it: committed and signed
 by GitHub, with a `Co-authored-by: copilot-swe-agent[bot]` trailer. GitHub

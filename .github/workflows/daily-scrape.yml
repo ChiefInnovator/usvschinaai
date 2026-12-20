@@ -306,14 +306,14 @@ jobs:
               done
 
       - name: Publish daily data
-        # Merges the data pull request and promotes develop to main, both as
-        # merge-commit pull requests, when required checks pass and the
-        # automatic review leaves no open thread. An open thread is handed to
-        # Copilot once; the threads it answers as fixed or as a wrong finding
-        # are resolved. Anything else fails this step: the pull request stays
-        # open, the failure email asks for a manual merge, and the next run
-        # carries the data forward and publishes it unless a review thread on
-        # this pull request is still open.
+        # Always merges the data pull request and promotes develop to main,
+        # both as merge-commit pull requests, once required checks pass. An
+        # open review thread is handed to Copilot once; the threads it answers
+        # as fixed or as a wrong finding are resolved, and any it leaves are
+        # reported as warnings without holding the data back. Only an
+        # integrity failure (non-data changes, failed checks, develop not
+        # promoted or moving) fails this step; the next run then carries the
+        # data forward.
         if: steps.changes.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN }}

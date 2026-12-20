@@ -13,13 +13,13 @@ as data only when the scrape's month and year stamps are all that changed in it.
 exception is Copilot's own fix: when the automatic review leaves a thread open,
 Copilot is asked once to address it, and commits it adds on top of the run's
 commit are accepted when they too change only generated data. Once Copilot has
-finished, a thread it answered as fixed or as a wrong finding is resolved here;
-any other thread needs a person. Each merge requires that:
+finished, a thread it answered as fixed or as a wrong finding is resolved here.
+The daily data always publishes: a review that blocks or does not finish, a
+thread Copilot leaves open, and an open thread on a daily pull request whose
+data this one carries are reported as warnings for a person to follow up, and
+never hold the data back. Each merge requires that:
 
 - the required checks have passed on the exact head commit,
-- for develop, the automatic review has finished on that commit,
-- no review thread is open, here or on a daily pull request whose data this
-  one carries,
 - develop is still the commit the run started from, so the promotion carries
   this run's data and nothing a person has not promoted.
 
@@ -86,6 +86,15 @@ class NeedsPerson(Exception):
         self.recovery = recovery
 
 
+@preconditions(message='text')
+def warn(message):
+    """Report a review problem that a person should follow up; publication continues."""
+    print(f'::warning::{message}')
+    if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(summary, 'a', encoding='utf-8') as handle:
+            print(f'\n- {message}', file=handle)
+
+
 @preconditions(args='sequence', check='bool')
 def gh(args, check=True):
     """Run the GitHub CLI; returns (exit code, stdout)."""
@@ -120,7 +129,11 @@ def wait_for_checks(repo, pr, head, timeout):
 
 @preconditions(repo='nonempty', pr='positive_int', head='nonempty', timeout='nonnegative')
 def wait_for_review(repo, pr, head, timeout):
-    """Block until the automatic reviewer has reviewed this head commit."""
+    """Wait for the automatic reviewer to review this head commit.
+
+    The wait gives Copilot's findings a chance to be fixed before publication;
+    a review that blocks or does not arrive in time is only reported.
+    """
     deadline = time.monotonic() + timeout
     while True:
         reviews, page = [], 1
@@ -138,10 +151,12 @@ def wait_for_review(repo, pr, head, timeout):
             # changes, or a review that was dismissed, is not a finished review.
             latest = max(mine, key=lambda review: review.get('submitted_at') or '')
             if latest.get('state') not in ('COMMENTED', 'APPROVED'):
-                raise NeedsPerson(f"the automatic review is {str(latest.get('state')).lower().replace('_', ' ')}")
+                warn(f"The automatic review on #{pr} is {str(latest.get('state')).lower().replace('_', ' ')}; "
+                     'publishing anyway.')
             return
         if time.monotonic() >= deadline:
-            raise NeedsPerson('the automatic review did not finish in time')
+            warn(f'The automatic review did not finish on #{pr} in time; publishing anyway.')
+            return
         time.sleep(POLL_SECONDS)
 
 
@@ -205,7 +220,8 @@ def fix_finished(repo, pr, asked):
                     or (event.get('created_at') or '') <= asked):
                 continue
             if event.get('event') == 'copilot_work_finished_failure':
-                raise NeedsPerson('Copilot could not finish addressing the review threads')
+                warn(f'Copilot could not finish addressing the review threads on #{pr}.')
+                return True
             if event.get('event') == 'copilot_work_finished':
                 return True
         if len(events) < 100:
@@ -230,9 +246,9 @@ def copilot_fix(repo, pr, head, timeout):
     Copilot commits its fix to the branch and replies on each thread. When its
     work has finished, the threads it answered as fixed or as a wrong finding
     are resolved here. A thread it left for a person, did not answer, or had
-    not answered when the time ran out stays open and stops publication. The
-    branch may only have moved forward from the run's commit, by Copilot's
-    commits alone.
+    not answered when the time ran out stays open and is reported; it does not
+    stop publication. The branch may only have moved forward from the run's
+    commit, by Copilot's commits alone.
     """
     # Copilot authors its commits as the account that asked.
     _, out = gh(['api', 'user'])
@@ -248,14 +264,18 @@ def copilot_fix(repo, pr, head, timeout):
         if not threads:
             break
         if finished:
-            if not all(settled(thread, asked) for thread in threads):
-                raise NeedsPerson('Copilot left a review thread for a person')
-            for thread in threads:
+            answered = [thread for thread in threads if settled(thread, asked)]
+            for thread in answered:
                 gh(['api', 'graphql', '-f', 'query=' + RESOLVE, '-f', f"thread={thread['id']}"])
-            print(f'Copilot answered every open review thread on #{pr}; resolved {len(threads)}.')
+            print(f'Copilot answered {len(answered)} of {len(threads)} open review threads on #{pr}; '
+                  f'resolved {len(answered)}.')
+            if len(answered) < len(threads):
+                warn(f'Copilot left {len(threads) - len(answered)} review thread(s) on #{pr} for a person; '
+                     'publishing anyway.')
             break
         if time.monotonic() >= deadline:
-            raise NeedsPerson('Copilot did not clear the open review threads in time')
+            warn(f'Copilot did not clear the open review threads on #{pr} in time; publishing anyway.')
+            break
         time.sleep(POLL_SECONDS)
     fixed = pull_request(repo, pr)['headRefOid']
     if fixed != head:
@@ -288,7 +308,7 @@ def merge_when_clean(repo, pr, head, base, review, base_tip=None):
     if review:
         wait_for_review(repo, pr, head, REVIEW_TIMEOUT)
     if open_threads(repo, pr):
-        raise NeedsPerson('a review thread is open')
+        warn(f'#{pr} has an open review thread; publishing anyway.')
     current = pull_request(repo, pr)
     if (current['state'] != 'OPEN' or current['baseRefName'] != base or current['headRefOid'] != head
             or current['isCrossRepository']):
@@ -386,17 +406,12 @@ def publish(repo, branch, head, started_from):
     # Anything merged into develop during the run would ride along to main.
     if branch_tip(repo, 'develop') != started_from:
         raise NeedsPerson('develop changed while the scrape ran')
-    # This review sees the carried data again, but a finding left open on the
-    # pull request it first appeared in still has to be answered there.
-    blocked = [number for number in carried_pulls(repo, data['number']) if open_threads(repo, number)]
-    if blocked:
-        links = ', '.join(f'https://github.com/{repo}/pull/{number}/files' for number in blocked)
-        if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
-            with open(summary, 'a', encoding='utf-8') as handle:
-                print(f"\n### Daily publication blocked by superseded reviews\n\n{links}\n", file=handle)
-        raise NeedsPerson(f'#{blocked[0]}, whose data this pull request carries, has an open review thread',
-                          f'Resolve the thread on #{blocked[0]} and any other outstanding reviews ({links}). '
-                          'Review and merge the current daily pull request before promoting develop to main.')
+    # This review sees the carried data again; a finding left open on the pull
+    # request it first appeared in is reported for a person to answer there.
+    for number in carried_pulls(repo, data['number']):
+        if open_threads(repo, number):
+            warn(f'#{number}, whose data this pull request carries, has an open review thread: '
+                 f'https://github.com/{repo}/pull/{number}/files')
     wait_for_checks(repo, data['number'], head, CHECK_TIMEOUT)
     wait_for_review(repo, data['number'], head, REVIEW_TIMEOUT)
     if open_threads(repo, data['number']):
@@ -429,7 +444,7 @@ def promote(repo, data, develop, started_from):
     _, url = gh(['pr', 'create', '--repo', repo, '--base', 'main', '--head', 'develop',
                  '--title', f"Publish daily data from #{data['number']}",
                  '--body', f"Promotes #{data['number']}. Opened and merged by the daily scrape after its "
-                           'required checks passed and its automatic review left no open thread.'])
+                           'required checks passed.'])
     promotion = int(url.strip().rsplit('/', 1)[-1])
     waiting = (f"Data pull request #{data['number']} is already merged into develop. "
                f'Promotion #{promotion} is open: review and merge it by hand.')

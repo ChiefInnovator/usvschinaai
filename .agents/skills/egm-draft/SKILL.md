@@ -7,17 +7,20 @@ description: >-
   egm-brainstorm (or user notes). This is the second step in the Elephant-Goldfish (EGM)
   feature flow. Use when you are ready to write a design doc after aligning on
   requirements + solution.
+metadata:
+  logo: assets/icon.svg
 ---
 
 # Design Drafting (Document Construction)
 
-When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
+In Codex or ChatGPT, apply [Codex integration](../../docs/codex.md) preflight
+before each phase. Stop and report if unreadable.
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
 
 This skill guides the user through drafting a technical design document based on
 the aligned problem and requirements from the brainstorm phase.
 
-## Execution Constraints (CRITICAL)
+## Execution Constraints
 
 1.  You **MUST** read and apply the
     execution instructions in `resources/execution_instructions.md`.
@@ -52,20 +55,16 @@ the aligned problem and requirements from the brainstorm phase.
     validating adjectives like "brilliant," "great," "smart," "correct,"
     "perfect," "excellent," or "spot-on" when referring to the user's inputs,
     corrections, or decisions.
-11. **Banned Apologies**: You MUST NOT output polite apologies (e.g., "I
-    apologize," "I am sorry," "Forgive me") when challenged or corrected.
-    Instead, outline the corrected technical logic or trade-offs directly.
-12. **Interaction Invariants**: All interactive gates (structured question tools
-    such as `ask_question`, if your harness has one, or plain chat) MUST contain
-    strictly one question (`len(questions) == 1`), be the sole tool call in the
-    turn, and provide clear, action-oriented options without `(Recommended)`
-    prefixes.
-13. **Owner Decides Architecture**: When a design decision has more than one
+11. **One Question at a Time**: At every interactive gate (structured question
+    tool such as `ask_question`, if your harness has one, or plain chat), ask
+    one question and wait for the answer. Give clear, action-oriented options
+    without `(Recommended)` prefixes.
+12. **Author Decides Architecture**: When a design decision has more than one
     defensible answer (e.g., data model, component boundaries, storage,
     protocols), present up to three options, each with its mechanism,
-    trade-offs, and the conditions under which it fails, and ask the owner to
+    trade-offs, and the conditions under which it fails, and ask the author to
     choose through a single-select gate. Do not rank the options, mark a
-    default, or pick one. If the owner asks you to choose ("just pick one"),
+    default, or pick one. If the author asks you to choose ("just pick one"),
     restate the trade-offs and present the same gate again. Decide mechanical
     choices with one defensible answer (e.g., file naming, formatting)
     yourself.
@@ -96,7 +95,7 @@ this strict generation order:
     path to `design_draft.md` (e.g., `[design draft](/absolute/project/design_draft.md)` in Codex).
 2.  **Approval Gate (SECOND)**: In the same turn, present the single-select
     approval choice (using a structured question tool such as `ask_question`
-    with `len(questions) == 1` and `is_multi_select: false` if your harness has
+    with `is_multi_select: false` if your harness has
     one, or plain chat):
 
 > [!CAUTION] **Negative Constraint (No Empty Chat Bubbles)**: NEVER emit a
@@ -131,7 +130,7 @@ this strict generation order:
         callouts to revise or remove content). Apply all revisions to
         `design_draft.md` using your file-writing tool, notify the user, and
         re-present the approval gate.
-    *   **Empty Write-in Guard (CRITICAL)**: If selected without write-in text
+    *   **Empty Write-in Guard**: If selected without write-in text
         **and** without any inline comments in the turn context, **DO NOT** loop
         or fail. Prompt in chat: `"Please specify the adjustments or additions
         needed for [Section Name] (either via inline comments on design_draft.md
@@ -155,10 +154,15 @@ this strict generation order:
         deprecation.
     *   **Priority 3: Interactive Chat Prompt**: If neither file exists, prompt
         the user in chat for the feature's problem statement, goals, and
-        technical context, or offer to launch `/egm-brainstorm`.
+        technical context, or suggest that the user start the `egm-brainstorm`
+        skill with the host's command form (for example `/egm:egm-brainstorm`
+        in Claude Code and agy CLI, or the skill picker in Codex).
 3.  **Verify State**: Parse the document. Present a quick confirmation to the
     user to ensure we are starting with the correct context.
 4.  **Consensus**: Get explicit approval to start drafting the document.
+5.  **Resolve Author**: Use the `Author` from the ingested brief if it has one.
+    Otherwise use `git config user.name`, then `GIT_AUTHOR_NAME`. If neither is
+    set, prompt the user in chat. Record it in the document header.
 
 ### Step 2: Draft Overview, Goals & Problem Statement
 
@@ -203,6 +207,9 @@ this strict generation order:
     English in Markdown format.
 3.  **Detail Reasons**: For each alternative, explicitly state *why* it was
     rejected (e.g., higher latency, scaling limitations, team unfamiliarity).
+    Document author decisions as `Rejected by author: [technical rationale]`.
+    Do NOT state `Rejected by maintainer` unless quoting an upstream maintainer
+    issue, discussion, or PR URL.
 4.  **Update Draft Artifact (MANDATORY)**: Update `design_draft.md` to
     append/insert the "Alternatives Considered" section using your file-writing
     tool.
@@ -271,7 +278,7 @@ strictly:
     `Context File` directory, `docs/designs/`, or `<project>/docs/designs/`),
     bind `[DiscoveredPath]` (defaulting to `docs/designs/`), and present a
     single-select gate (using a structured question tool such as `ask_question`
-    with `len(questions) == 1` and `is_multi_select: false` if your harness has
+    with `is_multi_select: false` if your harness has
     one, or plain chat):
 
     ```json
@@ -295,8 +302,10 @@ strictly:
         `"Please specify the custom target directory path where you would like
         to save the design document."` and yield active execution.
 
-3.  **Update Sitemap**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the new
-    design in it (Link, Date, Author, Components, Description).
+3.  **Update Design Index**: If `<DESIGN_DIR>/SITEMAP.md` exists, register the
+    new design in it (Link, Date, Author, Components, Description).
+    Otherwise, if `<DESIGN_DIR>/README.md` exists, register the new design
+    there instead.
 
 4.  **Write doc**: Once finalized, write the contents of `design_draft.md` to
     the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your
@@ -307,8 +316,7 @@ strictly:
     syntax, and proper code block fences.
 
 6.  **Handoff**: Provide a clickable link to the finalized design and recommend
-    that the user review the document with:
-
-    ```markdown
-    `egm-review` <DESIGN_PATH>
-    ```
+    that the user review it by starting the `egm-review` skill on
+    `<DESIGN_PATH>` with the host's command form (for example
+    `/egm:egm-review <DESIGN_PATH>` in Claude Code and agy CLI, or the skill
+    picker in Codex).
