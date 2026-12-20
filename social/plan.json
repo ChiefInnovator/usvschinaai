@@ -1,16 +1,18 @@
 {
-  "format": "leaderboard",
-  "palette": "midnight",
-  "weight": 0,
-  "date": "2026-12-16",
-  "timestamp": "2026-12-16T03:32:23+00:00",
+  "format": "biggest_mover",
+  "palette": "graphite",
+  "weight": 2,
+  "date": "2026-12-20",
+  "timestamp": "2026-12-20T03:35:59+00:00",
   "slides": [
-    "2026-12-16-1-leaderboard-midnight.png"
+    "2026-12-20-1-biggest_mover-graphite.png",
+    "2026-12-20-2-leaderboard-graphite.png"
   ],
   "urls": [
-    "https://usvschina.ai/social/2026-12-16-1-leaderboard-midnight.png"
+    "https://usvschina.ai/social/2026-12-20-1-biggest_mover-graphite.png",
+    "https://usvschina.ai/social/2026-12-20-2-leaderboard-graphite.png"
   ],
-  "caption": "Team USA leads by 3340\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 5503 vs Team China 2164\n• 7 US and 3 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
+  "caption": "Gemini 4 Carbon moves 6 places\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 5728 vs Team China 2164\n• 7 US and 3 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
   "caption_source": "deterministic",
-  "generated_at": "2026-12-16T03:32:23+00:00"
+  "generated_at": "2026-12-20T03:35:59+00:00"
 }
