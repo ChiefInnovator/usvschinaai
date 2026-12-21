@@ -952,6 +952,16 @@
     }
   },
   "DeepSeek-V4.1-Flash-1214": {
+    "DeepSWE 1.1": {
+      "benchmark": "DeepSWE 1.1",
+      "cached_at": "2026-12-21T03:31:08.582669+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Fireworks reports avg@3; effort and harness are not specified, and the individual result's publication date is unknown.",
+      "score": "80.0%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
+    },
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
       "cached_at": "2026-12-18T03:30:52.403814+00:00",
@@ -2969,6 +2979,18 @@
       "score": null
     }
   },
+  "Muse Ember 1.1": {
+    "LiveCodeBench v6": {
+      "benchmark": "LiveCodeBench v6",
+      "cached_at": "2026-12-21T03:31:08.582669+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Muse Ember 1.1 xhigh; Sotanalysis measurement using inspect_ai+muse-cli, January–May 2025 subset; result publication date unknown.",
+      "score": "94.3%",
+      "source_type": "third_party_leaderboard",
+      "source_url": "https://sotanalysis.com/en/models/muse-ember-1-1-dbd3e1bc171e9e84fae7/"
+    }
+  },
   "Muse Glimmer-30B": {
     "DeepSWE": {
       "benchmark": "DeepSWE",
@@ -3516,13 +3538,13 @@
   "Qwen4-35B-A3B": {
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-21T03:31:08.582669+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column: BF16, xhigh effort, five-seed mean; individual result publication date unknown.",
+      "notes": "Base column: BF16, xhigh effort, five-seed average, 81,920-token output cap; publication date unknown.",
       "score": "43.8%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B/blob/main/README.md"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
@@ -3536,13 +3558,13 @@
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-21T03:31:08.582669+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column: BF16, xhigh effort, five-seed mean; individual result publication date unknown.",
+      "notes": "Base column: BF16, xhigh effort, five-seed average over 12,032 questions, rounded from 84.91%; publication date unknown.",
       "score": "84.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B/blob/main/README.md"
     },
     "SWE-bench Verified": {
       "benchmark": "SWE-bench Verified",
