@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-20T18:40:47.463011+00:00",
+  "lastUpdated": "2026-12-21T03:35:15.100604+00:00",
   "items": [
+    {
+      "id": "82dcb8bd1b58dedc",
+      "headline": "Is Anthropic Restricting AI Research For Safety To Kneecap Competitors?",
+      "url": "http://www.thelowdownblog.com/2026/12/is-anthropic-restricting-ai-research.html",
+      "source": "The Lowdown Blog",
+      "country": "US",
+      "publishedAt": "2026-12-20 14:35:45",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "b64c6be731613083",
+      "headline": "3 Japanese AI firms added to list under US export curbs | NHK WORLD-JAPAN News",
+      "url": "https://socialnetworkrelease.com/3-japanese-ai-firms-added-to-list-under-us-export-curbs-nhk-world-japan-news/",
+      "source": "Social Network Release",
+      "country": "Both",
+      "publishedAt": "2026-12-20 14:29:00",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "4c6362e70a70999f",
+      "headline": "The Sequence Radar - Issue 996: The Week AI Stopped Waiting for Us",
+      "url": "https://thesequence.substack.com/p/the-sequence-radar-the-week-ai-stopped",
+      "source": "Thesequence",
+      "country": "US",
+      "publishedAt": "2026-12-20 12:02:28",
+      "relevanceScore": 0.3
+    },
     {
       "id": "ada02af101171d0b",
       "headline": "'We Must Listen:' Bernie Sanders Urges Democrats to Pause Advanced AI as Google DeepMind Researcher Quits Over...",
@@ -153,33 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-12-13 11:00:00",
       "relevanceScore": 0.39
-    },
-    {
-      "id": "6c5291a1c746c572",
-      "headline": "Google reportedly hits pause on Mercor—and isn’t saying why",
-      "url": "https://digg.com/ai/6j3yymkx",
-      "source": "Digg",
-      "country": "Both",
-      "publishedAt": "2026-12-12 09:36:26",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "b4d5cba08b1388eb",
-      "headline": "Chinese Executive Wanted by US in Nvidia Chip Case Runs Firm With Military Ties",
-      "url": "https://www.theepochtimes.com/china/chinese-executive-wanted-by-us-in-nvidia-chip-case-runs-firm-with-military-ties-6135610",
-      "source": "The Epoch Times",
-      "country": "Both",
-      "publishedAt": "2026-12-11 14:15:43",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "648feab455c3ee2e",
-      "headline": "Meet the man who designed Anthropic’s wild corporate structure",
-      "url": "https://www.theverge.com/podcast/1049441/anthropic-ai-structure-noah-feldman-corporate-governance-ipo-control-dario-amodei",
-      "source": "The Verge",
-      "country": "US",
-      "publishedAt": "2026-12-10 15:00:00",
-      "relevanceScore": 0.3
     }
   ]
 }
