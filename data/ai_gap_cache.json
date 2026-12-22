@@ -952,6 +952,16 @@
     }
   },
   "DeepSeek-V4.1-Flash-1214": {
+    "ARC-AGI-2": {
+      "benchmark": "ARC-AGI-2",
+      "cached_at": "2026-12-22T03:28:56.077329+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Maximum reasoning effort; semi-private set, ARC Prize verified. Individual result publication date not independently verified.",
+      "score": "80.8%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://arcprize.org/results/deepseek-v4-1-flash-1214"
+    },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
       "cached_at": "2026-12-21T03:31:08.582669+00:00",
@@ -2150,10 +2160,10 @@
   "Gemini 4 Neon": {
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-19T03:28:46.697482+00:00",
+      "cached_at": "2026-12-22T03:28:56.077329+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high reasoning effort, antigravity-native harness; individual result publication date not independently verified.",
+      "notes": "Gemini 4 Neon row, Official column: 113 tasks, high effort, antigravity-native harness; publication date of this result is unknown.",
       "score": "72.6%",
       "source_type": "vendor_blog",
       "source_url": "https://fidian.ai/blog/benchmarking-the-benchmarks/"
@@ -3538,33 +3548,33 @@
   "Qwen4-35B-A3B": {
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-21T03:31:08.582669+00:00",
+      "cached_at": "2026-12-22T03:28:56.077329+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column: BF16, xhigh effort, five-seed average, 81,920-token output cap; publication date unknown.",
+      "notes": "Base column; BF16, xhigh reasoning, five seeds; publication date unknown.",
       "score": "43.8%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B/blob/main/README.md"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-20T03:29:40.183235+00:00",
+      "cached_at": "2026-12-22T03:28:56.077329+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row: xhigh effort, three runs; publication date unknown.",
+      "notes": "Base (BF16) row; xhigh reasoning, averaged over three runs; publication date unknown.",
       "score": "70.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/blob/main/README.md"
+      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF"
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-21T03:31:08.582669+00:00",
+      "cached_at": "2026-12-22T03:28:56.077329+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column: BF16, xhigh effort, five-seed average over 12,032 questions, rounded from 84.91%; publication date unknown.",
+      "notes": "Base column; BF16, xhigh reasoning, five seeds over the full 12,032-question evaluation; publication date unknown.",
       "score": "84.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B/blob/main/README.md"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
     },
     "SWE-bench Verified": {
       "benchmark": "SWE-bench Verified",
