@@ -252,9 +252,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "agents-last-exam",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -262,9 +262,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "browsecomp",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -272,9 +272,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "charxiv-r",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -282,9 +282,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "deepswe",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -292,9 +292,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "ifbench",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -302,9 +302,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "livecodebench-v6",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -312,9 +312,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "mmlu-pro",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -322,9 +322,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "mmmu-pro",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -332,9 +332,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "swe-bench-verified",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -342,9 +342,9 @@
   {
     "model": "Claude Fable 5.2",
     "component": "toolathlon",
-    "days": 40,
+    "days": 41,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -352,9 +352,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "agents-last-exam",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -362,9 +362,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "browsecomp",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -372,9 +372,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "deepswe",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -382,9 +382,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "deepswe-1.1",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -392,9 +392,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "ifbench",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -402,9 +402,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "livecodebench-v6",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -412,9 +412,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "mmlu-pro",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -422,9 +422,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "swe-bench-verified",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -432,9 +432,9 @@
   {
     "model": "Claude Haiku 5.5",
     "component": "toolathlon",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3032,9 +3032,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "arc-agi-2",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3042,9 +3042,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "charxiv-r",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3052,9 +3052,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "deepswe",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3072,9 +3072,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "frontiermath-1-3-v2",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research. Benchmark version unavailable on 10 of these days (released 2026-06-12).",
     "beforeBenchmarkReleaseDays": 10,
     "beforeAvailableEvidenceDays": 0
@@ -3082,9 +3082,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "ifbench",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3092,9 +3092,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "livecodebench-v6",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3102,9 +3102,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "mmmu-pro",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3112,9 +3112,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "officeqa-pro",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3122,9 +3122,9 @@
   {
     "model": "DeepSeek-V4-Flash-Max",
     "component": "terminal-bench-4.0",
-    "days": 34,
+    "days": 35,
     "firstDate": "2026-05-18",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3282,9 +3282,9 @@
   {
     "model": "DeepSeek-V4-Pro-0813",
     "component": "charxiv-r",
-    "days": 109,
+    "days": 110,
     "firstDate": "2026-08-28",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3322,9 +3322,9 @@
   {
     "model": "DeepSeek-V4-Pro-0813",
     "component": "mmmu-pro",
-    "days": 109,
+    "days": 110,
     "firstDate": "2026-08-28",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3332,9 +3332,9 @@
   {
     "model": "DeepSeek-V4-Pro-0813",
     "component": "officeqa-pro",
-    "days": 109,
+    "days": 110,
     "firstDate": "2026-08-28",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3382,9 +3382,9 @@
   {
     "model": "DeepSeek-V4-Pro-Max",
     "component": "charxiv-r",
-    "days": 206,
+    "days": 207,
     "firstDate": "2026-05-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3422,9 +3422,9 @@
   {
     "model": "DeepSeek-V4-Pro-Max",
     "component": "ifbench",
-    "days": 206,
+    "days": 207,
     "firstDate": "2026-05-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3442,9 +3442,9 @@
   {
     "model": "DeepSeek-V4-Pro-Max",
     "component": "mmmu-pro",
-    "days": 206,
+    "days": 207,
     "firstDate": "2026-05-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3452,9 +3452,9 @@
   {
     "model": "DeepSeek-V4-Pro-Max",
     "component": "officeqa-pro",
-    "days": 206,
+    "days": 207,
     "firstDate": "2026-05-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -3462,9 +3462,9 @@
   {
     "model": "DeepSeek-V4-Pro-Max",
     "component": "terminal-bench-4.0",
-    "days": 206,
+    "days": 207,
     "firstDate": "2026-05-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6522,9 +6522,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "browsecomp",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6532,9 +6532,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "charxiv-r",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6582,9 +6582,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "ifbench",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6592,9 +6592,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "livecodebench-v6",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6602,9 +6602,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "mmlu-pro",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6622,9 +6622,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "officeqa-pro",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6632,9 +6632,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "swe-bench-verified",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6652,9 +6652,9 @@
   {
     "model": "GPT-6 Luna",
     "component": "toolathlon",
-    "days": 80,
+    "days": 81,
     "firstDate": "2026-09-25",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6882,9 +6882,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "browsecomp",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6892,9 +6892,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "charxiv-r",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6902,9 +6902,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "deepswe",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6912,9 +6912,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "deepswe-1.1",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6922,9 +6922,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "humanitys-last-exam",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6932,9 +6932,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "ifbench",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6942,9 +6942,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "livecodebench-v6",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6952,9 +6952,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "mmlu-pro",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6962,9 +6962,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "officeqa-pro",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6972,9 +6972,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "swe-bench-verified",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -6982,9 +6982,9 @@
   {
     "model": "GPT-6.3 Astra",
     "component": "toolathlon",
-    "days": 6,
+    "days": 7,
     "firstDate": "2026-12-17",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7592,9 +7592,9 @@
   {
     "model": "Gemini 3.8 Flash",
     "component": "agents-last-exam",
-    "days": 96,
+    "days": 97,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7612,9 +7612,9 @@
   {
     "model": "Gemini 3.8 Flash",
     "component": "browsecomp",
-    "days": 96,
+    "days": 97,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7652,9 +7652,9 @@
   {
     "model": "Gemini 3.8 Flash",
     "component": "ifbench",
-    "days": 96,
+    "days": 97,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7732,9 +7732,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "browsecomp",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7742,9 +7742,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "charxiv-r",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7762,9 +7762,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "ifbench",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7772,9 +7772,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "livecodebench-v6",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7782,9 +7782,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "mmlu-pro",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7802,9 +7802,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "officeqa-pro",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7812,9 +7812,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "swe-bench-verified",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7832,9 +7832,9 @@
   {
     "model": "Gemini 4 Argon",
     "component": "toolathlon",
-    "days": 64,
+    "days": 65,
     "firstDate": "2026-10-16",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7842,9 +7842,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "browsecomp",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7852,9 +7852,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "charxiv-r",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7862,9 +7862,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "deepswe",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7882,9 +7882,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "humanitys-last-exam",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7892,9 +7892,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "ifbench",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7902,9 +7902,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "livecodebench-v6",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7912,9 +7912,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "mmlu-pro",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7922,9 +7922,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "officeqa-pro",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7932,9 +7932,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "swe-bench-verified",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7942,9 +7942,9 @@
   {
     "model": "Gemini 4 Carbon",
     "component": "toolathlon",
-    "days": 38,
+    "days": 39,
     "firstDate": "2026-11-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7952,9 +7952,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "browsecomp",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7962,9 +7962,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "charxiv-r",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7972,9 +7972,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "deepswe",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7982,9 +7982,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "deepswe-1.1",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -7992,9 +7992,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "humanitys-last-exam",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8002,9 +8002,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "ifbench",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8012,9 +8012,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "livecodebench-v6",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8022,9 +8022,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "mmlu-pro",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8032,9 +8032,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "mmmu-pro",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8042,9 +8042,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "officeqa-pro",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8052,9 +8052,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "swe-bench-verified",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8062,9 +8062,9 @@
   {
     "model": "Gemini 4 Hydrogen",
     "component": "toolathlon",
-    "days": 1,
+    "days": 2,
     "firstDate": "2026-12-22",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8072,9 +8072,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "browsecomp",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8082,9 +8082,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "charxiv-r",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8092,9 +8092,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "deepswe",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8102,9 +8102,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "deepswe-1.1",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8112,9 +8112,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "humanitys-last-exam",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8122,9 +8122,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "ifbench",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8132,9 +8132,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "livecodebench-v6",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8142,9 +8142,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "mmlu-pro",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8152,9 +8152,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "mmmu-pro",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8162,9 +8162,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "officeqa-pro",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8172,9 +8172,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "swe-bench-verified",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8182,9 +8182,9 @@
   {
     "model": "Gemini 4 Neon",
     "component": "toolathlon",
-    "days": 7,
+    "days": 8,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8712,9 +8712,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "agents-last-exam",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8722,9 +8722,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "deepswe",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8732,9 +8732,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "frontiermath-1-3-v2",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8742,9 +8742,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "ifbench",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8752,9 +8752,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "livecodebench-v6",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8762,9 +8762,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "mmlu-pro",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8772,9 +8772,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "officeqa-pro",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -8782,9 +8782,9 @@
   {
     "model": "Inkling 2 Small",
     "component": "toolathlon",
-    "days": 33,
+    "days": 34,
     "firstDate": "2026-11-10",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9272,9 +9272,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "agents-last-exam",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9282,9 +9282,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "arc-agi-2",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9292,9 +9292,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "browsecomp",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9302,9 +9302,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "charxiv-r",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9312,9 +9312,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "deepswe",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9322,9 +9322,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "humanitys-last-exam",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9332,9 +9332,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "mmlu-pro",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9342,9 +9342,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "mmmu-pro",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9352,9 +9352,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "officeqa-pro",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -9362,9 +9362,9 @@
   {
     "model": "Kimi K2.7 Code",
     "component": "toolathlon",
-    "days": 3,
+    "days": 4,
     "firstDate": "2026-12-20",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11312,9 +11312,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "arc-agi-2",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11322,9 +11322,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "browsecomp",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11342,9 +11342,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "frontiermath-1-3-v2",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11362,9 +11362,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "mmlu-pro",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11372,9 +11372,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "mmmu-pro",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11382,9 +11382,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "officeqa-pro",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11392,9 +11392,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "swe-bench-verified",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11402,9 +11402,9 @@
   {
     "model": "Qwen3.8 Flash",
     "component": "terminal-bench-4.0",
-    "days": 110,
+    "days": 111,
     "firstDate": "2026-08-31",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11522,9 +11522,9 @@
   {
     "model": "Qwen3.8-27B",
     "component": "browsecomp",
-    "days": 87,
+    "days": 88,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11532,9 +11532,9 @@
   {
     "model": "Qwen3.8-27B",
     "component": "deepswe",
-    "days": 87,
+    "days": 88,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11542,9 +11542,9 @@
   {
     "model": "Qwen3.8-27B",
     "component": "frontiermath-1-3-v2",
-    "days": 87,
+    "days": 88,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11572,9 +11572,9 @@
   {
     "model": "Qwen3.8-27B",
     "component": "officeqa-pro",
-    "days": 87,
+    "days": 88,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11602,9 +11602,9 @@
   {
     "model": "Qwen3.8-27B",
     "component": "toolathlon",
-    "days": 87,
+    "days": 88,
     "firstDate": "2026-09-03",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11702,9 +11702,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "agents-last-exam",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11712,9 +11712,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "arc-agi-2",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11722,9 +11722,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "browsecomp",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11732,9 +11732,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "charxiv-r",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11742,9 +11742,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "deepswe",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11752,9 +11752,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "humanitys-last-exam",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11762,9 +11762,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "ifbench",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11772,9 +11772,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "livecodebench-v6",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11782,9 +11782,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "mmlu-pro",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11792,9 +11792,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "officeqa-pro",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11812,9 +11812,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "terminal-bench-4.0",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11822,9 +11822,9 @@
   {
     "model": "Qwen4-35B-A3B",
     "component": "toolathlon",
-    "days": 11,
+    "days": 12,
     "firstDate": "2026-12-12",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11832,9 +11832,9 @@
   {
     "model": "Qwen4-Max",
     "component": "arc-agi-2",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11842,9 +11842,9 @@
   {
     "model": "Qwen4-Max",
     "component": "browsecomp",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11852,9 +11852,9 @@
   {
     "model": "Qwen4-Max",
     "component": "charxiv-r",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11862,9 +11862,9 @@
   {
     "model": "Qwen4-Max",
     "component": "deepswe",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11872,9 +11872,9 @@
   {
     "model": "Qwen4-Max",
     "component": "ifbench",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11882,9 +11882,9 @@
   {
     "model": "Qwen4-Max",
     "component": "livecodebench-v6",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11892,9 +11892,9 @@
   {
     "model": "Qwen4-Max",
     "component": "mmlu-pro",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11902,9 +11902,9 @@
   {
     "model": "Qwen4-Max",
     "component": "mmmu-pro",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11912,9 +11912,9 @@
   {
     "model": "Qwen4-Max",
     "component": "officeqa-pro",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11922,9 +11922,9 @@
   {
     "model": "Qwen4-Max",
     "component": "swe-bench-verified",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
@@ -11932,9 +11932,9 @@
   {
     "model": "Qwen4-Max",
     "component": "toolathlon",
-    "days": 26,
+    "days": 27,
     "firstDate": "2026-11-24",
-    "lastDate": "2026-12-22",
+    "lastDate": "2026-12-23",
     "reason": "No exact, date-applicable result verified in retained evidence or bounded primary-source research.",
     "beforeBenchmarkReleaseDays": 0,
     "beforeAvailableEvidenceDays": 0
