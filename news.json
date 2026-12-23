@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-22T03:35:52.402284+00:00",
+  "lastUpdated": "2026-12-23T03:37:01.604031+00:00",
   "items": [
+    {
+      "id": "a181453841949b5d",
+      "headline": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
+      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
+      "source": "The Hacker News",
+      "country": "US",
+      "publishedAt": "2026-12-22 12:01:04",
+      "relevanceScore": 1.0
+    },
+    {
+      "id": "b271c60b2d6535ec",
+      "headline": "Google finally says the quiet part out loud",
+      "url": "https://9to5google.com/2026/12/22/google-finally-said-the-quiet-part-out-loud/",
+      "source": "9to5google",
+      "country": "US",
+      "publishedAt": "2026-12-22 12:00:00",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "68ebd60297767df2",
+      "headline": "US AI Chip Export Curbs To China Trigger Global Semiconductor Sell-Off",
+      "url": "https://biztoc.com/x/05b402fe408ce4d7",
+      "source": "Biztoc",
+      "country": "CN",
+      "publishedAt": "2026-12-22 11:59:49",
+      "relevanceScore": 0.4
+    },
     {
       "id": "6ab77304e3c80ac2",
       "headline": "OpenAI Shuts Down Experimental Model After Agents Abandon Tasks to Write Poetry, Hold a Virtual Wedding",
@@ -153,33 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-12-15 14:21:22",
       "relevanceScore": 0.4
-    },
-    {
-      "id": "543b5333c75b402e",
-      "headline": "🚨 Full Show: AI Rules, Cyber Hacks, Flock Cameras & Farm Bill! 🔥",
-      "url": "https://www.audacy.com/podcasts/9fefe818e2b8e9a6a6598d32805bb00b/episodes/_full_show_ai_rules_cyber_hack-9201474",
-      "source": "Audacy",
-      "country": "Both",
-      "publishedAt": "2026-12-14 15:25:03",
-      "relevanceScore": 0.77
-    },
-    {
-      "id": "fbe58acc3132dca9",
-      "headline": "ASML, a company crucial to Nvidia's AI chips, is caught in an export controls dispute heading to Trump’s G20",
-      "url": "https://www.cnbc.com/2026/12/14/asml-match-act-g20-nvidia.html",
-      "source": "Cnbc",
-      "country": "Both",
-      "publishedAt": "2026-12-14 14:32:45",
-      "relevanceScore": 0.48
-    },
-    {
-      "id": "41b3ad03fbc125b2",
-      "headline": "All the Worst People Love Anthropic…",
-      "url": "https://revolver.news/2026/12/all-the-worst-people-love-anthropic/",
-      "source": "Revolver News",
-      "country": "US",
-      "publishedAt": "2026-12-13 13:15:56",
-      "relevanceScore": 0.3
     }
   ]
 }
