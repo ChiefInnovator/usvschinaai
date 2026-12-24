@@ -234,13 +234,13 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-24T03:31:07.944220+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Haiku 5.5 row: Mercor evaluation, max effort, mini-swe-agent, 500 steps and a two-hour limit; publication date unknown.",
+      "notes": "Claude Haiku 5.5 row, DeepSWE column; max effort, Mercor independent run using mini-swe-agent, 500 steps, two-hour limit and three passes. The comparative blog published the value on November 14, 2026; Mercor’s individual result date is unknown.",
       "score": "59.9%",
-      "source_type": "third_party_leaderboard",
-      "source_url": "https://benchlm.ai/benchmarks/mercordeepswe11"
+      "source_type": "vendor_blog",
+      "source_url": "https://unlap.ai/maxxbench/research/thank-you-and-new-results/"
     },
     "GPQA": {
       "benchmark": "GPQA",
@@ -974,13 +974,13 @@
     },
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-24T03:31:07.944220+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "DeepSeek-V4.1-Flash-1214 (FP8/FP4) row: 198 questions, reasoning effort 50, native vLLM TP8; publication date unknown.",
-      "score": "92.9%",
+      "notes": "Untouched Base column: 95.45% on 198 questions at max reasoning effort, rounded to one decimal; independently verified publication date unknown.",
+      "score": "95.5%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/kaitchup/DeepSeek-V4.1-Flash-1214-chimachima-kaiPTQ"
+      "source_url": "https://huggingface.co/spellbreak/DeepSeek-V4.1-Flash-1214-uncensored"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
@@ -2158,12 +2158,12 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-24T03:31:07.944220+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Hydrogen row; avg@3. Effort and harness for the current result were not verified; publication date unknown.",
+      "notes": "Gemini 4 Hydrogen row; avg@3, mini-swe-agent via Pier on E2B, x-high effort; individual result publication date unknown.",
       "score": "71.9%",
-      "source_type": "official_leaderboard",
+      "source_type": "third_party_leaderboard",
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
     },
     "Humanity’s Last Exam": {
@@ -3568,33 +3568,33 @@
   "Qwen4-35B-A3B": {
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-24T03:31:07.944220+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Qwen4-35B-A3B column; evaluator’s lighteval-based harness and model-card-recommended sampling; effort level and publication date not specified.",
-      "score": "42.0%",
+      "notes": "Base column; BF16, xhigh effort, five-seed average. Publication date unknown.",
+      "score": "43.8%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-24T03:31:07.944220+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Qwen4-35B-A3B column; evaluator’s lighteval-based harness and model-card-recommended sampling; effort level and publication date not specified.",
-      "score": "46.7%",
+      "notes": "Base (BF16) row; xhigh effort, averaged over three runs. Publication date unknown.",
+      "score": "70.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/blob/fb2076cf859b596140ca665b2f51b4d5ed91568d/README.md"
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-24T03:31:07.944220+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Qwen4-35B-A3B column; evaluator’s lighteval-based harness and model-card-recommended sampling; effort level and publication date not specified.",
-      "score": "86.1%",
+      "notes": "Base column; BF16, xhigh effort, five-seed average across 12,032 questions. Publication date unknown.",
+      "score": "84.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/third-intelligence/edama-petit-0.1-31b-a3b"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
     },
     "SWE-bench Verified": {
       "benchmark": "SWE-bench Verified",
