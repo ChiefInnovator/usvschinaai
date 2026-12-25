@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2026-12-23T03:37:01.604031+00:00",
+  "lastUpdated": "2026-12-25T03:36:10.531447+00:00",
   "items": [
+    {
+      "id": "61e43a4d86564475",
+      "headline": "Trump and Xi extend U.S.-China trade truce, with farmers and chips both held hostage",
+      "url": "https://fortune.com/2026/12/24/us-china-trade-truce-extended-july-2027-congress-chip-bills/",
+      "source": "Fortune",
+      "country": "Both",
+      "publishedAt": "2026-12-24 15:15:04",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "3268dd8aa4af6a53",
+      "headline": "‘So Laughable’: Bill Gates Says US Policy Let China Have ‘Massive Access’ to Nvidia Chips Despite Official…",
+      "url": "https://biztoc.com/x/d933d522ed39ad37",
+      "source": "Biztoc",
+      "country": "Both",
+      "publishedAt": "2026-12-23 14:47:53",
+      "relevanceScore": 0.32
+    },
+    {
+      "id": "f3931551e432822f",
+      "headline": "Beijing May Target Global Chipmakers With Expanded Rare Earth Export Controls",
+      "url": "https://biztoc.com/x/e755e7eefea8b6a0",
+      "source": "Biztoc",
+      "country": "CN",
+      "publishedAt": "2026-12-23 13:45:35",
+      "relevanceScore": 0.32
+    },
     {
       "id": "a181453841949b5d",
       "headline": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
@@ -153,33 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-12-16 14:07:09",
       "relevanceScore": 0.32
-    },
-    {
-      "id": "91e223516b23ab09",
-      "headline": "OpenAI leaders push for new US agency to regulate AI",
-      "url": "https://apnews.com/article/ai-regulation-trump-congress-openai-14e2ef3f802a02e266c9feddda746e7a",
-      "source": "Apnews",
-      "country": "US",
-      "publishedAt": "2026-12-15 15:25:27",
-      "relevanceScore": 0.38
-    },
-    {
-      "id": "7742cf08528d6b61",
-      "headline": "AI leaders can't agree on how to slow down AI development",
-      "url": "https://www.newstex.com/blog/ai-leaders-cant-agree-on-how-to-slow-down-ai-development",
-      "source": "Newstex",
-      "country": "US",
-      "publishedAt": "2026-12-15 14:27:23",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "2900b5434adc50c8",
-      "headline": "Nvidia suspends China deliveries of more AI chips: sources",
-      "url": "https://biztoc.com/x/75e758c27b474710",
-      "source": "Biztoc",
-      "country": "CN",
-      "publishedAt": "2026-12-15 14:21:22",
-      "relevanceScore": 0.4
     }
   ]
 }

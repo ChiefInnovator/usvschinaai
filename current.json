@@ -64,7 +64,7 @@
   ],
   "history": [
     {
-      "timestamp": "2026-12-23T03:35:28+00:00",
+      "timestamp": "2026-12-25T03:34:43+00:00",
       "teams": {
         "US": [
           {
@@ -161,7 +161,7 @@
         "CN": [
           {
             "modelId": "27c9865821933f9dafd1",
-            "profileId": "559b936846e52a6fb3d6",
+            "profileId": "80061717f993fe657063",
             "avgIq": 71.39,
             "value": 109.82,
             "unified": 780.58,
@@ -233,7 +233,7 @@
           },
           {
             "modelId": "4ff999a7dc9b4c3f0e85",
-            "profileId": "1e1effbb7a1352813138",
+            "profileId": "e01df33756d09561932e",
             "avgIq": 37.6,
             "value": 139.25,
             "unified": 100.0,
@@ -242,7 +242,7 @@
           },
           {
             "modelId": "8916ed94f85d6bb503d5",
-            "profileId": "e8282b65318ffb60c3c6",
+            "profileId": "4a108813948fb4e19e34",
             "avgIq": 43.48,
             "value": 10.66,
             "unified": 128.95,
@@ -368,11 +368,11 @@
             100.0
           ]
         },
-        "revision": "d0e6515cac2c5d7df550d0d20b338c8de54fcd3fc70e084bf50357d26ca060c9"
+        "revision": "00000b506122cce765bc0f5b96b97f2b4278d99774e452bb21e38deef59f5ef2"
       }
     }
   ],
   "schemaVersion": 2,
   "modelCatalog": "data/model_catalog.json",
-  "scoringRevision": "d0e6515cac2c5d7df550d0d20b338c8de54fcd3fc70e084bf50357d26ca060c9"
+  "scoringRevision": "00000b506122cce765bc0f5b96b97f2b4278d99774e452bb21e38deef59f5ef2"
 }
