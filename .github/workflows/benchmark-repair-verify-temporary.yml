@@ -1,0 +1,61 @@
+name: Verify benchmark repair (temporary)
+on:
+  push:
+    branches: [ci/social-benchmark-render-20261225]
+permissions:
+  contents: read
+jobs:
+  regenerate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+      - name: Install existing project dependencies
+        run: |
+          python -m pip install --upgrade -r scripts/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Regenerate historical social asset
+        run: |
+          python .github/benchmark-repair-render.py --repo . --out /tmp/dec24-repair --render-png
+          cp /tmp/dec24-repair/data/social_history.jsonl data/social_history.jsonl
+          cp /tmp/dec24-repair/social/2026-12-24-1-benchmark_day-graphite.png social/
+      - name: Full normal publication build and independent verification
+        run: |
+          python scripts/prepare_publication.py --write
+          python scripts/prepare_publication.py
+          python scripts/validate_models.py
+          python -m unittest discover -s tests -v
+      - name: Package generated changes for human review
+        run: |
+          git diff --check
+          git diff --name-only > /tmp/dec24-repair/changed-files.txt
+          git diff --binary > /tmp/dec24-repair/publication.patch
+          python - <<'PY'
+          import pathlib, shutil
+          allowed = {'models.json', 'current.json', 'og-image.png', 'ig-image.png',
+                     'data/scoring_revision.json', 'data/publication.json', 'data/site_summary.json',
+                     'data/social_caption_cache.json', 'data/social_history.jsonl',
+                     'data/historical_benchmark_gaps.json', 'social/plan.json',
+                     'social/2026-12-24-1-benchmark_day-graphite.png',
+                     'social/2026-12-25-1-new_challenger-newsprint.png',
+                     'social/2026-12-25-2-leaderboard-newsprint.png'}
+          paths = pathlib.Path('/tmp/dec24-repair/changed-files.txt').read_text().splitlines()
+          assert paths and set(paths) <= allowed, paths
+          for path in paths:
+              src = pathlib.Path(path)
+              assert src.is_file(), path
+              dst = pathlib.Path('/tmp/dec24-repair/generated') / path
+              dst.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(src, dst)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: benchmark-repair-generated
+          path: /tmp/dec24-repair/
+          retention-days: 7
+          if-no-files-found: error
