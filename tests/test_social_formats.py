@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 from social_formats import (CHART_FORMATS, FORMAT_PALETTES, NO_REPEAT_DAYS, PALETTES, build_day_facts,
                             build_chart_facts, choose_benchmark, choose_format, choose_palette,
                             detect_events, per_day_series, plan_today, prior_posts,
-                            read_history, score_signature, write_history)
+                            qualified_benchmarks, read_history, score_signature, write_history)
 
 
 def row(model, origin, unified, iq=50.0, value=1.0, price_in=1.0):
@@ -206,6 +206,65 @@ class ChartFactsTests(unittest.TestCase):
         self.assertEqual(choose_benchmark(q, ["B"], 1), "C")
         self.assertIsNone(choose_benchmark([], [], 5))
 
+    def test_hydrated_reference_ids_are_never_benchmarks(self):
+        # Dec 24's hydrated reference rows carried both identifiers.
+        # Numeric-looking identifiers must also be excluded explicitly.
+        us = [dict(r, modelId=f"model-{i}", profileId=str(100 + i),
+                   GPQADiamond="75%") for i, r in enumerate(US)]
+        cn = [dict(r, modelId=str(200 + i), profileId=f"profile-{i}",
+                   GPQADiamond="70%") for i, r in enumerate(CN)]
+        rows = us + cn
+        self.assertEqual(qualified_benchmarks(rows), ["GPQADiamond"])
+        charts = build_chart_facts(data(snapshot(T, us, cn)), ["modelId", "profileId"],
+                                   today=datetime(2026, 12, 24, tzinfo=timezone.utc))
+        self.assertEqual(charts["benchmark"], "GPQADiamond")
+        self.assertEqual(charts["benchmark_reporters"], 20)
+        self.assertEqual(len(charts["benchmark_top5"]), 5)
+
+    def test_numeric_eligibility_and_chart_reporters_use_same_values(self):
+        # Six rows: three finite values qualify; text, missing and nonfinite
+        # values must never contribute to coverage or become graph bars.
+        raw = ["40%", 0, 92.5, "not reported", "NaN", "Infinity"]
+        rows = [dict(row(f"M{i}", "US", 900 - i), Valid=v,
+                     TextOnly="unavailable", Sparse="10%" if i < 2 else "unknown",
+                     **{"llm-stats ranking": str(i)}) for i, v in enumerate(raw)]
+        self.assertEqual(qualified_benchmarks(rows), ["Valid"])
+        charts = build_chart_facts(data(snapshot(T, rows[:3], rows[3:])),
+                                   today=datetime(2026, 12, 24, tzinfo=timezone.utc))
+        self.assertEqual(charts["benchmark"], "Valid")
+        self.assertEqual(charts["benchmark_reporters"], 3)
+        self.assertEqual(charts["benchmark_cohort"], 6)
+        self.assertEqual([v["value"] for v in charts["benchmark_top5"]], [92.5, 40.0, 0.0])
+
+    def test_invalid_and_missing_results_cannot_qualify(self):
+        values = ["", " ", "—", "N/A", None, True, False, [], {}, "1e999",
+                  float("nan"), float("inf"), "-Infinity"]
+        rows = [dict(row(f"M{i}", "US", 900 - i), Invalid=v,
+                     Nonfinite=("NaN", "Infinity", "-Infinity")[i % 3])
+                for i, v in enumerate(values)]
+        self.assertEqual(qualified_benchmarks(rows), [])
+        charts = build_chart_facts(data(snapshot(T, rows, [])),
+                                   today=datetime(2026, 12, 24, tzinfo=timezone.utc))
+        self.assertIsNone(charts["benchmark"])
+        self.assertEqual(charts["benchmark_reporters"], 0)
+        self.assertEqual(charts["benchmark_top5"], [])
+
+    def test_plan_skips_benchmark_day_if_no_numeric_benchmark_qualifies(self):
+        us = [dict(r, modelId=str(i), profileId=f"profile-{i}", TextOnly="unknown")
+              for i, r in enumerate(US)]
+        d = data(snapshot(T, us, CN), snapshot(Y, us, CN))
+        now = datetime(2026, 9, 4, tzinfo=timezone.utc)
+        history = [
+            {"date": "2026-09-02", "format": "head_to_head", "palette": "newsprint"},
+            {"date": "2026-09-03", "format": "price_vs_power", "palette": "midnight"},
+        ]
+        self.assertEqual(plan_today(d, history, now)["format"], "leaderboard")
+        history.append({"date": "2026-09-01", "format": "leaderboard", "palette": "graphite"})
+        self.assertNotEqual(plan_today(d, history, now)["format"], "benchmark_day")
+        valid = [dict(r, GPQADiamond="75%") for r in us]
+        self.assertEqual(plan_today(data(snapshot(T, valid, CN)), history[:2], now)["format"],
+                         "benchmark_day")
+
     def test_chart_facts_are_separate_from_caption_facts(self):
         d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
         self.assertNotIn("trend", build_day_facts(d))
@@ -247,7 +306,9 @@ class PlanTests(unittest.TestCase):
         self.assertIsNone(plan_today(d, history=[own], today=self.NOW)["unchanged_since"])
 
     def test_recorded_history_rotates_the_format_every_day(self):
-        d = data(snapshot(T, US, CN), snapshot(Y, US, CN))
+        us = [dict(r, GPQADiamond="75%") for r in US]
+        cn = [dict(r, GPQADiamond="70%") for r in CN]
+        d = data(snapshot(T, us, cn), snapshot(Y, us, cn))
         hist, formats = [], []
         for day in range(1, 9):
             plan = plan_today(d, history=hist, today=datetime(2026, 9, 7 + day, tzinfo=timezone.utc))

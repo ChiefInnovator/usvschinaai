@@ -15,9 +15,12 @@ consecutive days, so the grid reads as a designed mosaic.
 """
 from preconditions import preconditions
 import json
+import math
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+from avg_iq_benchmarks import MODEL_FIELDS, DERIVED_FIELDS
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOCIAL_HISTORY = REPO_ROOT / "data" / "social_history.jsonl"
@@ -207,10 +210,11 @@ def detect_events(facts: Dict[str, Any]) -> List[Tuple[int, str]]:
 ROTATION = ["head_to_head", "price_vs_power", "benchmark_day", "leaderboard"]
 
 
-@preconditions(facts='mapping', recent='sequence', today='?datetime')
-def choose_format(facts: Dict[str, Any], recent: List[str], today: Optional[datetime] = None) -> str:
+@preconditions(facts='mapping', recent='sequence', today='?datetime', benchmark_available='bool')
+def choose_format(facts: Dict[str, Any], recent: List[str], today: Optional[datetime] = None,
+                  *, benchmark_available: bool = True) -> str:
     """Event-driven story if there is one not used in the last NO_REPEAT_DAYS;
-    otherwise the next rotation format not used recently; Sundays get the trend."""
+    otherwise the next available rotation format not used recently; Sundays get the trend."""
     recent_set = set(recent[-NO_REPEAT_DAYS:])
     for _, fmt in detect_events(facts):
         if fmt not in recent_set:
@@ -218,11 +222,12 @@ def choose_format(facts: Dict[str, Any], recent: List[str], today: Optional[date
     today = today or datetime.now(timezone.utc)
     if today.weekday() == 6 and "trend_30d" not in recent_set:
         return "trend_30d"
-    for fmt in ROTATION:
+    rotation = [fmt for fmt in ROTATION if fmt != "benchmark_day" or benchmark_available]
+    for fmt in rotation:
         if fmt not in recent_set:
             return fmt
     # Everything used recently (only possible with a very short history): least recent wins.
-    return min(ROTATION, key=lambda f: (len(recent) - 1 - recent[::-1].index(f)) if f in recent else -1)
+    return min(rotation, key=lambda f: (len(recent) - 1 - recent[::-1].index(f)) if f in recent else -1)
 
 
 @preconditions(fmt='text', facts='mapping', recent_palettes='sequence')
@@ -305,7 +310,8 @@ def plan_today(data: Dict[str, Any], history: Optional[List[Dict[str, Any]]] = N
     prior = prior_posts(history, facts["date"])
     recent_formats = [h["format"] for h in prior]
     recent_palettes = [h["palette"] for h in prior]
-    fmt = choose_format(facts, recent_formats, today)
+    benchmark_available = bool(qualified_benchmarks(_board(data["history"][0])))
+    fmt = choose_format(facts, recent_formats, today, benchmark_available=benchmark_available)
     palette = choose_palette(fmt, facts, recent_palettes)
     return {"facts": facts, "format": fmt, "palette": palette, "weight": FORMAT_WEIGHT[fmt],
             "scores": score_signature(facts), "unchanged_since": unchanged_since(facts, prior)}
@@ -318,27 +324,37 @@ def plan_today(data: Dict[str, Any], history: Optional[List[Dict[str, Any]]] = N
 # ---------------------------------------------------------------------------
 
 META_KEYS_FOR_CHARTS = {
-    "model", "organization", "link", "origin", "description", "created", "avgIq", "value",
+    "model", "modelId", "profileId", "organization", "link", "origin", "description", "created", "avgIq", "value",
     "unified", "coverage", "provisional", "_provenance", "_scoring", "Model", "Country",
     "License", "Context", "Input$/M", "Output$/M", "Speed", "Parameters(B)", "KnowledgeCutoff",
     "Multimodal", "Released", "Organization", "LLMStats", "Latency", "CodeArena",
     "Reasoning", "Math", "Coding", "Search", "Writing", "Vision", "Tools", "LongCtx",
     "Finance", "Legal", "Health",
-}
-MISSING = {"", "-", "–", "—", "n/a", "N/A", "null", "None"}
+} | MODEL_FIELDS | DERIVED_FIELDS
 TREND_DAYS = 30
 BENCHMARK_NO_REPEAT = 6
 
 
 @preconditions(r='mapping', b='text')
-def _reported(r: Dict[str, Any], b: str) -> bool:
+def _benchmark_value(r: Dict[str, Any], b: str) -> Optional[float]:
+    """A reported chart result must be a finite, plottable number."""
     v = r.get(b)
-    return isinstance(v, str) and v.strip() not in MISSING
+    if isinstance(v, bool) or not isinstance(v, (str, int, float)):
+        return None
+    # Use the same conversion for eligibility and rendering. Passing text also
+    # lets the parser reject nonfinite JSON-like values without a contract error.
+    value = _num(str(v))
+    return value if value is not None and math.isfinite(value) else None
+
+
+@preconditions(r='mapping', b='text')
+def _reported(r: Dict[str, Any], b: str) -> bool:
+    return _benchmark_value(r, b) is not None
 
 
 @preconditions(rows='sequence')
 def qualified_benchmarks(rows: List[Dict[str, Any]]) -> List[str]:
-    """Same rule as the scorer: reported by at least half the cohort."""
+    """Require numeric results from the existing cohort-participation threshold."""
     headers = set()
     for r in rows:
         headers.update(k for k in r if k not in META_KEYS_FOR_CHARTS)
@@ -384,12 +400,14 @@ def build_chart_facts(data: Dict[str, Any], recent_benchmarks: Optional[List[str
     # benchmark of the day
     qual = qualified_benchmarks(rows)
     bench = choose_benchmark(qual, recent_benchmarks or [], today.timetuple().tm_yday)
-    top5 = []
+    vals = []
     if bench:
-        vals = [(_num(r.get(bench)), r["model"], r["origin"]) for r in rows if _reported(r, bench)]
-        vals = [(v, m, o) for v, m, o in vals if v is not None]
-        top5 = [{"model": m, "origin": o, "value": v} for v, m, o in sorted(vals, reverse=True)[:5]]
-    reporters = sum(_reported(r, bench) for r in rows) if bench else 0
+        for r in rows:
+            value = _benchmark_value(r, bench)
+            if value is not None:
+                vals.append((value, r["model"], r["origin"]))
+    top5 = [{"model": m, "origin": o, "value": v} for v, m, o in sorted(vals, reverse=True)[:5]]
+    reporters = len(vals)
 
     # price vs power: unified per $ of input price, over the top 10
     priced = []
