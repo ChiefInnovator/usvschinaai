@@ -1,6 +1,15 @@
 {
-  "lastUpdated": "2026-12-24T03:35:55.892721+00:00",
+  "lastUpdated": "2026-12-25T03:36:10.531447+00:00",
   "items": [
+    {
+      "id": "61e43a4d86564475",
+      "headline": "Trump and Xi extend U.S.-China trade truce, with farmers and chips both held hostage",
+      "url": "https://fortune.com/2026/12/24/us-china-trade-truce-extended-july-2027-congress-chip-bills/",
+      "source": "Fortune",
+      "country": "Both",
+      "publishedAt": "2026-12-24 15:15:04",
+      "relevanceScore": 0.24
+    },
     {
       "id": "3268dd8aa4af6a53",
       "headline": "‘So Laughable’: Bill Gates Says US Policy Let China Have ‘Massive Access’ to Nvidia Chips Despite Official…",
@@ -171,15 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-12-16 14:07:09",
       "relevanceScore": 0.32
-    },
-    {
-      "id": "91e223516b23ab09",
-      "headline": "OpenAI leaders push for new US agency to regulate AI",
-      "url": "https://apnews.com/article/ai-regulation-trump-congress-openai-14e2ef3f802a02e266c9feddda746e7a",
-      "source": "Apnews",
-      "country": "US",
-      "publishedAt": "2026-12-15 15:25:27",
-      "relevanceScore": 0.38
     }
   ]
 }

@@ -1,18 +1,18 @@
 {
-  "format": "benchmark_day",
-  "palette": "graphite",
-  "weight": 1,
-  "date": "2026-12-24",
-  "timestamp": "2026-12-24T03:34:47+00:00",
+  "format": "new_challenger",
+  "palette": "newsprint",
+  "weight": 3,
+  "date": "2026-12-25",
+  "timestamp": "2026-12-25T03:34:43+00:00",
   "slides": [
-    "2026-12-24-1-benchmark_day-graphite.png",
-    "2026-12-24-2-leaderboard-graphite.png"
+    "2026-12-25-1-new_challenger-newsprint.png",
+    "2026-12-25-2-leaderboard-newsprint.png"
   ],
   "urls": [
-    "https://usvschina.ai/social/2026-12-24-1-benchmark_day-graphite.png",
-    "https://usvschina.ai/social/2026-12-24-2-leaderboard-graphite.png"
+    "https://usvschina.ai/social/2026-12-25-1-new_challenger-newsprint.png",
+    "https://usvschina.ai/social/2026-12-25-2-leaderboard-newsprint.png"
   ],
-  "caption": "Team USA leads by 3573\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 5816 vs Team China 2243\n• 7 US and 3 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
+  "caption": "GPT-6.3 Astra lands in the top 10\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 5261 vs Team China 2243\n• 7 US and 3 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
   "caption_source": "deterministic",
-  "generated_at": "2026-12-24T03:34:47+00:00"
+  "generated_at": "2026-12-25T03:34:43+00:00"
 }
