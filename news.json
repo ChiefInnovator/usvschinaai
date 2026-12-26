@@ -1,6 +1,15 @@
 {
-  "lastUpdated": "2026-12-25T03:36:10.531447+00:00",
+  "lastUpdated": "2026-12-26T03:32:11.461297+00:00",
   "items": [
+    {
+      "id": "6cd81d2878ccc333",
+      "headline": "Trump Says He’ll Sign the Bill Cutting China Off From Nvidia’s Most Advanced AI Chips — Passed Congress 331-0",
+      "url": "https://thecherrycreeknews.com/trump-says-hell-sign-the-bill-cutting-china-off-from-nvidias-most-advanced-ai-chips-passed-congress-331-0/",
+      "source": "The Cherry Creek News",
+      "country": "CN",
+      "publishedAt": "2026-12-25 14:03:20",
+      "relevanceScore": 0.32
+    },
     {
       "id": "61e43a4d86564475",
       "headline": "Trump and Xi extend U.S.-China trade truce, with farmers and chips both held hostage",
@@ -171,15 +180,6 @@
       "country": "CN",
       "publishedAt": "2026-12-17 13:30:58",
       "relevanceScore": 0.24
-    },
-    {
-      "id": "daa36793bc1a790c",
-      "headline": "AI companies sued by 4 states seeking more safety measures before ‘high-risk’ technology is released (World)",
-      "url": "https://www.castanet.net/news/World/641300/AI-companies-sued-by-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released",
-      "source": "Castanet",
-      "country": "Both",
-      "publishedAt": "2026-12-16 14:07:09",
-      "relevanceScore": 0.32
     }
   ]
 }

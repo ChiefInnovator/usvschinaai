@@ -224,23 +224,23 @@
     },
     "DeepSWE": {
       "benchmark": "DeepSWE",
-      "cached_at": "2026-10-29T03:31:30.358316+00:00",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
       "confidence": "medium",
-      "llm_model": "gpt-5.6-terra",
-      "notes": "DeepSWE 1.0, Claude Haiku 5.5 at medium effort. Result publication date is not stated by the accessible leaderboard.",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "CLAUDE HAIKU 5.5 (MEDIUM) column, DeepSWE v1 row; reported as 51.62, rounded to one decimal; publication date not independently verified.",
       "score": "51.6%",
-      "source_type": "third_party_leaderboard",
-      "source_url": "https://fu.furukama.com/model/?model=claude-haiku-5.5"
+      "source_type": "vendor_blog",
+      "source_url": "https://framerusercontent.com/images/YO5OXn25zt3KJBJkUxO2kAwmS6o.png?height=1678&lossless=1&width=1364"
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-24T03:31:07.944220+00:00",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Claude Haiku 5.5 row, DeepSWE column; max effort, Mercor independent run using mini-swe-agent, 500 steps, two-hour limit and three passes. The comparative blog published the value on November 14, 2026; Mercor’s individual result date is unknown.",
+      "notes": "Claude Haiku 5.5 column, DeepSWE v1.1 row; mini-swe-agent v2.4.6; effort and publication date of this specific table revision are unknown.",
       "score": "59.9%",
       "source_type": "vendor_blog",
-      "source_url": "https://unlap.ai/maxxbench/research/thank-you-and-new-results/"
+      "source_url": "https://thinkingmachines.ai/news/inkling-2-small/"
     },
     "GPQA": {
       "benchmark": "GPQA",
@@ -962,6 +962,16 @@
       "source_type": "official_leaderboard",
       "source_url": "https://arcprize.org/results/deepseek-v4-1-flash-1214"
     },
+    "Agents’ Last Exam": {
+      "benchmark": "Agents’ Last Exam",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "DeepSeek-V4.1-Flash-1214 column; max effort in Moonshot's comparison table. Individual result publication date is unknown.",
+      "score": "41.8%",
+      "source_type": "vendor_blog",
+      "source_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+    },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
       "cached_at": "2026-12-21T03:31:08.582669+00:00",
@@ -974,23 +984,33 @@
     },
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
-      "cached_at": "2026-12-25T03:30:02.168607+00:00",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Official Base-1214 column: 179/198 on the full set; effort and individual result publication date are not specified.",
-      "score": "90.4%",
-      "source_type": "model_card",
-      "source_url": "https://huggingface.co/MOSS-AI/DeepSeek-V4.1-Flash-1214-Uncensored"
+      "notes": "DeepSeek-V4.1-Flash-1214 column; max effort in Moonshot's comparison table. Individual result publication date is unknown.",
+      "score": "92.2%",
+      "source_type": "vendor_blog",
+      "source_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-23T03:29:59.593168+00:00",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Original column: four samples, default reasoning effort 75, vLLM, 131,072 output tokens; publication date unknown.",
-      "score": "89.9%",
+      "notes": "Base (FP8 / FP4) row; effort 50, vLLM, mean of three runs. Individual result publication date is unknown.",
+      "score": "90.7%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/TernaryNet/T-DeepSeek-V4.1-Flash-1214-GGUF"
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF"
+    },
+    "MMMU-Pro": {
+      "benchmark": "MMMU-Pro",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "DeepSeek-V4.1-Flash-1214 column; max effort in Moonshot's comparison table. Individual result publication date is unknown.",
+      "score": "82.3%",
+      "source_type": "vendor_blog",
+      "source_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
     }
   },
   "Ember-1": {
@@ -1800,10 +1820,10 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-25T03:30:02.168607+00:00",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "GPT-6.3 Astra row; avg@3, $6.98 per task; reasoning effort not stated. Individual result publication date unknown.",
+      "notes": "GPT-6.3 Astra row; maximum reasoning, mini-swe-agent via Pier on E2B, three-run average. The score was also published by Fireworks on December 23, 2026: https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents.",
       "score": "77.8%",
       "source_type": "third_party_leaderboard",
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
@@ -2158,12 +2178,12 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-24T03:31:07.944220+00:00",
+      "cached_at": "2026-12-26T03:28:13.150948+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Hydrogen row; avg@3, mini-swe-agent via Pier on E2B, x-high effort; individual result publication date unknown.",
+      "notes": "Gemini 4 Hydrogen row; Fireworks avg@3, max reasoning setting, standardized harness; individual result publication date unknown.",
       "score": "71.9%",
-      "source_type": "third_party_leaderboard",
+      "source_type": "official_leaderboard",
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
     },
     "Humanity’s Last Exam": {

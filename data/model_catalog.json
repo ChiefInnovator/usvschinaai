@@ -22724,14 +22724,14 @@
           "created": "2026-04-23",
           "Input$/M": "0.09",
           "Output$/M": "0.18",
-          "License": "Open",
-          "Model": "DeepSeek-V4-Flash-Max",
-          "Parameters(B)": "284",
           "Multimodal": "No",
+          "Country": "🇨🇳",
           "Context": "1.0M",
+          "Parameters(B)": "284",
+          "Model": "DeepSeek-V4-Flash-Max",
           "Latency": "14.8s",
-          "Speed": "69c/s",
-          "Country": "🇨🇳"
+          "License": "Open",
+          "Speed": "69c/s"
         }
       },
       "benchmarks": {
@@ -106747,11 +106747,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "KnowledgeCutoff": "May 2026",
-          "Model": "GPT-6 Luna",
           "Multimodal": "Yes",
+          "KnowledgeCutoff": "May 2026",
+          "Country": "🇺🇸",
           "Context": "1.1M",
-          "Country": "🇺🇸"
+          "Model": "GPT-6 Luna"
         }
       },
       "benchmarks": {
@@ -125906,11 +125906,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Model": "Qwen4-35B-A3B",
-          "Parameters(B)": "35",
           "Multimodal": "Yes",
+          "Country": "🇨🇳",
           "Context": "983k",
-          "Country": "🇨🇳"
+          "Parameters(B)": "35",
+          "Model": "Qwen4-35B-A3B"
         }
       },
       "benchmarks": {
@@ -126620,6 +126620,19 @@
             "sourceType": "official_leaderboard",
             "confidence": "high",
             "modelAvailableFrom": "2026-12-22"
+          },
+          "51d28e1a7b3cc286": {
+            "benchmark": "ARC-AGI-2",
+            "score": 80.8,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/deepseek-v4.1-flash-1214",
+            "availableFrom": "2026-12-26",
+            "retrievedAt": "2026-12-26",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-26"
           }
         }
       }
