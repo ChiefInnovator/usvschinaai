@@ -1,9 +1,9 @@
 {
-  "retrievedAt": "2026-12-25",
-  "modelsChecked": 335,
-  "sourcesChecked": 345,
-  "findings": 1582,
-  "accepted": 0,
+  "retrievedAt": "2026-12-26",
+  "modelsChecked": 327,
+  "sourcesChecked": 337,
+  "findings": 1562,
+  "accepted": 1,
   "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
@@ -383,69 +383,69 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "artificial-analysis": {
       "status": "ok",
       "findings": 23,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "epoch": {
       "status": "ok",
-      "findings": 226,
+      "findings": 218,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 969,
+      "findings": 957,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25",
-      "pages": 335,
+      "lastOk": "2026-12-26",
+      "pages": 327,
       "failedPages": 0
     },
     "toolathlon": {
       "status": "ok",
       "findings": 41,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "vals:gpqa": {
       "status": "ok",
       "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "vals:lcb": {
       "status": "ok",
       "findings": 50,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "vals:mmlu_pro": {
       "status": "ok",
       "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "vals:swebench": {
       "status": "ok",
       "findings": 45,
       "since": "2026-11-10",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
       "findings": 62,
       "since": "2026-11-11",
-      "lastOk": "2026-12-25"
+      "lastOk": "2026-12-26"
     }
   }
 }
