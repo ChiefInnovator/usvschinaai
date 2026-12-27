@@ -548,23 +548,19 @@
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Opus 5.5 Max row; Mercor's original 12,032-task public benchmark. Publication date unknown.",
+      "notes": "Opus 5.5 Max row; Mercor single-shot evaluation. Individual result publication date unknown.",
       "score": "93.4%",
       "source_type": "third_party_leaderboard",
       "source_url": "https://www.mercor.com/apex/oss-benchmarks/oss-mmlu-pro-leaderboard/"
     },
     "MMMU-Pro": {
       "benchmark": "MMMU-Pro",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Opus 5.5 Max row; Mercor's original 1,730-task public benchmark, not MMMU-Pro Extended. Publication date unknown.",
-      "score": "87.4%",
-      "source_type": "third_party_leaderboard",
-      "source_url": "https://www.mercor.com/apex/"
+      "score": null
     },
     "SWE-bench Verified": {
       "benchmark": "SWE-bench Verified",
@@ -699,6 +695,66 @@
       "score": null
     }
   },
+  "DeepSeek-V4-Flash-Max": {
+    "ARC-AGI-2": {
+      "benchmark": "ARC-AGI-2",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "CharXiv-R": {
+      "benchmark": "CharXiv-R",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "DeepSWE": {
+      "benchmark": "DeepSWE",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "FrontierMath — Tiers 1–3 v2": {
+      "benchmark": "FrontierMath — Tiers 1–3 v2",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "IFBench": {
+      "benchmark": "IFBench",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "LiveCodeBench v6": {
+      "benchmark": "LiveCodeBench v6",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "V4-Flash Max column; pass@1. Publication date of this individual result is unknown.",
+      "score": "91.6%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash"
+    },
+    "MMMU-Pro": {
+      "benchmark": "MMMU-Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "OfficeQA Pro": {
+      "benchmark": "OfficeQA Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Terminal-Bench 4.0": {
+      "benchmark": "Terminal-Bench 4.0",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    }
+  },
   "DeepSeek-V4-Flash-Vision-Exp": {
     "CharXiv-R": {
       "benchmark": "CharXiv-R",
@@ -810,10 +866,10 @@
     },
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Artificial Analysis evaluated DeepSeek V4 Pro 0424 at max reasoning effort. Individual result publication date is unknown.",
+      "notes": "DeepSeek V4 Pro 0424 (Max); single-turn prompt-level loose accuracy, five runs per question. Individual result publication date unknown.",
       "score": "76.5%",
       "source_type": "third_party_leaderboard",
       "source_url": "https://artificialanalysis.ai/models/deepseek-v4-pro-0424"
@@ -984,20 +1040,20 @@
     },
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
-      "cached_at": "2026-12-26T03:28:13.150948+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "DeepSeek-V4.1-Flash-1214 column; max effort in Moonshot's comparison table. Individual result publication date is unknown.",
-      "score": "92.2%",
-      "source_type": "vendor_blog",
-      "source_url": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
+      "notes": "Original column; effort 75, vLLM, four samples and a 131,072-token limit; publication date unknown.",
+      "score": "91.8%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/TernaryNet/T-DeepSeek-V4.1-Flash-1214-GGUF/blob/main/README.md"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-26T03:28:13.150948+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (FP8 / FP4) row; effort 50, vLLM, mean of three runs. Individual result publication date is unknown.",
+      "notes": "Base (FP8 / FP4) row; effort 50, vLLM, averaged over three runs; publication date unknown.",
       "score": "90.7%",
       "source_type": "model_card",
       "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF"
@@ -1526,13 +1582,13 @@
     },
     "BrowseComp": {
       "benchmark": "BrowseComp",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "GPT-6 Luna column, BrowseComp row. The card labels Inkling 2 Small's setup as using compaction but does not specify Luna's effort or harness. Individual result publication date unknown.",
+      "notes": "Column: GPT-6 Luna; row: BrowseComp. The peer model’s effort and evaluation setup are not specified; the row’s compaction label applies to Inkling 2 Small. The individual result’s publication date is unknown.",
       "score": "83.6%",
-      "source_type": "model_card",
-      "source_url": "https://thinkingmachines.ai/model-card/inkling-2-small/"
+      "source_type": "vendor_blog",
+      "source_url": "https://thinkingmachines.ai/news/inkling-2-small/"
     },
     "CharXiv-R": {
       "benchmark": "CharXiv-R",
@@ -1820,13 +1876,23 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-26T03:28:13.150948+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "GPT-6.3 Astra row; maximum reasoning, mini-swe-agent via Pier on E2B, three-run average. The score was also published by Fireworks on December 23, 2026: https://fireworks.ai/blog/open-models-are-rapidly-changing-the-economics-of-building-ai-agents.",
+      "notes": "GPT-6.3 Astra row; avg@3, 113 tasks; effort not specified. Individual result publication date unknown.",
       "score": "77.8%",
-      "source_type": "third_party_leaderboard",
+      "source_type": "official_leaderboard",
       "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
+    },
+    "Humanity’s Last Exam": {
+      "benchmark": "Humanity’s Last Exam",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "CAIS HLE without tools, gpt-6.3-astra-high; 55.48% rounded. The dashboard table was corroborated by a public transcription; publication date unknown.",
+      "score": "55.5%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://dashboard.safe.ai/"
     }
   },
   "Gemini 3.1 Pro": {
@@ -1922,10 +1988,10 @@
     },
     "BrowseComp": {
       "benchmark": "BrowseComp",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 3.8 Flash column, BrowseComp row in Thinking Machines’ comparison; peer harness and effort are unspecified. Publication date of this particular value is unknown.",
+      "notes": "Gemini 3.8 Flash column, BrowseComp row. Effort and evaluation configuration for this comparative result are unspecified; the row identifies compaction for Inkling 2 Small only. Individual result publication date is unverified.",
       "score": "89.4%",
       "source_type": "vendor_blog",
       "source_url": "https://thinkingmachines.ai/news/inkling-2-small/"
@@ -2198,25 +2264,77 @@
     }
   },
   "Gemini 4 Neon": {
+    "BrowseComp": {
+      "benchmark": "BrowseComp",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "CharXiv-R": {
+      "benchmark": "CharXiv-R",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "DeepSWE": {
+      "benchmark": "DeepSWE",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-25T03:30:02.168607+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Gemini 4 Neon row, Benchmark column, Table 30: official-verifier result across 113 tasks; high reasoning effort and native agent harness. Preprint submitted December 23, 2026: https://arxiv.org/abs/2612.39507.",
-      "score": "71.2%",
-      "source_type": "paper",
-      "source_url": "https://arxiv.org/pdf/2612.39507"
+      "score": null
     },
     "Humanity’s Last Exam": {
       "benchmark": "Humanity’s Last Exam",
-      "cached_at": "2026-12-16T03:28:11.077942+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "llm_model": "gpt-6.1-terra",
-      "notes": "CAIS standard dashboard, Gemini 4 Neon row; effort and individual result publication date not specified.",
-      "score": "58.3%",
-      "source_type": "official_leaderboard",
-      "source_url": "https://dashboard.safe.ai/"
+      "score": null
+    },
+    "IFBench": {
+      "benchmark": "IFBench",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "LiveCodeBench v6": {
+      "benchmark": "LiveCodeBench v6",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "MMLU-Pro": {
+      "benchmark": "MMLU-Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "MMMU-Pro": {
+      "benchmark": "MMMU-Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "OfficeQA Pro": {
+      "benchmark": "OfficeQA Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "SWE-bench Verified": {
+      "benchmark": "SWE-bench Verified",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Toolathlon": {
+      "benchmark": "Toolathlon",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
     }
   },
   "Grok 4.6": {
@@ -2966,13 +3084,9 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "llm_model": "gpt-6.1-terra",
-      "notes": "MiniMax M4 row; avg@3; effort not specified on the current table. An older secondary snapshot reports 71.7% at max effort, but its original source revision could not be verified. Individual result publication date unknown.",
-      "score": "69.3%",
-      "source_type": "third_party_leaderboard",
-      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
+      "score": null
     },
     "FrontierMath — Tiers 1–3 v2": {
       "benchmark": "FrontierMath — Tiers 1–3 v2",
@@ -3030,15 +3144,83 @@
     }
   },
   "Muse Ember 1.1": {
+    "ARC-AGI-2": {
+      "benchmark": "ARC-AGI-2",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "BrowseComp": {
+      "benchmark": "BrowseComp",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "CharXiv-R": {
+      "benchmark": "CharXiv-R",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "DeepSWE": {
+      "benchmark": "DeepSWE",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "DeepSWE 1.1": {
+      "benchmark": "DeepSWE 1.1",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Humanity’s Last Exam": {
+      "benchmark": "Humanity’s Last Exam",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "IFBench": {
+      "benchmark": "IFBench",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-21T03:31:08.582669+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Muse Ember 1.1 xhigh; Sotanalysis measurement using inspect_ai+muse-cli, January–May 2025 subset; result publication date unknown.",
-      "score": "94.3%",
-      "source_type": "third_party_leaderboard",
-      "source_url": "https://sotanalysis.com/en/models/muse-ember-1-1-dbd3e1bc171e9e84fae7/"
+      "score": null
+    },
+    "MMLU-Pro": {
+      "benchmark": "MMLU-Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "MMMU-Pro": {
+      "benchmark": "MMMU-Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "OfficeQA Pro": {
+      "benchmark": "OfficeQA Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "SWE-bench Verified": {
+      "benchmark": "SWE-bench Verified",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Toolathlon": {
+      "benchmark": "Toolathlon",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
     }
   },
   "Muse Glimmer-30B": {
@@ -3496,13 +3678,13 @@
   "Qwen3.8-27B": {
     "BrowseComp": {
       "benchmark": "BrowseComp",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Qwen3.8-27B, residual-memory configuration; full 1,266-task set, one run, Codex CLI harness and GPT-5.6-Sol judge. Reasoning effort not specified. Paper submitted October 8, 2026: https://arxiv.org/abs/2610.11287.",
-      "score": "77.0%",
-      "source_type": "paper",
-      "source_url": "https://arxiv.org/html/2610.11287v1"
+      "notes": "Qwen3.8-27B column; reported in InternScience's comparison table. Effort and Qwen-specific evaluation configuration are unspecified; result publication date is unverified.",
+      "score": "80.3%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/InternScience/Sage-A1.5-27B"
     },
     "DeepSWE": {
       "benchmark": "DeepSWE",
@@ -3524,10 +3706,10 @@
     },
     "Toolathlon": {
       "benchmark": "Toolathlon",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Qwen3.8-27B (Base), w/ Best Skill (Ref.) column; original Toolathlon tasks, with the best of six skills added at inference. Reasoning effort not specified. Paper submitted December 6, 2026: https://arxiv.org/abs/2612.09708.",
+      "notes": "Qwen3.8-27B (Base), w/ Best Skill column; original Toolathlon tasks, with an added inference-time skill. Effort unspecified. Paper published December 6, 2026.",
       "score": "70.3%",
       "source_type": "paper",
       "source_url": "https://arxiv.org/html/2612.09708v1"
@@ -3586,35 +3768,73 @@
     }
   },
   "Qwen4-35B-A3B": {
+    "ARC-AGI-2": {
+      "benchmark": "ARC-AGI-2",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Agents’ Last Exam": {
+      "benchmark": "Agents’ Last Exam",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "BrowseComp": {
+      "benchmark": "BrowseComp",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "CharXiv-R": {
+      "benchmark": "CharXiv-R",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "DeepSWE": {
+      "benchmark": "DeepSWE",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Humanity’s Last Exam": {
+      "benchmark": "Humanity’s Last Exam",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
     "IFBench": {
       "benchmark": "IFBench",
-      "cached_at": "2026-12-25T03:30:02.168607+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "BF16 row: NVIDIA's original-model baseline, xhigh effort, up to 131072 output tokens; publication date unknown.",
-      "score": "51.9%",
+      "notes": "Upstream BF16 reference row; 300 items, greedy decoding and Desert Ant SDK 7.1.0; effort and individual result publication date are unspecified.",
+      "score": "55.3%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/nvidia/Qwen4-35B-A3B-NVFP4"
+      "source_url": "https://huggingface.co/desert-ant-labs/qwen4-35b-a3b"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-25T03:30:02.168607+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row: 70.86%, averaged over three runs; effort not specified. Publication date unknown.",
-      "score": "70.9%",
-      "source_type": "model_card",
-      "source_url": "https://huggingface.co/ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF/blob/59927ab/README.md"
+      "score": null
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
-      "cached_at": "2026-12-24T03:31:07.944220+00:00",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base column; BF16, xhigh effort, five-seed average across 12,032 questions. Publication date unknown.",
+      "notes": "Base column; BF16, xhigh effort, five-seed average across 12,032 items; individual result publication date is unknown.",
       "score": "84.9%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B"
+      "source_url": "https://huggingface.co/ukisai/Swift-Qwen4-35B-A3B-MLX-4bit"
+    },
+    "OfficeQA Pro": {
+      "benchmark": "OfficeQA Pro",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
     },
     "SWE-bench Verified": {
       "benchmark": "SWE-bench Verified",
@@ -3625,6 +3845,18 @@
       "score": "74.8%",
       "source_type": "model_card",
       "source_url": "https://huggingface.co/RedHatAI/Qwen4-35B-A3B-NVFP4"
+    },
+    "Terminal-Bench 4.0": {
+      "benchmark": "Terminal-Bench 4.0",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
+    },
+    "Toolathlon": {
+      "benchmark": "Toolathlon",
+      "cached_at": "2026-12-27T03:30:54.819231+00:00",
+      "llm_model": "gpt-6.1-terra",
+      "score": null
     }
   },
   "Qwen4-Max": {
