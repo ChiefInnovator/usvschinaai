@@ -3223,6 +3223,18 @@
       "score": null
     }
   },
+  "Muse Glimmer 1.5 (30B)": {
+    "MMLU-Pro": {
+      "benchmark": "MMLU-Pro",
+      "cached_at": "2026-12-28T03:33:32.089597+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Muse Glimmer 1.5 30B BF16: low reasoning effort, one greedy sample per question, 10,047/12,032; independently dated publication of this individual result is unknown.",
+      "score": "83.5%",
+      "source_type": "model_card",
+      "source_url": "https://docs.vllm.ai/projects/ascend/en/latest/tutorials/models/MuseGlimmer.html"
+    }
+  },
   "Muse Glimmer-30B": {
     "DeepSWE": {
       "benchmark": "DeepSWE",
