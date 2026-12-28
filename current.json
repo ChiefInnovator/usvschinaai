@@ -64,7 +64,7 @@
   ],
   "history": [
     {
-      "timestamp": "2026-12-27T03:36:51+00:00",
+      "timestamp": "2026-12-28T03:38:11+00:00",
       "teams": {
         "US": [
           {
@@ -86,26 +86,8 @@
             "provisional": false
           },
           {
-            "modelId": "bf6872882b4e0722ae12",
-            "profileId": "16fafe8522df4fab32c0",
-            "avgIq": 79.25,
-            "value": 3.3,
-            "unified": 866.08,
-            "coverage": "9/17",
-            "provisional": false
-          },
-          {
-            "modelId": "96e3cd24328c4bf62746",
-            "profileId": "b8b03e694e8bafb8353a",
-            "avgIq": 77.63,
-            "value": 6.47,
-            "unified": 833.94,
-            "coverage": "8/17",
-            "provisional": false
-          },
-          {
             "modelId": "e43da5e7a8e3d9626107",
-            "profileId": "de35d405d1d281957c4a",
+            "profileId": "6ec80dda38352f10e4b6",
             "avgIq": 76.15,
             "value": 16.92,
             "unified": 810.0,
@@ -141,7 +123,7 @@
           },
           {
             "modelId": "055feb5d450668c49c20",
-            "profileId": "8bfb1968c1134058d378",
+            "profileId": "e3b9dc862fd2689b54d1",
             "avgIq": 62.32,
             "value": 47.94,
             "unified": 539.08,
@@ -154,6 +136,24 @@
             "avgIq": 64.01,
             "value": 3.56,
             "unified": 543.48,
+            "coverage": "5/17",
+            "provisional": false
+          },
+          {
+            "modelId": "343c30bbcfceaf1fef7f",
+            "profileId": "10744ec15d4f13ab1b56",
+            "avgIq": 58.91,
+            "value": 98.18,
+            "unified": 502.61,
+            "coverage": "8/17",
+            "provisional": false
+          },
+          {
+            "modelId": "7d01efeccc3ecc9c931c",
+            "profileId": "aea004b52fbe21a2c641",
+            "avgIq": 63.21,
+            "value": 7.02,
+            "unified": 528.98,
             "coverage": "5/17",
             "provisional": false
           }
