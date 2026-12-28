@@ -54,9 +54,9 @@ class RecoveryTests(unittest.TestCase):
             plan.assert_not_called()
             post.assert_not_called()
 
-    def test_recovery_runs_before_daily_guard(self):
+    def test_recovery_runs_before_weekly_guard(self):
         order = []
-        with patch.dict(os.environ, {"INSTAGRAM_ACCESS_TOKEN": "token", "IG_USER_ID": "account", "IG_COMMENTS_ONLY": "", "IG_FORCE": ""}), patch.object(p, "require_comment_permission"), patch.object(p, "repair_recent_comments", side_effect=lambda *a: order.append("repair")), patch.object(p, "already_posted_today", side_effect=lambda *a: order.append("guard") or "today"), patch.object(p.requests, "post") as post:
+        with patch.dict(os.environ, {"INSTAGRAM_ACCESS_TOKEN": "token", "IG_USER_ID": "account", "IG_COMMENTS_ONLY": "", "IG_FORCE": ""}), patch.object(p, "require_comment_permission"), patch.object(p, "repair_recent_comments", side_effect=lambda *a: order.append("repair")), patch.object(p, "already_posted_this_week", side_effect=lambda *a: order.append("guard") or "today"), patch.object(p.requests, "post") as post:
             p.main()
             self.assertEqual(order, ["repair", "guard"])
             post.assert_not_called()

@@ -1,6 +1,51 @@
 {
-  "lastUpdated": "2026-12-25T03:36:10.531447+00:00",
+  "lastUpdated": "2026-12-27T03:38:28.024107+00:00",
   "items": [
+    {
+      "id": "4c67bba0c953d701",
+      "headline": "What's actually in the AI chip bill Trump is about to sign? Things it would change, from China sales to your stock",
+      "url": "https://moneywise.com/news/top-stories/ai-chip-bill-china-exports-nvidia-stock",
+      "source": "Moneywise",
+      "country": "Both",
+      "publishedAt": "2026-12-26 15:20:31",
+      "relevanceScore": 1.0
+    },
+    {
+      "id": "0e84184ca5265cbd",
+      "headline": "Chinese podcast host WavPub blocks Claude after 11,857 audio requests in a year",
+      "url": "https://completeaitraining.com/news/chinese-podcast-host-wavpub-blocks-claude-after-11857-audio/",
+      "source": "Complete Ai Training",
+      "country": "Both",
+      "publishedAt": "2026-12-26 13:24:23",
+      "relevanceScore": 0.45
+    },
+    {
+      "id": "1b91e1dab52e22b5",
+      "headline": "My AI predictions for 2027: Breakthroughs, downfalls and a reprieve for humanity",
+      "url": "https://www.thealpenanews.com/opinion/editorials-and-columns/2026/12/my-ai-predictions-for-2027-breakthroughs-downfalls-and-a-reprieve-for-humanity/",
+      "source": "The Alpena News",
+      "country": "Both",
+      "publishedAt": "2026-12-26 06:00:07",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "fad70596f8f78596",
+      "headline": "Keith Raffel: My AI Predictions for 2027: Breakthroughs, Downfalls and a Reprieve for Humanity",
+      "url": "https://www.heraldstaronline.com/2026/12/keith-raffel-my-ai-predictions-for-2027-breakthroughs-downfalls-and-a-reprieve-for-humanity/",
+      "source": "Herald Star Online",
+      "country": "Both",
+      "publishedAt": "2026-12-26 05:00:57",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "6cd81d2878ccc333",
+      "headline": "Trump Says He’ll Sign the Bill Cutting China Off From Nvidia’s Most Advanced AI Chips — Passed Congress 331-0",
+      "url": "https://thecherrycreeknews.com/trump-says-hell-sign-the-bill-cutting-china-off-from-nvidias-most-advanced-ai-chips-passed-congress-331-0/",
+      "source": "The Cherry Creek News",
+      "country": "CN",
+      "publishedAt": "2026-12-25 14:03:20",
+      "relevanceScore": 0.32
+    },
     {
       "id": "61e43a4d86564475",
       "headline": "Trump and Xi extend U.S.-China trade truce, with farmers and chips both held hostage",
@@ -135,51 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-12-18 15:20:04",
       "relevanceScore": 0.4
-    },
-    {
-      "id": "76813e4d1e851be7",
-      "headline": "AI hits the government buzzsaw, encryption hits its Y2K moment and AI gets physical",
-      "url": "https://siliconangle.com/2026/12/18/ai-hits-the-government-buzzsaw-encryption-hits-its-y2k-moment-and-ai-gets-physical/",
-      "source": "Siliconangle",
-      "country": "US",
-      "publishedAt": "2026-12-18 15:00:03",
-      "relevanceScore": 0.53
-    },
-    {
-      "id": "dd486e4063dfcbc4",
-      "headline": "Lutnick says indictment of Alice Huang ‘very soon’ amid Nvidia chip scandal",
-      "url": "https://www.aljazeera.com/economy/2026/12/17/lutnick-says-indictment-of-alice-huang-very-soon-amid-nvidia-chip-scandal",
-      "source": "Al Jazeera",
-      "country": "CN",
-      "publishedAt": "2026-12-17 15:30:49",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "5a898665a15984fd",
-      "headline": "Foxconn fires subsidiary employees for stealing Nvidia B200 GPUs",
-      "url": "https://www.tomshardware.com/tech-industry/semiconductors/foxconn-fires-subsidiary-employees-for-stealing-nvidia-b200-gpus-ingrasys-workers-accused-of-lifting-hundreds-of-chips-and-selling-them-in-china",
-      "source": "Whatfinger News",
-      "country": "CN",
-      "publishedAt": "2026-12-17 15:15:00",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "15803822175d90a8",
-      "headline": "Apple supplier Foxconn gets dragged into the Nvidia Chinese chip sale scandal",
-      "url": "https://9to5mac.com/2026/12/17/apple-supplier-foxconn-gets-dragged-into-the-nvidia-chinese-chip-sale-scandal/",
-      "source": "9to5 Mac",
-      "country": "CN",
-      "publishedAt": "2026-12-17 13:30:58",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "daa36793bc1a790c",
-      "headline": "AI companies sued by 4 states seeking more safety measures before ‘high-risk’ technology is released (World)",
-      "url": "https://www.castanet.net/news/World/641300/AI-companies-sued-by-4-states-seeking-more-safety-measures-before-high-risk-technology-is-released",
-      "source": "Castanet",
-      "country": "Both",
-      "publishedAt": "2026-12-16 14:07:09",
-      "relevanceScore": 0.32
     }
   ]
 }

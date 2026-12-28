@@ -304,19 +304,18 @@ class AutoPublishStepTests(unittest.TestCase):
             done = subprocess.run(["bash", "-e", "-c", script], env=env, capture_output=True, text=True)
         return done.returncode, done.stdout
 
-    def test_publishes_only_from_a_fully_promoted_develop(self):
+    def test_publisher_is_told_whether_develop_was_fully_promoted(self):
         # Data carried from an unmerged daily pull request does not stop the
         # publisher: it checks that pull request's review threads itself.
         for pending in (False, True):
             code, log = self.publish("true", pending)
             self.assertEqual(code, 0, pending)
             self.assertIn("published scripts/publish_daily_data.py --repo o/r --branch feature/daily-scrape-1-1 "
-                          "--head def456 --develop abc123", log)
-        for promoted in ("false", ""):
-            code, log = self.publish(promoted)
-            self.assertEqual(code, 1, promoted)
-            self.assertIn("::error::", log)
-            self.assertNotIn("published", log)
+                          "--head def456 --develop abc123 --promoted true", log)
+        # The publisher itself refuses, unless only daily data is waiting.
+        self.assertIn("--develop abc123 --promoted false", self.publish("false")[1])
+        # The issue list is written with the job's own token, not the publishing one.
+        self.assertIn("ISSUES_TOKEN: ${{ github.token }}", step("Publish daily data"))
 
     def test_publication_follows_the_pull_request_and_never_bypasses_it(self):
         text = WORKFLOW.read_text(encoding="utf-8")

@@ -1,5 +1,8 @@
+# Unpinned: every workflow installs the latest stable releases.
+# A release with no wheel for the CI Python yet falls back to the newest one that has it.
+--prefer-binary
 playwright
-requests==2.34.2
-python-dateutil==4.0.0
-python-dotenv==1.2.4
-Pillow==13.0.0
+requests
+python-dateutil
+python-dotenv
+Pillow

@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       force:
-        description: 'Bypass the once-per-day guard (credential testing only)'
+        description: 'Bypass the once-per-week guard (credential testing only)'
         type: boolean
         default: false
       comments_only:
@@ -54,7 +54,7 @@ jobs:
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
           IG_COMMENTS_ONLY: ${{ inputs.comments_only && '1' || '' }}
           # The script asks Instagram for its latest post and skips if that was
-          # today. Only a manual dispatch with force=true bypasses it. It posts
+          # less than seven days ago. Only a manual dispatch with force=true bypasses it. It posts
           # the carousel in social/plan.json (written by the daily scrape) and
           # skips when there is no plan for today.
           IG_FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}

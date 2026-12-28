@@ -29,7 +29,12 @@ class FakeGitHub:
                                                    'social/plan.json', 'og-image.png', 'sitemap.xml', 'llms.txt'])
         self.options.update(options)
         self.merged, self.created, self.views, self.asked, self.deleted, self.released = [], [], 0, [], [], []
-        self.resolved = []
+        self.resolved, self.issues, self.edited = [], [], []
+
+    def open_nodes(self):
+        # Copilot's fix, once asked for, leaves `threads_after_fix` threads open.
+        count = self.options.get('threads_after_fix', self.options['threads']) if self.asked else self.options['threads']
+        return [f'thread-{index}' for index in range(count) if f'thread-{index}' not in self.resolved]
 
     def pull(self, number):
         if number == 7:
@@ -42,7 +47,7 @@ class FakeGitHub:
                     headRefOid=self.options['promotion_head'], baseRefName='main', headRefName='develop',
                     isCrossRepository=False, mergeCommit={'oid': MAIN} if 8 in self.merged else None)
 
-    def __call__(self, args, check=True):
+    def __call__(self, args, check=True, token=None):
         if args[:2] == ['pr', 'view']:
             self.views += 1
             pull = self.pull(7 if args[2] in (BRANCH, '7') else 8)
@@ -84,6 +89,25 @@ class FakeGitHub:
         if args[:3] == ['api', '-X', 'DELETE']:
             self.deleted.append(args[3])
             return 0, ''
+        if args[0] == 'api' and '/pulls?state=open&base=main&' in args[1]:
+            assert args[1].endswith('head=owner:develop'), args
+            return 0, json.dumps(self.options.get('open_promotions', []))
+        if args[0] == 'api' and '/pulls?state=closed&base=develop&' in args[1]:
+            return 0, json.dumps(self.options.get('closed_pulls', []))
+        if args[0] == 'api' and '/compare/main...' in args[1]:
+            commits = self.options.get('unpromoted', [])
+            return 0, json.dumps({'total_commits': self.options.get('unpromoted_total', len(commits)),
+                                  'commits': commits, 'files': self.options.get('unpromoted_files', [])})
+        if args[:2] == ['issue', 'list']:
+            return 0, json.dumps(self.options.get('open_issues', []))
+        if args[:2] in (['issue', 'create'], ['issue', 'comment']):
+            if self.options.get('issues_refused'):
+                raise publish.NeedsPerson('gh issue create failed: forbidden')
+            self.issues.append((args[1], args[args.index('--body') + 1], token))
+            return 0, 'https://github.com/owner/repo/issues/21\n'
+        if args[:2] == ['pr', 'edit']:
+            self.edited.append(int(args[2]))
+            return 0, ''
         if args[0] == 'api' and '/compare/' in args[1]:
             # As GitHub reports a Copilot commit: signed and committed by GitHub, with the agent's trailer.
             copilot = {'author': {'login': 'owner'}, 'committer': {'login': 'web-flow'}, 'commit': {
@@ -122,19 +146,26 @@ class FakeGitHub:
             return 0, json.dumps({'data': {'repository': {'pullRequest': {'reviewThreads': {
                 'nodes': nodes, 'pageInfo': {'hasNextPage': False, 'endCursor': None}}}}}})
         if args[:2] == ['api', 'graphql']:
-            # Copilot's fix, once asked for, leaves `threads_after_fix` threads open.
             count = self.options.get('threads_after_fix', self.options['threads']) if self.asked else self.options['threads']
+            if 'number=8' in args:
+                count = 0
+            opened = {'url': 'https://github.com/owner/repo/pull/7#discussion_r1', 'author': self.options.get(
+                'opened_by', {'login': 'copilot-pull-request-reviewer', '__typename': 'Bot'})}
             finding = {'author': {'login': 'copilot-pull-request-reviewer', '__typename': 'Bot'},
                        'createdAt': '2026-11-10T03:45:00Z', 'body': 'Fixed: this value is wrong.'}
             # `replies` are the latest comment on each thread once Copilot was asked.
             replies = self.options.get('replies', []) if self.asked else []
-            nodes = [{'id': f'thread-{index}', 'isResolved': f'thread-{index}' in self.resolved, 'comments': {'nodes': [
+            nodes = [{'id': f'thread-{index}', 'isResolved': f'thread-{index}' in self.resolved, 'path': 'models.json',
+                      'opened': {'nodes': [opened]}, 'comments': {'nodes': [
                 dict({'author': FIXER, 'createdAt': '2026-11-10T03:49:00Z'}, **replies[index])
                 if index < len(replies) else finding]}} for index in range(count)] + [{'id': 'done', 'isResolved': True}]
             return 0, json.dumps({'data': {'repository': {'pullRequest': {'reviewThreads': {
                 'nodes': nodes, 'pageInfo': {'hasNextPage': False, 'endCursor': None}}}}}})
         if args[:2] == ['pr', 'merge']:
             self.assert_merge(args)
+            # The branch rules: GitHub refuses the merge while a review thread is open.
+            if args[2] == '7' and self.open_nodes():
+                raise publish.NeedsPerson('gh pr merge 7 failed: the base branch policy prohibits the merge')
             self.merged.append(int(args[2]))
             return 0, ''
         if args[:2] == ['pr', 'create']:
@@ -148,13 +179,14 @@ class FakeGitHub:
 
 
 class PublishDailyDataTests(unittest.TestCase):
-    def run_publish(self, **options):
+    def run_publish(self, promoted='true', **options):
         github = FakeGitHub(**options)
         with patch.object(publish, 'gh', github), patch.object(publish.time, 'sleep'), \
              patch.object(publish, 'CHECK_TIMEOUT', 0), patch.object(publish, 'REVIEW_TIMEOUT', 0), \
-             patch.object(publish, 'FIX_TIMEOUT', 0), \
+             patch.object(publish, 'FIX_TIMEOUT', 0), patch.object(publish, 'HEAD_TIMEOUT', 0), \
+             patch.dict(publish.os.environ, {'ISSUES_TOKEN': 'job-token', 'GITHUB_STEP_SUMMARY': ''}), \
              patch.object(sys, 'argv', ['publish', '--repo', REPO, '--branch', BRANCH, '--head', HEAD,
-                                        '--develop', STARTED]), \
+                                        '--develop', STARTED, '--promoted', promoted]), \
              patch('builtins.print') as out:
             code = publish.main()
         return code, github, ' '.join(str(call.args[0]) for call in out.call_args_list)
@@ -240,30 +272,72 @@ class PublishDailyDataTests(unittest.TestCase):
         code, github, _ = self.run_publish(**answered, fix_head=FIXED, merge_parents=[STARTED, FIXED])
         self.assertEqual((code, github.merged, github.released), (0, [7, 8], ['11']))
 
-    def test_thread_copilot_did_not_settle_is_left_open_and_the_data_published(self):
+    def test_thread_copilot_did_not_settle_is_listed_on_the_issue_and_the_data_published(self):
+        # The December 24 stall: the rules refuse a merge with an open thread, so "publishing anyway" could not.
+        left = [('create', '- [#7 models.json](https://github.com/owner/repo/pull/7#discussion_r1)', 'job-token')]
         settled = {'body': 'Fixed: retracted.'}
         for reply in ({'body': 'Needs a person: the label is set in code.'}, {'body': 'I looked at this.'},
                       {'body': 'Fixed: x', 'createdAt': '2026-11-10T03:40:00Z'},
                       {'body': 'Fixed: x', 'author': {'login': 'copilot-swe-agent', '__typename': 'User'}},
                       {'body': 'Fixed: x', 'author': {'login': 'someone', '__typename': 'Bot'}}):
             code, github, log = self.run_publish(threads=2, fix_event='copilot_work_finished', replies=[settled, reply])
-            self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']), reply)
+            self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0', 'thread-1']), reply)
+            self.assertEqual(github.issues, left, 'only the unanswered finding is listed')
+            self.assertIn('listed on #21', log)
             self.assertIn('::warning::Copilot left 1 review thread(s) on #7 for a person', log)
         # A thread Copilot never reached is not settled either.
         code, github, log = self.run_publish(threads=2, fix_event='copilot_work_finished', replies=[settled])
-        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']))
-        # Replies alone are not the end of the work: nothing is resolved before Copilot finishes.
+        self.assertEqual((code, github.merged, github.issues), (0, [7, 8], left))
+        # Replies alone are not the end of the work: before Copilot finishes the finding counts as unanswered.
         code, github, log = self.run_publish(threads=1, replies=[settled])
-        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], []))
+        self.assertEqual((code, github.merged, github.issues), (0, [7, 8], left))
         self.assertIn('did not clear the open review threads', log)
         # Only the fixer's own events count.
         code, github, log = self.run_publish(threads=1, replies=[settled], fix_event='copilot_work_finished',
                                              fix_app='copilot-pull-request-reviewer')
-        self.assertEqual((code, github.resolved), (0, []))
+        self.assertEqual((code, github.issues), (0, left))
         # Its failure ends the wait at once; only settled threads are resolved.
         code, github, log = self.run_publish(threads=1, replies=[settled], fix_event='copilot_work_finished_failure')
-        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']))
+        self.assertEqual((code, github.merged, github.resolved, github.issues), (0, [7, 8], ['thread-0'], []))
         self.assertIn('could not finish', log)
+        # One open issue collects the findings; failing to write to it never holds the data back.
+        code, github, _ = self.run_publish(threads=1, open_issues=[{'number': 4, 'title': 'Other'},
+                                                                   {'number': 20, 'title': publish.FOLLOW_UP}])
+        self.assertEqual((code, github.merged, [kind for kind, *_ in github.issues]), (0, [7, 8], ['comment']))
+        code, github, log = self.run_publish(threads=1, issues_refused=True)
+        self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']))
+        self.assertIn('pull/7#discussion_r1', log)
+
+    def test_thread_a_person_opened_is_never_resolved_and_stops_publication(self):
+        for author in ({'login': 'owner', '__typename': 'User'}, {'login': 'someone', '__typename': 'Bot'},
+                       {'login': 'copilot-pull-request-reviewer', '__typename': 'User'}, None):
+            code, github, log = self.run_publish(threads=1, opened_by=author)
+            self.assertEqual((code, github.merged, github.resolved, github.issues), (1, [], [], []), author)
+            self.assertIn('did not start', log)
+
+    def test_daily_data_a_failed_promotion_left_on_develop_is_promoted_with_this_run(self):
+        earlier = {'merged_at': '2026-11-09T03:40:00Z', 'merge_commit_sha': STARTED,
+                   'head': {'ref': 'feature/daily-scrape-0-1', 'sha': CARRIED, 'repo': {'full_name': REPO}}}
+        merge = {'sha': STARTED, 'parents': [{'sha': '1' * 40}, {'sha': CARRIED}]}
+        scraped = {'sha': CARRIED, 'parents': [{'sha': '1' * 40}]}
+        waiting = dict(promoted='false', unpromoted=[scraped, merge], closed_pulls=[earlier],
+                       unpromoted_files=[{'filename': 'models.json', 'status': 'modified'}])
+        code, github, _ = self.run_publish(**waiting)
+        self.assertEqual((code, github.merged, len(github.created)), (0, [7, 8], 1))
+        # Its promotion is still open: that pull request is finished, not opened a second time.
+        code, github, _ = self.run_publish(**waiting, open_promotions=[{'number': 8}])
+        self.assertEqual((code, github.merged, github.created, github.edited), (0, [7, 8], [], [8]))
+        # Code, another branch's merge, a direct commit or a cut-short comparison is for a person to promote.
+        direct = {'sha': STARTED, 'parents': [{'sha': CARRIED}]}
+        for refused in (dict(unpromoted_files=[{'filename': 'scripts/scoring.py', 'status': 'modified'}]),
+                        dict(closed_pulls=[dict(earlier, head=dict(earlier['head'], ref='feature/backfill'))]),
+                        dict(closed_pulls=[dict(earlier, head=dict(earlier['head'], sha='d' * 40))]),
+                        dict(closed_pulls=[dict(earlier, head=dict(earlier['head'], repo={'full_name': 'x/repo'}))]),
+                        dict(closed_pulls=[dict(earlier, merged_at=None)]), dict(closed_pulls=[]),
+                        dict(unpromoted=[scraped, direct]), dict(unpromoted_total=400)):
+            code, github, log = self.run_publish(**{**waiting, **refused})
+            self.assertEqual((code, github.merged), (1, []), refused)
+            self.assertIn('develop held changes not yet on main', log)
 
     def test_data_carried_from_a_superseded_pull_request_publishes_and_reports_its_open_thread(self):
         carried = dict(commits=[CARRIED, HEAD], pulls=[SUPERSEDED])

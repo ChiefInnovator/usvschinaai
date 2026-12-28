@@ -22724,14 +22724,14 @@
           "created": "2026-04-23",
           "Input$/M": "0.09",
           "Output$/M": "0.18",
-          "License": "Open",
-          "Model": "DeepSeek-V4-Flash-Max",
-          "Parameters(B)": "284",
           "Multimodal": "No",
-          "Context": "1.0M",
-          "Latency": "14.8s",
+          "Model": "DeepSeek-V4-Flash-Max",
           "Speed": "69c/s",
-          "Country": "🇨🇳"
+          "Context": "1.0M",
+          "Country": "🇨🇳",
+          "Parameters(B)": "284",
+          "Latency": "14.8s",
+          "License": "Open"
         }
       },
       "benchmarks": {
@@ -23079,6 +23079,21 @@
             "sourceType": "official_leaderboard",
             "confidence": "high",
             "publishedAt": "2026-04-25",
+            "modelAvailableFrom": "2026-05-18"
+          }
+        },
+        "livecodebench-v6": {
+          "40f4632847b4a62c": {
+            "benchmark": "LiveCodeBench v6",
+            "score": 91.6,
+            "unit": "percent",
+            "source": "https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash",
+            "availableFrom": "2026-12-27",
+            "retrievedAt": "2026-12-27",
+            "configuration": "V4-Flash Max column; pass@1. Publication date of this individual result is unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
             "modelAvailableFrom": "2026-05-18"
           }
         }
@@ -106748,8 +106763,8 @@
           "Input$/M": "0.1",
           "Output$/M": "0.5",
           "KnowledgeCutoff": "May 2026",
-          "Model": "GPT-6 Luna",
           "Multimodal": "Yes",
+          "Model": "GPT-6 Luna",
           "Context": "1.1M",
           "Country": "🇺🇸"
         }
@@ -125906,11 +125921,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Model": "Qwen4-35B-A3B",
-          "Parameters(B)": "35",
           "Multimodal": "Yes",
+          "Model": "Qwen4-35B-A3B",
           "Context": "983k",
-          "Country": "🇨🇳"
+          "Country": "🇨🇳",
+          "Parameters(B)": "35"
         }
       },
       "benchmarks": {
@@ -126620,6 +126635,19 @@
             "sourceType": "official_leaderboard",
             "confidence": "high",
             "modelAvailableFrom": "2026-12-22"
+          },
+          "51d28e1a7b3cc286": {
+            "benchmark": "ARC-AGI-2",
+            "score": 80.8,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/deepseek-v4.1-flash-1214",
+            "availableFrom": "2026-12-26",
+            "retrievedAt": "2026-12-26",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-26"
           }
         }
       }

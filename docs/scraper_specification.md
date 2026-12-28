@@ -211,11 +211,12 @@ python scripts/scrape_models.py --debug
 Python 3.11+ with `scripts/requirements.txt`:
 
 ```text
-playwright==1.57.0
-requests==2.31.0
-python-dateutil==2.8.2
-python-dotenv==1.0.1
-Pillow==11.1.0
+--prefer-binary
+playwright
+requests
+python-dateutil
+python-dotenv
+Pillow
 ```
 
 The OpenAI Responses API is called via plain `requests` against `https://api.openai.com/v1/responses` — no `openai` SDK dependency. `python-dotenv` is used to load `.env` at scraper startup so `OPENAI_API_KEY` is available locally; in CI the env var is injected directly via GitHub Actions secrets.

@@ -71,15 +71,21 @@ The daily scrape always publishes its own data
 (`scripts/publish_daily_data.py`): it merges its pull request into develop and
 promotes develop to main, both as merge-commit pull requests. Review findings
 never hold the data back: a review that requests changes, was dismissed or did
-not finish, a thread left open, and an open thread on a daily pull request whose
-data it carries are reported as workflow warnings and in the step summary for a
-person to follow up. Publication stops only when the data's integrity is in
-question: the pull request is not the exact commit the run pushed (plus
+not finish, a finding left unanswered, and an open thread on a daily pull request
+whose data it carries are reported as workflow warnings and in the step summary
+for a person to follow up. Publication stops only when the data's integrity is
+in question: the pull request is not the exact commit the run pushed (plus
 Copilot's fix commits) or changes anything but generated data files, the
-required checks fail, a develop commit was not on main before the run, or
-develop moved during it. Then the step fails, the pull request stays open, and
-the failure email asks for a manual merge. Backfill pull requests and code
-changes are never published automatically.
+required checks fail, a person opened a review thread on it, a develop commit
+was not on main before the run, or develop moved during it. Then the step fails,
+the pull request stays open, and the failure email asks for a manual merge.
+Backfill pull requests and code changes are never published automatically.
+
+One kind of unpromoted develop commit does not stop the run: the merge of an
+earlier daily pull request whose promotion failed. When those merges are all
+that develop holds and only generated data differs from main, the run promotes
+them with its own data, through the promotion pull request already open if there
+is one.
 
 A run that finds an unmerged daily pull request builds on its data, then closes
 it as superseded, so one daily pull request is open at a time and a stopped
@@ -97,9 +103,11 @@ regenerates the publication. Its commits are accepted only on top of the run's
 commit and only when they change generated data. Copilot replies on every
 thread, starting with "Fixed:", "No change needed:" or "Needs a person:". When
 GitHub records the end of its work, the step resolves the threads whose latest
-comment is Copilot's "Fixed:" or "No change needed:" reply. Any other thread,
-or work not finished after 45 minutes, is reported as a warning and the data
-publishes. The same checks then apply to the new commit.
+comment is Copilot's "Fixed:" or "No change needed:" reply. The branch rules
+refuse to merge while a thread is open, so any other finding, or one still
+unanswered after 45 minutes, is listed on the open issue "Daily data: review
+findings to follow up", its thread is resolved, and the data publishes. The same
+checks then apply to the new commit.
 
 A Copilot commit is recognised by how GitHub records it: committed and signed
 by GitHub, with a `Co-authored-by: copilot-swe-agent[bot]` trailer. GitHub

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""The Instagram post must happen at most once per UTC day.
+"""The Instagram post must happen at most once in seven UTC days.
 
 The workflow fires on every successful deploy, and a deploy follows every
 push to main. On 2026-09-03 the same board was posted several times in a
 few hours. The guard asks Instagram for its latest media and skips if it was
-posted today; it also refuses to post a snapshot that is not from today.
+posted in the last seven days; it also refuses to post a snapshot that is not from today.
 """
 import json
 import sys
@@ -35,23 +35,26 @@ class FakeResp:
 
 
 @unittest.skipIf(pti is None, "requests not installed")
-class AlreadyPostedTodayTests(unittest.TestCase):
+class AlreadyPostedThisWeekTests(unittest.TestCase):
     def _with(self, payload, status=200):
         self.addCleanup(setattr, pti.requests, "get", pti.requests.get)
         pti.requests.get = lambda *a, **k: FakeResp(payload, status)
 
     def test_post_earlier_today_blocks(self):
         self._with({"data": [{"id": "1", "timestamp": "2026-09-04T03:35:00+0000"}]})
-        self.assertTrue(pti.already_posted_today("t", "u", now=NOW))
+        self.assertTrue(pti.already_posted_this_week("t", "u", now=NOW))
 
-    def test_post_yesterday_allows(self):
-        self._with({"data": [{"id": "1", "timestamp": "2026-09-03T23:59:00+0000"}]})
-        self.assertIsNone(pti.already_posted_today("t", "u", now=NOW))
+    def test_post_six_days_ago_blocks_and_seven_days_ago_allows(self):
+        # Whole UTC days: a run a few minutes earlier than last week's still posts.
+        self._with({"data": [{"id": "1", "timestamp": "2026-08-29T00:01:00+0000"}]})
+        self.assertTrue(pti.already_posted_this_week("t", "u", now=NOW))
+        self._with({"data": [{"id": "1", "timestamp": "2026-08-28T23:59:00+0000"}]})
+        self.assertIsNone(pti.already_posted_this_week("t", "u", now=NOW))
 
     def test_timezone_is_respected(self):
-        # 23:30 on the 3rd in UTC-5 is 04:30 on the 4th UTC -> today.
-        self._with({"data": [{"id": "1", "timestamp": "2026-09-03T23:30:00-0500"}]})
-        self.assertTrue(pti.already_posted_today("t", "u", now=NOW))
+        # 23:30 on the 28th in UTC-5 is 04:30 on the 29th UTC -> six days ago.
+        self._with({"data": [{"id": "1", "timestamp": "2026-08-28T23:30:00-0500"}]})
+        self.assertTrue(pti.already_posted_this_week("t", "u", now=NOW))
 
     def test_several_posts_today_still_blocks_and_reports_newest(self):
         self._with({"data": [
@@ -59,18 +62,18 @@ class AlreadyPostedTodayTests(unittest.TestCase):
             {"id": "2", "timestamp": "2026-09-04T05:14:00+0000"},
             {"id": "1", "timestamp": "2026-09-03T23:00:00+0000"},
         ]})
-        self.assertEqual(pti.already_posted_today("t", "u", now=NOW), "2026-09-04T09:22:57+0000")
+        self.assertEqual(pti.already_posted_this_week("t", "u", now=NOW), "2026-09-04T09:22:57+0000")
 
     def test_only_older_posts_in_the_window_allows(self):
         self._with({"data": [
-            {"id": "2", "timestamp": "2026-09-03T09:00:00+0000"},
-            {"id": "1", "timestamp": "2026-09-02T09:00:00+0000"},
+            {"id": "2", "timestamp": "2026-08-27T09:00:00+0000"},
+            {"id": "1", "timestamp": "2026-08-20T09:00:00+0000"},
         ]})
-        self.assertIsNone(pti.already_posted_today("t", "u", now=NOW))
+        self.assertIsNone(pti.already_posted_this_week("t", "u", now=NOW))
 
     def test_no_media_allows(self):
         self._with({"data": []})
-        self.assertIsNone(pti.already_posted_today("t", "u", now=NOW))
+        self.assertIsNone(pti.already_posted_this_week("t", "u", now=NOW))
 
     def test_posted_since_compares_the_newest_post_with_the_date(self):
         self._with({"data": [{"id": "1", "timestamp": "2026-09-03T10:07:00+0000"}]})
@@ -85,7 +88,7 @@ class AlreadyPostedTodayTests(unittest.TestCase):
     def test_api_failure_fails_closed(self):
         """A missed post is recoverable; a duplicate is not."""
         self._with({}, status=500)
-        self.assertTrue(pti.already_posted_today("t", "u", now=NOW))
+        self.assertTrue(pti.already_posted_this_week("t", "u", now=NOW))
 
 
 @unittest.skipIf(pti is None, "requests not installed")
@@ -275,14 +278,14 @@ class PlanTests(unittest.TestCase):
         self.addCleanup(setattr, pti, "posted_since", pti.posted_since)
         pti.posted_since = lambda since, *a: (self.asked.append(since), posted_since)[1]
         self.asked = []
-        for name in ("load_plan", "already_posted_today", "snapshot_is_today", "wait_for_urls",
+        for name in ("load_plan", "already_posted_this_week", "snapshot_is_today", "wait_for_urls",
                      "post_carousel", "post_to_instagram", "load_caption_data", "build_caption",
                      "require_comment_permission", "repair_recent_comments"):
             self.addCleanup(setattr, pti, name, getattr(pti, name))
         pti.require_comment_permission = lambda *a: None
         pti.repair_recent_comments = lambda *a: None
         pti.load_plan = lambda *a, **k: plan
-        pti.already_posted_today = lambda *a, **k: None
+        pti.already_posted_this_week = lambda *a, **k: None
         pti.snapshot_is_today = lambda *a, **k: True
         pti.wait_for_urls = lambda urls, **k: wait_ok
         pti.post_carousel = lambda slides, caption, *a: calls.append(("carousel", slides, caption))
