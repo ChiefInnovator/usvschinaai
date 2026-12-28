@@ -39,6 +39,39 @@ class Page:
         return [Row(slug) for slug in frame]
 
 
+class SourceCopyTests(unittest.TestCase):
+    """December 2026: llm-stats kept serving a copy that lacked Claude Opus 5.6."""
+
+    class Source:
+        def goto(self, url, timeout=None):
+            self.url = url
+
+        def query_selector_all(self, selector):
+            return []
+
+        def wait_for_load_state(self, state):
+            pass
+
+    def freshest(self, *copies):
+        with patch.object(scrape_models, 'extract_leaderboard_metadata', side_effect=copies), \
+             patch.object(scrape_models, 'SOURCE_LOADS', len(copies)):
+            source = self.Source()
+            found = scrape_models.freshest_metadata(source)
+            # The second country reuses the choice; the copies above are used up.
+            self.assertIs(scrape_models.freshest_metadata(source), found)
+            return found
+
+    def test_the_copy_with_the_newest_release_wins_whenever_it_is_served(self):
+        old, new = {'claude-opus-5-5': {}}, {'claude-opus-5-5': {}, 'claude-opus-5-6': {}}
+        for copies in ((old, new, old), (new, old, old), (old, old, new)):
+            self.assertEqual(self.freshest(*copies), new)
+
+    def test_a_load_that_fails_is_skipped(self):
+        failed = ValueError('Leaderboard model metadata is missing')
+        self.assertEqual(self.freshest(failed, COUNTRIES), COUNTRIES)
+        self.assertEqual(self.freshest(failed, failed), {}, "the caller falls back to the page's own copy")
+
+
 class CountryFilterWaitTests(unittest.TestCase):
     def wait(self, page, timeout=5.0):
         with patch.object(scrape_models, 'extract_leaderboard_metadata', return_value=COUNTRIES), \

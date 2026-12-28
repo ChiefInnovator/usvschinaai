@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Publish the daily data pull request when nothing in it needs a person.
+"""Publish the daily data pull request.
 
     python scripts/publish_daily_data.py --repo OWNER/REPO --branch feature/daily-scrape-... \
         --head SHA --develop SHA
@@ -14,21 +14,21 @@ exception is Copilot's own fix: when the automatic review leaves a thread open,
 Copilot is asked once to address it, and commits it adds on top of the run's
 commit are accepted when they too change only generated data. Once Copilot has
 finished, a thread it answered as fixed or as a wrong finding is resolved here.
-The daily data always publishes: a review that blocks or does not finish, a
-thread Copilot leaves open, and an open thread on a daily pull request whose
-data this one carries are reported as warnings for a person to follow up, and
-never hold the data back. The branch rules refuse to merge while a thread is
-open, so a finding Copilot leaves is listed on the follow-up issue and its
-thread is resolved. A thread a person opened is never resolved here and stops
-the run. Each merge requires that:
+The daily data always publishes. None of these holds it back; each is reported
+as a warning for a person to follow up:
 
-- the required checks have passed on the exact head commit,
-- develop is still the commit the run started from, so the promotion carries
-  this run's data and nothing a person has not promoted. Daily data an earlier
-  run merged into develop but could not promote is promoted with this run's.
+- A review that blocks or does not finish, and an open review thread, whoever
+  opened it. The branch rules refuse to merge while a thread is open, so it is
+  listed on the follow-up issue and resolved.
+- A required check that fails or does not finish. The merge then uses the
+  bypass the branch rules grant administrators on pull requests.
+- Changes on develop that a person has not promoted. They go live with the data.
 
-Any other outcome leaves the pull request open and exits 1, so the run fails
-and the workflow-failure email tells a person to merge it by hand.
+Publication stops only when the pull request is not the run's own data, its
+checks cannot be read, develop moved while the run worked, or GitHub refuses a
+step. The run then leaves the
+pull request open and exits 1, the workflow-failure email goes out, and the
+next run carries the data forward.
 """
 from preconditions import preconditions
 import argparse
@@ -63,7 +63,7 @@ FIXER = 'copilot-swe-agent'
 # How a reply has to start for its thread to be resolved here. Anything else,
 # "Needs a person:" included, leaves the thread open.
 SETTLED = ('fixed:', 'no change needed:')
-# The one open issue that lists the findings published without an answer.
+# The one open issue that lists the review threads published without an answer.
 FOLLOW_UP = 'Daily data: review findings to follow up'
 # The files a daily scrape generates. Code, workflows and pages are not data.
 GENERATED = re.compile(r'(models\.json|current\.json|news\.json|og-image\.png|ig-image\.png|sitemap\.xml|llms\.txt'
@@ -79,7 +79,7 @@ STAMPS = (re.compile(r'(<meta name="description"[^>]*content="[^"]*?Updated )[A-
 THREADS = '''query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
   repository(owner: $owner, name: $name) { pullRequest(number: $number) {
     reviewThreads(first: 100, after: $cursor) { nodes { id isResolved path
-      opened: comments(first: 1) { nodes { url author { login __typename } } }
+      opened: comments(first: 1) { nodes { url } }
       comments(last: 1) { nodes { author { login __typename } createdAt body } } }
       pageInfo { hasNextPage endCursor } } } } }'''
 RESOLVE = 'mutation($thread: ID!) { resolveReviewThread(input: {threadId: $thread}) { thread { isResolved } } }'
@@ -115,7 +115,11 @@ def gh(args, check=True, token=None):
 
 @preconditions(repo='nonempty', pr='positive_int', head='nonempty', timeout='nonnegative')
 def wait_for_checks(repo, pr, head, timeout):
-    """Block until every required check has passed on this head commit."""
+    """Wait for the required checks on this head commit; returns what is wrong with them, or None.
+
+    Checks that cannot be read stop the run: the merge may bypass a check that
+    is known to have failed or to be unfinished, never one nobody could see.
+    """
     deadline = time.monotonic() + timeout
     while True:
         _, out = gh(['pr', 'checks', str(pr), '--repo', repo, '--required', '--json', 'name,bucket'], check=False)
@@ -126,13 +130,15 @@ def wait_for_checks(repo, pr, head, timeout):
         buckets = {check['bucket'] for check in checks}
         if buckets & {'fail', 'cancel'}:
             failed = sorted(c['name'] for c in checks if c['bucket'] in ('fail', 'cancel'))
-            raise NeedsPerson('required checks failed: ' + ', '.join(failed))
+            return 'required checks failed: ' + ', '.join(failed)
         if checks and buckets <= {'pass', 'skipping'}:
             if pull_request(repo, pr)['headRefOid'] != head:
                 raise NeedsPerson('the pull request head changed while its checks ran')
-            return
+            return None
         if time.monotonic() >= deadline:
-            raise NeedsPerson('required checks did not finish in time')
+            if not checks:
+                raise NeedsPerson('the required checks could not be read')
+            return 'required checks did not finish in time'
         time.sleep(POLL_SECONDS)
 
 
@@ -205,7 +211,7 @@ def release_checks(repo, head):
 
     Called only after the push is known to be Copilot's and to change nothing
     but generated data. A run that cannot be started leaves its check pending,
-    and the wait for checks then stops for a person.
+    which the wait for checks reports.
     """
     _, out = gh(['api', f'repos/{repo}/actions/runs?head_sha={head}&per_page=100'])
     for run in json.loads(out).get('workflow_runs') or []:
@@ -302,10 +308,9 @@ def copilot_fix(repo, pr, head, timeout):
 def hand_over(repo, pr):
     """Clear the review threads still open on a pull request that is about to merge.
 
-    The branch rules refuse the merge while any thread is open. A finding the
-    automatic reviewer raised is listed on the follow-up issue, so it is not
-    lost, and its thread is resolved. A thread anyone else opened is theirs to
-    resolve and stops publication.
+    The branch rules refuse the merge while any thread is open. Each one,
+    whoever opened it, is listed on the follow-up issue, so it is not lost, and
+    then resolved.
     """
     threads = open_threads(repo, pr)
     if not threads:
@@ -313,15 +318,12 @@ def hand_over(repo, pr):
     links = []
     for thread in threads:
         opened = ((thread.get('opened') or {}).get('nodes') or [{}])[0] or {}
-        author = opened.get('author') or {}
-        if author.get('__typename') != 'Bot' or author.get('login') != REVIEWER.removesuffix('[bot]'):
-            raise NeedsPerson(f'#{pr} has an open review thread that the automatic reviewer did not start')
         links.append(f"- [#{pr} {thread.get('path') or 'review thread'}]({opened.get('url')})")
     try:
         issue = record_findings(repo, '\n'.join(links))
-        warn(f'Publishing #{pr} with {len(links)} unanswered review finding(s); listed on #{issue} for a person.')
+        warn(f'Publishing #{pr} with {len(links)} open review thread(s); listed on #{issue} for a person.')
     except (NeedsPerson, ValueError) as reason:  # the list is a convenience; the data still publishes
-        warn(f'Publishing #{pr} with unanswered review findings that could not be listed on an issue ({reason}): '
+        warn(f'Publishing #{pr} with open review threads that could not be listed on an issue ({reason}): '
              + ' '.join(links))
     for thread in threads:
         gh(['api', 'graphql', '-f', 'query=' + RESOLVE, '-f', f"thread={thread['id']}"])
@@ -350,13 +352,13 @@ def pull_request(repo, pr):
 
 @preconditions(repo='nonempty', pr='positive_int', head='nonempty', base='nonempty', review='bool', base_tip='?text')
 def merge_when_clean(repo, pr, head, base, review, base_tip=None):
-    """Merge with a merge commit once the gates hold; returns the merge commit.
+    """Merge with a merge commit once the checks have ended; returns the merge commit.
 
     Checks and review take minutes. The pull request and its base are read
     again immediately before merging, so one that was retargeted, closed or
     pushed to in the meantime, or a base that moved, is not merged.
     """
-    wait_for_checks(repo, pr, head, CHECK_TIMEOUT)
+    problem = wait_for_checks(repo, pr, head, CHECK_TIMEOUT)
     if review:
         wait_for_review(repo, pr, head, REVIEW_TIMEOUT)
     hand_over(repo, pr)
@@ -366,7 +368,11 @@ def merge_when_clean(repo, pr, head, base, review, base_tip=None):
         raise NeedsPerson('the pull request changed while its checks and review ran')
     if base_tip and branch_tip(repo, base) != base_tip:
         raise NeedsPerson(f'{base} changed while the checks and review ran')
-    gh(['pr', 'merge', str(pr), '--repo', repo, '--merge', '--match-head-commit', head])
+    bypass = []
+    if problem:  # the branch rules would refuse the merge
+        warn(f'Publishing #{pr} into {base} although {problem}.')
+        bypass = ['--admin']
+    gh(['pr', 'merge', str(pr), '--repo', repo, '--merge', '--match-head-commit', head, *bypass])
     merged = pull_request(repo, pr)
     if merged['state'] != 'MERGED' or merged['headRefOid'] != head or not merged.get('mergeCommit'):
         raise NeedsPerson('GitHub did not report the merge')
@@ -449,46 +455,11 @@ def carried_pulls(repo, pr):
         page += 1
 
 
-@preconditions(repo='nonempty', develop='nonempty')
-def only_daily_data(repo, develop):
-    """Whether everything develop holds that main lacks is daily data this automation merged.
-
-    A promotion that failed leaves its data on develop. The next run may
-    promote that data with its own, but nothing else: every commit on
-    develop's own line must be the merge of a daily data pull request, and the
-    files that differ from main must all be generated data.
-    """
-    _, out = gh(['api', f'repos/{repo}/compare/main...{develop}'])
-    compared = json.loads(out)
-    ahead = {commit['sha']: commit for commit in compared.get('commits') or []}
-    files = compared.get('files') or []
-    # GitHub cuts long comparisons short; one that may be incomplete proves nothing.
-    if compared.get('total_commits') != len(ahead) or len(files) >= 300 or outside_data(files):
-        return False
-    merges, page = {}, 1
-    while True:
-        _, out = gh(['api', f'repos/{repo}/pulls?state=closed&base=develop&per_page=100&page={page}'])
-        batch = json.loads(out)
-        merges.update({pull['merge_commit_sha']: pull['head']['sha'] for pull in batch
-                       if pull.get('merged_at') and pull['head']['ref'].startswith('feature/daily-scrape-')
-                       and (pull['head'].get('repo') or {}).get('full_name') == repo})
-        if len(batch) < 100:
-            break
-        page += 1
-    tip = develop
-    while tip in ahead:
-        parents = [parent['sha'] for parent in ahead[tip]['parents']]
-        if len(parents) != 2 or merges.get(tip) != parents[1]:
-            return False
-        tip = parents[0]
-    return True
-
-
 @preconditions(repo='nonempty', branch='nonempty', head='nonempty', started_from='nonempty', promoted='bool')
 def publish(repo, branch, head, started_from, promoted):
-    if not promoted and not only_daily_data(repo, started_from):
-        raise NeedsPerson('develop held changes not yet on main before this run',
-                          'Merge the data pull request and promote develop by hand.')
+    if not promoted:
+        warn('develop held changes that were not on main; they go live with this data: '
+             f'https://github.com/{repo}/compare/main...{started_from}')
     data = pull_request(repo, branch)
     if (data['state'] != 'OPEN' or data['baseRefName'] != 'develop' or data['isCrossRepository']
             or not data['headRefName'].startswith('feature/daily-scrape-')):
@@ -509,7 +480,6 @@ def publish(repo, branch, head, started_from, promoted):
         if open_threads(repo, number):
             warn(f'#{number}, whose data this pull request carries, has an open review thread: '
                  f'https://github.com/{repo}/pull/{number}/files')
-    wait_for_checks(repo, data['number'], head, CHECK_TIMEOUT)
     wait_for_review(repo, data['number'], head, REVIEW_TIMEOUT)
     if open_threads(repo, data['number']):
         data['headRefOid'] = copilot_fix(repo, data['number'], head, FIX_TIMEOUT)
@@ -539,8 +509,8 @@ def promote(repo, data, develop, started_from):
     if parents != [started_from, data['headRefOid']]:
         raise NeedsPerson('the data merged onto a develop commit this run did not start from')
     text = ['--title', f"Publish daily data from #{data['number']}",
-            '--body', f"Promotes #{data['number']}. Opened and merged by the daily scrape after its "
-                      'required checks passed.']
+            '--body', f"Promotes #{data['number']} and everything else on develop. "
+                      'Opened and merged by the daily scrape.']
     # A promotion an earlier run could not finish is still open and now holds this data too.
     _, out = gh(['api', f"repos/{repo}/pulls?state=open&base=main&head={repo.split('/', 1)[0]}:develop"])
     if unfinished := json.loads(out):

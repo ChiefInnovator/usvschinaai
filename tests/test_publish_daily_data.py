@@ -1,4 +1,4 @@
-"""The daily scrape publishes its own data only when nothing in it needs a person."""
+"""The daily scrape always publishes its own data, and nothing but its own data."""
 import json
 import sys
 import unittest
@@ -57,6 +57,8 @@ class FakeGitHub:
             return 0, json.dumps(pull)
         if args[:2] == ['pr', 'checks']:
             bucket = self.options['data_checks' if args[2] == '7' else 'promotion_checks']
+            if bucket == 'unreadable':
+                return 1, ''
             return 0, json.dumps([{'name': 'test', 'bucket': bucket}, {'name': 'verify_build', 'bucket': 'pass'}])
         if args[0] == 'api' and '/files?' in args[1]:
             files = self.options.get('fix_files') if self.asked else None
@@ -92,12 +94,6 @@ class FakeGitHub:
         if args[0] == 'api' and '/pulls?state=open&base=main&' in args[1]:
             assert args[1].endswith('head=owner:develop'), args
             return 0, json.dumps(self.options.get('open_promotions', []))
-        if args[0] == 'api' and '/pulls?state=closed&base=develop&' in args[1]:
-            return 0, json.dumps(self.options.get('closed_pulls', []))
-        if args[0] == 'api' and '/compare/main...' in args[1]:
-            commits = self.options.get('unpromoted', [])
-            return 0, json.dumps({'total_commits': self.options.get('unpromoted_total', len(commits)),
-                                  'commits': commits, 'files': self.options.get('unpromoted_files', [])})
         if args[:2] == ['issue', 'list']:
             return 0, json.dumps(self.options.get('open_issues', []))
         if args[:2] in (['issue', 'create'], ['issue', 'comment']):
@@ -149,8 +145,7 @@ class FakeGitHub:
             count = self.options.get('threads_after_fix', self.options['threads']) if self.asked else self.options['threads']
             if 'number=8' in args:
                 count = 0
-            opened = {'url': 'https://github.com/owner/repo/pull/7#discussion_r1', 'author': self.options.get(
-                'opened_by', {'login': 'copilot-pull-request-reviewer', '__typename': 'Bot'})}
+            opened = {'url': 'https://github.com/owner/repo/pull/7#discussion_r1'}
             finding = {'author': {'login': 'copilot-pull-request-reviewer', '__typename': 'Bot'},
                        'createdAt': '2026-11-10T03:45:00Z', 'body': 'Fixed: this value is wrong.'}
             # `replies` are the latest comment on each thread once Copilot was asked.
@@ -163,9 +158,11 @@ class FakeGitHub:
                 'nodes': nodes, 'pageInfo': {'hasNextPage': False, 'endCursor': None}}}}}})
         if args[:2] == ['pr', 'merge']:
             self.assert_merge(args)
-            # The branch rules: GitHub refuses the merge while a review thread is open.
-            if args[2] == '7' and self.open_nodes():
-                raise publish.NeedsPerson('gh pr merge 7 failed: the base branch policy prohibits the merge')
+            # The branch rules: GitHub refuses the merge while a review thread is open or a
+            # required check has not passed, unless the merge asks for the administrator bypass.
+            passed = self.options['data_checks' if args[2] == '7' else 'promotion_checks'] == 'pass'
+            if (args[2] == '7' and self.open_nodes()) or passed == ('--admin' in args):
+                raise publish.NeedsPerson(f'gh pr merge {args[2]} failed: the base branch policy prohibits the merge')
             self.merged.append(int(args[2]))
             return 0, ''
         if args[:2] == ['pr', 'create']:
@@ -175,7 +172,7 @@ class FakeGitHub:
 
     def assert_merge(self, args):
         assert '--merge' in args and '--match-head-commit' in args, args
-        assert not {'--admin', '--squash', '--rebase', '--auto'} & set(args), args
+        assert not {'--squash', '--rebase', '--auto'} & set(args), args
 
 
 class PublishDailyDataTests(unittest.TestCase):
@@ -198,11 +195,17 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertEqual((created[created.index('--base') + 1], created[created.index('--head') + 1]), ('main', 'develop'))
         self.assertEqual((github.asked, github.deleted), ([], [f'repos/{REPO}/git/refs/heads/{BRANCH}']))
 
-    def test_failed_or_pending_checks_leave_the_pull_request_open(self):
-        for bucket in ('fail', 'pending', 'cancel'):
-            code, github, log = self.run_publish(data_checks=bucket)
-            self.assertEqual((code, github.merged), (1, []), bucket)
-            self.assertIn('::error::Daily data was not published automatically', log)
+    def test_failed_or_pending_checks_are_reported_and_the_data_published(self):
+        # The fake refuses a bypass when the checks passed, so it is used only when they did not.
+        for bucket, reason in (('fail', 'failed: test'), ('cancel', 'failed: test'), ('pending', 'did not finish in time')):
+            for number, options in ((7, dict(data_checks=bucket)), (8, dict(promotion_checks=bucket))):
+                code, github, log = self.run_publish(**options)
+                self.assertEqual((code, github.merged), (0, [7, 8]), options)
+                self.assertRegex(log, f'::warning::Publishing #{number} into .* although required checks {reason}')
+        # A check nobody could read is not known to have failed: nothing is bypassed.
+        code, github, log = self.run_publish(data_checks='unreadable')
+        self.assertEqual((code, github.merged), (1, []))
+        self.assertIn('could not be read', log)
 
     def test_review_that_does_not_cover_the_exact_head_is_reported_and_the_data_published(self):
         # A look-alike account does not count as the review; the data still publishes.
@@ -308,36 +311,15 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertEqual((code, github.merged, github.resolved), (0, [7, 8], ['thread-0']))
         self.assertIn('pull/7#discussion_r1', log)
 
-    def test_thread_a_person_opened_is_never_resolved_and_stops_publication(self):
-        for author in ({'login': 'owner', '__typename': 'User'}, {'login': 'someone', '__typename': 'Bot'},
-                       {'login': 'copilot-pull-request-reviewer', '__typename': 'User'}, None):
-            code, github, log = self.run_publish(threads=1, opened_by=author)
-            self.assertEqual((code, github.merged, github.resolved, github.issues), (1, [], [], []), author)
-            self.assertIn('did not start', log)
-
-    def test_daily_data_a_failed_promotion_left_on_develop_is_promoted_with_this_run(self):
-        earlier = {'merged_at': '2026-11-09T03:40:00Z', 'merge_commit_sha': STARTED,
-                   'head': {'ref': 'feature/daily-scrape-0-1', 'sha': CARRIED, 'repo': {'full_name': REPO}}}
-        merge = {'sha': STARTED, 'parents': [{'sha': '1' * 40}, {'sha': CARRIED}]}
-        scraped = {'sha': CARRIED, 'parents': [{'sha': '1' * 40}]}
-        waiting = dict(promoted='false', unpromoted=[scraped, merge], closed_pulls=[earlier],
-                       unpromoted_files=[{'filename': 'models.json', 'status': 'modified'}])
-        code, github, _ = self.run_publish(**waiting)
+    def test_changes_waiting_on_develop_are_reported_and_promoted_with_the_data(self):
+        code, github, log = self.run_publish(promoted='false')
         self.assertEqual((code, github.merged, len(github.created)), (0, [7, 8], 1))
-        # Its promotion is still open: that pull request is finished, not opened a second time.
-        code, github, _ = self.run_publish(**waiting, open_promotions=[{'number': 8}])
+        self.assertIn('::warning::develop held changes that were not on main', log)
+        self.assertIn(f'https://github.com/{REPO}/compare/main...{STARTED}', log)
+        # A promotion that is already open is finished, not opened a second time.
+        code, github, _ = self.run_publish(promoted='false', open_promotions=[{'number': 8}])
         self.assertEqual((code, github.merged, github.created, github.edited), (0, [7, 8], [], [8]))
-        # Code, another branch's merge, a direct commit or a cut-short comparison is for a person to promote.
-        direct = {'sha': STARTED, 'parents': [{'sha': CARRIED}]}
-        for refused in (dict(unpromoted_files=[{'filename': 'scripts/scoring.py', 'status': 'modified'}]),
-                        dict(closed_pulls=[dict(earlier, head=dict(earlier['head'], ref='feature/backfill'))]),
-                        dict(closed_pulls=[dict(earlier, head=dict(earlier['head'], sha='d' * 40))]),
-                        dict(closed_pulls=[dict(earlier, head=dict(earlier['head'], repo={'full_name': 'x/repo'}))]),
-                        dict(closed_pulls=[dict(earlier, merged_at=None)]), dict(closed_pulls=[]),
-                        dict(unpromoted=[scraped, direct]), dict(unpromoted_total=400)):
-            code, github, log = self.run_publish(**{**waiting, **refused})
-            self.assertEqual((code, github.merged), (1, []), refused)
-            self.assertIn('develop held changes not yet on main', log)
+        self.assertNotIn('develop held changes', self.run_publish()[2])
 
     def test_data_carried_from_a_superseded_pull_request_publishes_and_reports_its_open_thread(self):
         carried = dict(commits=[CARRIED, HEAD], pulls=[SUPERSEDED])
@@ -401,7 +383,7 @@ class PublishDailyDataTests(unittest.TestCase):
     def test_pull_request_and_base_are_read_again_just_before_merging(self):
         # Retargeted, closed or pushed to while the checks and review ran.
         for later in (dict(baseRefName='main'), dict(state='CLOSED'), dict(headRefOid='d' * 40)):
-            code, github, log = self.run_publish(stable_views=3, later=later)
+            code, github, log = self.run_publish(stable_views=2, later=later)
             self.assertEqual((code, github.merged), (1, []), later)
             self.assertIn('changed while its checks and review ran', log)
         # develop moved after the first check but before the merge.
@@ -410,10 +392,10 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertIn('develop changed while the checks and review ran', log)
 
     def test_recovery_message_matches_how_far_publication_got(self):
-        _, _, log = self.run_publish(data_checks='fail')
+        _, _, log = self.run_publish(develop_tip='9' * 40)
         self.assertIn('Review the open data pull request', log)
         # The data is merged; only the promotion is left.
-        _, github, log = self.run_publish(promotion_checks='fail')
+        _, github, log = self.run_publish(promotion_head='9' * 40)
         self.assertEqual(github.merged, [7])
         self.assertIn('#7 is already merged into develop', log)
         self.assertIn('Promotion #8 is open', log)
@@ -432,10 +414,9 @@ class PublishDailyDataTests(unittest.TestCase):
         self.assertEqual((code, github.merged, github.created), (1, [7], []))
         self.assertIn('did not start from', log)
 
-    def test_promotion_stops_when_its_checks_fail_or_develop_moved(self):
-        for options in (dict(promotion_checks='fail'), dict(promotion_head='e' * 40)):
-            code, github, _ = self.run_publish(**options)
-            self.assertEqual((code, github.merged), (1, [7]), 'data stays on develop; main is untouched')
+    def test_promotion_stops_when_develop_moved(self):
+        code, github, _ = self.run_publish(promotion_head='e' * 40)
+        self.assertEqual((code, github.merged), (1, [7]), 'data stays on develop; main is untouched')
 
 
 if __name__ == '__main__':

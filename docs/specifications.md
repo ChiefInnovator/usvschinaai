@@ -31,7 +31,9 @@ calculation and applicability. Full rules and adjustment history are in
 [two_pass_scoring.md](two_pass_scoring.md).
 
 - Avg IQ is the weighted sum of the selected percentage scores with a fixed
-  denominator; missing results contribute zero.
+  denominator; missing results contribute zero. A model with no result of its own
+  for a benchmark uses its nearest previous version's (same model family), marked
+  in the UI with the version it came from, until its own is published.
 - Value = Avg IQ / (input price + output price), both prices per million tokens.
 - Unified = 10 × (0.9 × cohort-normalized Avg IQ + 0.1 × cohort-normalized Value).
 - National totals sum Unified for each country's entries within the global Top 10.
@@ -112,7 +114,7 @@ replace a newer main-branch candidate. Fork code receives no deployment secrets.
 ## Operations
 
 - Daily scrape schedule: 03:17 UTC, subject to workflow execution delay.
-- Visible current-data warning: older than 36 hours. A daily snapshot is normally published by the scrape itself within about half an hour, and by a manual merge when a check or review needs a person.
+- Visible current-data warning: older than 36 hours. A daily snapshot is normally published by the scrape itself within about half an hour, and by the next run when one stops.
 - Operational freshness alert: older than 30 hours; timestamps over five minutes
   ahead also fail health checks.
 - Health monitor: every 30 minutes, checking reachability, snapshot freshness and

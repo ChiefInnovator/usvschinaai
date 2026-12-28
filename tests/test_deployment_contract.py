@@ -20,14 +20,19 @@ class DeploymentContractTests(unittest.TestCase):
         self.verify = job(self.deploy, 'verify_build')
         self.delivery = job(self.deploy, 'build_and_deploy_job')
 
-    def test_verification_build_tests_and_upload_are_ordered_without_failure_bypass(self):
+    def test_verification_build_tests_and_upload_are_ordered_and_only_merged_tests_are_non_blocking(self):
         commands = ('python scripts/prepare_publication.py', 'python scripts/validate_models.py',
                     'npm run build', 'python -m unittest discover -s tests', 'actions/upload-artifact@')
         positions = [self.verify.index(command) for command in commands]
         self.assertEqual(positions, sorted(positions))
         self.assertIn('BUILT_SITE_DIR:', self.verify)
         self.assertIn('github.workspace }}/dist', self.verify)
-        self.assertNotRegex(self.verify, r'continue-on-error:\s*true|if:\s*always\(\)')
+        # A failing test blocks a pull request. On main it is reported and the site still
+        # deploys; data that does not verify or a site that does not build never does.
+        self.assertEqual(re.findall(r'- name: (.*)\n(?: +#.*\n)*? +continue-on-error: (.*)', self.verify),
+                         [('Test the candidate and built artifact', "${{ github.event_name != 'pull_request' }}")])
+        self.assertEqual(self.verify.count('continue-on-error:'), 1)
+        self.assertNotRegex(self.verify, r'if:\s*always\(\)')
         self.assertIn('if-no-files-found: error', self.verify)
         self.assertNotIn('--write', self.verify)
 
