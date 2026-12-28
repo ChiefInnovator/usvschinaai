@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preflight checks on the pinned dependencies and the CI Python version.
+"""Preflight checks on the dependencies and the CI Python version.
 
 Motivated by a real failure: Pillow 11.1.0 published no cp314 wheel, so
 bumping CI to Python 3.14 made pip fall back to a source build, which died on
@@ -9,6 +9,11 @@ run for several minutes and left production serving stale data.
 The wheel check below reproduces that question offline-of-CI in about a
 second: for the Python version the workflows actually pin, does every
 requirement have a prebuilt Linux wheel?
+
+Nothing is pinned, so these checks describe what PyPI released, not this
+repository. They run only with CHECK_LATEST=1, in a job of their own: on
+2026-12-27 a new python-dotenv failed the required test check and kept the
+daily data from publishing.
 
 Network-dependent tests skip (rather than fail) when PyPI is unreachable, so
 the suite still runs offline.
@@ -29,7 +34,7 @@ REQUIREMENTS = REPO_ROOT / "scripts" / "requirements.txt"
 WORKFLOW_DIR = REPO_ROOT / ".github" / "workflows"
 
 PIN_RE = re.compile(r"^\s*([A-Za-z0-9._-]+)\s*==\s*([^\s#]+)\s*$")
-PACKAGE_RE = re.compile(r"^[A-Za-z0-9._-]+$")
+PACKAGE_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
 PY_VERSION_RE = re.compile(r"python-version:\s*['\"]?(\d+)\.(\d+)['\"]?")
 
 
@@ -67,6 +72,8 @@ def skip_without_network(fn):
         try:
             return fn(self, *a, **k)
         except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            if getattr(exc, "code", None) == 404:  # PyPI answered: no such package
+                raise
             raise unittest.SkipTest(f"PyPI unreachable: {exc}")
     wrapper.__name__ = fn.__name__
     wrapper.__doc__ = fn.__doc__
@@ -93,20 +100,14 @@ class RequirementsFormatTests(unittest.TestCase):
         self.assertTrue(REQUIREMENTS.exists(), f"missing {REQUIREMENTS}")
         self.assertTrue(parse_requirements(), "no requirements parsed")
 
-    def test_requirements_use_supported_version_policy(self):
-        """Playwright tracks latest; remaining dependencies use checked pins."""
-        loose = []
-        for line in REQUIREMENTS.read_text().splitlines():
-            line = line.strip()
-            if not line or line.startswith("#"):
-                continue
-            if line != "playwright" and not PIN_RE.match(line):
-                loose.append(line)
-        self.assertEqual(loose, [], f"unsupported requirement specifications: {loose}")
-
-    def test_playwright_tracks_latest_release(self):
-        self.assertIn("playwright", parse_requirements())
-        self.assertIsNone(parse_requirements()["playwright"])
+    def test_every_dependency_tracks_its_latest_release(self):
+        lines = [line.strip() for line in REQUIREMENTS.read_text().splitlines()]
+        lines = [line for line in lines if line and not line.startswith("#")]
+        # Prefer a wheel over a newer source-only release: CI cannot always build one.
+        self.assertIn("--prefer-binary", lines)
+        pinned = [line for line in lines if line != "--prefer-binary" and not PACKAGE_RE.fullmatch(line)]
+        self.assertEqual(pinned, [], f"dependencies must be unpinned: {pinned}")
+        self.assertEqual(sorted(parse_requirements()), sorted(line for line in lines if line != "--prefer-binary"))
 
 
 class WorkflowPythonTests(unittest.TestCase):
@@ -124,6 +125,16 @@ class WorkflowPythonTests(unittest.TestCase):
 
 
 class WheelAvailabilityTests(unittest.TestCase):
+    """Opt-in via CHECK_LATEST=1, which only the dependency_freshness job sets.
+
+    An upstream release is not a reason to stop publishing data, so neither
+    the daily scrape nor a required check may depend on these.
+    """
+
+    def setUp(self):
+        if os.environ.get("CHECK_LATEST") != "1":
+            self.skipTest("set CHECK_LATEST=1 to check upstream releases")
+
     @skip_without_network
     def test_every_pin_has_a_linux_wheel_for_the_ci_python(self):
         """The exact check that would have caught the Pillow 11.1.0 failure.
@@ -148,14 +159,7 @@ class WheelAvailabilityTests(unittest.TestCase):
 
     @skip_without_network
     def test_pins_are_the_latest_released_version(self):
-        """Project policy is to track latest; this surfaces drift immediately.
-
-        Opt-in via CHECK_LATEST=1. The daily scrape runs this suite as a gate,
-        and an upstream release is not a reason to stop publishing data — so
-        drift is reported by the dedicated tests workflow, not by the pipeline.
-        """
-        if os.environ.get("CHECK_LATEST") != "1":
-            self.skipTest("set CHECK_LATEST=1 to check for newer releases")
+        """Project policy is to track latest; this surfaces drift immediately."""
         stale = []
         for package, version in parse_requirements().items():
             latest = pypi(package)["info"]["version"]
@@ -183,6 +187,18 @@ class FloatingRequirementTests(unittest.TestCase):
             check = WheelAvailabilityTests("test_every_pin_has_a_linux_wheel_for_the_ci_python")
             with self.assertRaisesRegex(AssertionError, "playwright==1.65.0 not published on PyPI"):
                 check.test_every_pin_has_a_linux_wheel_for_the_ci_python()
+
+
+class UpstreamReleaseTests(unittest.TestCase):
+    def test_an_upstream_release_cannot_fail_a_required_check(self):
+        # `test` and `verify_build` are the required checks; both run the whole suite.
+        text = (WORKFLOW_DIR / "tests.yml").read_text()
+        required, freshness = text.split("  dependency_freshness:\n")
+        self.assertIn("  test:\n", required)
+        self.assertNotIn("CHECK_LATEST:", required)
+        self.assertIn("CHECK_LATEST: '1'", freshness)
+        for name in ("deploy.yml", "daily-scrape.yml", "backfill-gap-fill.yml"):
+            self.assertNotIn("CHECK_LATEST", (WORKFLOW_DIR / name).read_text(), name)
 
 
 class LocalInterpreterTests(unittest.TestCase):

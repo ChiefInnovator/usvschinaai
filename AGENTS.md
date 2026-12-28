@@ -6,8 +6,11 @@
   be calculated. One without benchmark results or public pricing is never listed
   (`scripts/cohort_selection.py`).
 
-- Always upgrade dependencies. Keep Playwright unpinned so workflows install its
-  latest stable release; retain dependency freshness and compatibility checks.
+- Always upgrade dependencies. Keep Python dependencies unpinned so workflows
+  install their latest stable releases. The freshness and wheel checks run in
+  their own job, which is never a required check: an upstream release must not
+  stop data from publishing.
+- Post to Instagram at most once in seven days (`scripts/post_to_instagram.py`).
 
 - Branch flow is same-repository feature branch -> develop -> main. A feature
   branch is any nonempty branch other than main, develop or master.
@@ -22,14 +25,18 @@
   open thread, on its pull request or on a daily pull request whose data it
   carries, are reported as warnings for a person to follow up. It stops for a
   person only when its pull request is not the exact commit the run pushed or
-  changes anything but generated data, required checks fail, or develop held
-  something unpromoted before the run or moved during it. A page counts as
+  changes anything but generated data, required checks fail, a person opened a
+  thread on it, or develop held something unpromoted before the run, other than
+  daily data an earlier run merged, or moved during it. A page counts as
   generated data only when the scrape's month and year stamps are all that
   changed in it.
   When the automatic review leaves a thread open, the run asks Copilot once to
   fix it. Copilot's commits on top of the run's commit are published under the
   same gates. When Copilot has finished, the run resolves each thread it
-  answered with "Fixed:" or "No change needed:" and leaves any other open.
+  answered with "Fixed:" or "No change needed:". The branch rules refuse a
+  merge with an open thread, so any other finding of the automatic review is
+  listed on the issue "Daily data: review findings to follow up" and its thread
+  is resolved.
   A run that finds an unmerged daily pull request builds on its data and closes
   it as superseded, so one daily pull request is open at a time.
   Code changes and backfill pull requests are always merged and promoted by a

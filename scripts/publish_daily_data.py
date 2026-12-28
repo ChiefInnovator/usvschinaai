@@ -17,11 +17,15 @@ finished, a thread it answered as fixed or as a wrong finding is resolved here.
 The daily data always publishes: a review that blocks or does not finish, a
 thread Copilot leaves open, and an open thread on a daily pull request whose
 data this one carries are reported as warnings for a person to follow up, and
-never hold the data back. Each merge requires that:
+never hold the data back. The branch rules refuse to merge while a thread is
+open, so a finding Copilot leaves is listed on the follow-up issue and its
+thread is resolved. A thread a person opened is never resolved here and stops
+the run. Each merge requires that:
 
 - the required checks have passed on the exact head commit,
 - develop is still the commit the run started from, so the promotion carries
-  this run's data and nothing a person has not promoted.
+  this run's data and nothing a person has not promoted. Daily data an earlier
+  run merged into develop but could not promote is promoted with this run's.
 
 Any other outcome leaves the pull request open and exits 1, so the run fails
 and the workflow-failure email tells a person to merge it by hand.
@@ -39,6 +43,7 @@ POLL_SECONDS = 20
 CHECK_TIMEOUT = 20 * 60
 REVIEW_TIMEOUT = 20 * 60
 FIX_TIMEOUT = 45 * 60
+HEAD_TIMEOUT = 2 * 60
 # The account GitHub's automatic review posts as. A substring match would let
 # any account with a similar name satisfy the review gate.
 REVIEWER = 'copilot-pull-request-reviewer[bot]'
@@ -58,6 +63,8 @@ FIXER = 'copilot-swe-agent'
 # How a reply has to start for its thread to be resolved here. Anything else,
 # "Needs a person:" included, leaves the thread open.
 SETTLED = ('fixed:', 'no change needed:')
+# The one open issue that lists the findings published without an answer.
+FOLLOW_UP = 'Daily data: review findings to follow up'
 # The files a daily scrape generates. Code, workflows and pages are not data.
 GENERATED = re.compile(r'(models\.json|current\.json|news\.json|og-image\.png|ig-image\.png|sitemap\.xml|llms\.txt'
                        r'|data/[^/]+\.jsonl?|social/[^/]+\.(png|json))')
@@ -71,7 +78,8 @@ STAMPS = (re.compile(r'(<meta name="description"[^>]*content="[^"]*?Updated )[A-
           re.compile(r'(&copy; )\d{4}( US vs CHINA AI)'))
 THREADS = '''query($owner: String!, $name: String!, $number: Int!, $cursor: String) {
   repository(owner: $owner, name: $name) { pullRequest(number: $number) {
-    reviewThreads(first: 100, after: $cursor) { nodes { id isResolved
+    reviewThreads(first: 100, after: $cursor) { nodes { id isResolved path
+      opened: comments(first: 1) { nodes { url author { login __typename } } }
       comments(last: 1) { nodes { author { login __typename } createdAt body } } }
       pageInfo { hasNextPage endCursor } } } } }'''
 RESOLVE = 'mutation($thread: ID!) { resolveReviewThread(input: {threadId: $thread}) { thread { isResolved } } }'
@@ -95,10 +103,11 @@ def warn(message):
             print(f'\n- {message}', file=handle)
 
 
-@preconditions(args='sequence', check='bool')
-def gh(args, check=True):
-    """Run the GitHub CLI; returns (exit code, stdout)."""
-    done = subprocess.run(['gh', *args], capture_output=True, text=True)
+@preconditions(args='sequence', check='bool', token='?text')
+def gh(args, check=True, token=None):
+    """Run the GitHub CLI, as `token` when given; returns (exit code, stdout)."""
+    env = {**os.environ, 'GH_TOKEN': token} if token else None
+    done = subprocess.run(['gh', *args], capture_output=True, text=True, env=env)
     if check and done.returncode:
         raise NeedsPerson(f"gh {' '.join(args[:3])} failed: {done.stderr.strip()[:200]}")
     return done.returncode, done.stdout
@@ -289,6 +298,49 @@ def copilot_fix(repo, pr, head, timeout):
     return fixed
 
 
+@preconditions(repo='nonempty', pr='positive_int')
+def hand_over(repo, pr):
+    """Clear the review threads still open on a pull request that is about to merge.
+
+    The branch rules refuse the merge while any thread is open. A finding the
+    automatic reviewer raised is listed on the follow-up issue, so it is not
+    lost, and its thread is resolved. A thread anyone else opened is theirs to
+    resolve and stops publication.
+    """
+    threads = open_threads(repo, pr)
+    if not threads:
+        return
+    links = []
+    for thread in threads:
+        opened = ((thread.get('opened') or {}).get('nodes') or [{}])[0] or {}
+        author = opened.get('author') or {}
+        if author.get('__typename') != 'Bot' or author.get('login') != REVIEWER.removesuffix('[bot]'):
+            raise NeedsPerson(f'#{pr} has an open review thread that the automatic reviewer did not start')
+        links.append(f"- [#{pr} {thread.get('path') or 'review thread'}]({opened.get('url')})")
+    try:
+        issue = record_findings(repo, '\n'.join(links))
+        warn(f'Published #{pr} with {len(links)} unanswered review finding(s); listed on #{issue} for a person.')
+    except (NeedsPerson, ValueError) as reason:  # the list is a convenience; the data still publishes
+        warn(f'Published #{pr} with unanswered review findings that could not be listed on an issue ({reason}): '
+             + ' '.join(links))
+    for thread in threads:
+        gh(['api', 'graphql', '-f', 'query=' + RESOLVE, '-f', f"thread={thread['id']}"])
+
+
+@preconditions(repo='nonempty', body='nonempty')
+def record_findings(repo, body):
+    """Add the findings to the open follow-up issue, or open it; returns its number."""
+    token = os.environ.get('ISSUES_TOKEN')
+    _, out = gh(['issue', 'list', '--repo', repo, '--state', 'open', '--limit', '1000', '--json', 'number,title'],
+                token=token)
+    for issue in json.loads(out):
+        if issue['title'] == FOLLOW_UP:
+            gh(['issue', 'comment', str(issue['number']), '--repo', repo, '--body', body], token=token)
+            return issue['number']
+    _, url = gh(['issue', 'create', '--repo', repo, '--title', FOLLOW_UP, '--body', body], token=token)
+    return int(url.strip().rsplit('/', 1)[-1])
+
+
 @preconditions(repo='nonempty', pr='json')
 def pull_request(repo, pr):
     _, out = gh(['pr', 'view', str(pr), '--repo', repo, '--json',
@@ -307,8 +359,7 @@ def merge_when_clean(repo, pr, head, base, review, base_tip=None):
     wait_for_checks(repo, pr, head, CHECK_TIMEOUT)
     if review:
         wait_for_review(repo, pr, head, REVIEW_TIMEOUT)
-    if open_threads(repo, pr):
-        warn(f'#{pr} has an open review thread; publishing anyway.')
+    hand_over(repo, pr)
     current = pull_request(repo, pr)
     if (current['state'] != 'OPEN' or current['baseRefName'] != base or current['headRefOid'] != head
             or current['isCrossRepository']):
@@ -344,19 +395,27 @@ def stamps_only(patch):
             and all(old != new and blank(old) == blank(new) for old, new in zip(removed, added)))
 
 
+@preconditions(files='sequence')
+def outside_data(files):
+    """The paths among these changed files that are not generated data, including the old name of a rename."""
+    paths = []
+    for item in files:
+        names = [name for name in (item.get('filename'), item.get('previous_filename')) if name]
+        if (len(names) == 1 and names[0] in PAGES and item.get('status') == 'modified'
+                and stamps_only(item.get('patch'))):
+            continue
+        paths.extend(name for name in names if not GENERATED.fullmatch(name))
+    return paths
+
+
 @preconditions(repo='nonempty', pr='positive_int')
 def not_generated(repo, pr):
-    """Every path the pull request changes that is not generated data, including the old name of a rename."""
+    """Every path the pull request changes that is not generated data."""
     paths, page = [], 1
     while True:
         _, out = gh(['api', f'repos/{repo}/pulls/{pr}/files?per_page=100&page={page}'])
         files = json.loads(out)
-        for item in files:
-            names = [name for name in (item.get('filename'), item.get('previous_filename')) if name]
-            if (len(names) == 1 and names[0] in PAGES and item.get('status') == 'modified'
-                    and stamps_only(item.get('patch'))):
-                continue
-            paths.extend(name for name in names if not GENERATED.fullmatch(name))
+        paths += outside_data(files)
         if len(files) < 100:
             return sorted(paths)
         page += 1
@@ -390,8 +449,46 @@ def carried_pulls(repo, pr):
         page += 1
 
 
-@preconditions(repo='nonempty', branch='nonempty', head='nonempty', started_from='nonempty')
-def publish(repo, branch, head, started_from):
+@preconditions(repo='nonempty', develop='nonempty')
+def only_daily_data(repo, develop):
+    """Whether everything develop holds that main lacks is daily data this automation merged.
+
+    A promotion that failed leaves its data on develop. The next run may
+    promote that data with its own, but nothing else: every commit on
+    develop's own line must be the merge of a daily data pull request, and the
+    files that differ from main must all be generated data.
+    """
+    _, out = gh(['api', f'repos/{repo}/compare/main...{develop}'])
+    compared = json.loads(out)
+    ahead = {commit['sha']: commit for commit in compared.get('commits') or []}
+    files = compared.get('files') or []
+    # GitHub cuts long comparisons short; one that may be incomplete proves nothing.
+    if compared.get('total_commits') != len(ahead) or len(files) >= 300 or outside_data(files):
+        return False
+    merges, page = {}, 1
+    while True:
+        _, out = gh(['api', f'repos/{repo}/pulls?state=closed&base=develop&per_page=100&page={page}'])
+        batch = json.loads(out)
+        merges.update({pull['merge_commit_sha']: pull['head']['sha'] for pull in batch
+                       if pull.get('merged_at') and pull['head']['ref'].startswith('feature/daily-scrape-')
+                       and (pull['head'].get('repo') or {}).get('full_name') == repo})
+        if len(batch) < 100:
+            break
+        page += 1
+    tip = develop
+    while tip in ahead:
+        parents = [parent['sha'] for parent in ahead[tip]['parents']]
+        if len(parents) != 2 or merges.get(tip) != parents[1]:
+            return False
+        tip = parents[0]
+    return True
+
+
+@preconditions(repo='nonempty', branch='nonempty', head='nonempty', started_from='nonempty', promoted='bool')
+def publish(repo, branch, head, started_from, promoted):
+    if not promoted and not only_daily_data(repo, started_from):
+        raise NeedsPerson('develop held changes not yet on main before this run',
+                          'Merge the data pull request and promote develop by hand.')
     data = pull_request(repo, branch)
     if (data['state'] != 'OPEN' or data['baseRefName'] != 'develop' or data['isCrossRepository']
             or not data['headRefName'].startswith('feature/daily-scrape-')):
@@ -441,15 +538,25 @@ def promote(repo, data, develop, started_from):
     parents = [parent['sha'] for parent in json.loads(out)['parents']]
     if parents != [started_from, data['headRefOid']]:
         raise NeedsPerson('the data merged onto a develop commit this run did not start from')
-    _, url = gh(['pr', 'create', '--repo', repo, '--base', 'main', '--head', 'develop',
-                 '--title', f"Publish daily data from #{data['number']}",
-                 '--body', f"Promotes #{data['number']}. Opened and merged by the daily scrape after its "
-                           'required checks passed.'])
-    promotion = int(url.strip().rsplit('/', 1)[-1])
+    text = ['--title', f"Publish daily data from #{data['number']}",
+            '--body', f"Promotes #{data['number']}. Opened and merged by the daily scrape after its "
+                      'required checks passed.']
+    # A promotion an earlier run could not finish is still open and now holds this data too.
+    _, out = gh(['api', f"repos/{repo}/pulls?state=open&base=main&head={repo.split('/', 1)[0]}:develop"])
+    if unfinished := json.loads(out):
+        promotion = unfinished[0]['number']
+        gh(['pr', 'edit', str(promotion), '--repo', repo, *text])
+    else:
+        _, url = gh(['pr', 'create', '--repo', repo, '--base', 'main', '--head', 'develop', *text])
+        promotion = int(url.strip().rsplit('/', 1)[-1])
     waiting = (f"Data pull request #{data['number']} is already merged into develop. "
                f'Promotion #{promotion} is open: review and merge it by hand.')
-    if pull_request(repo, promotion)['headRefOid'] != develop:
-        raise NeedsPerson(f'develop moved before promotion #{promotion} was opened', waiting)
+    # An open pull request takes a moment to show the commit just merged into its head branch.
+    deadline = time.monotonic() + HEAD_TIMEOUT
+    while pull_request(repo, promotion)['headRefOid'] != develop:
+        if time.monotonic() >= deadline:
+            raise NeedsPerson(f'develop moved before promotion #{promotion} was opened', waiting)
+        time.sleep(POLL_SECONDS)
     try:
         main = merge_when_clean(repo, promotion, develop, 'main', review=False)
     except NeedsPerson as reason:
@@ -464,9 +571,10 @@ def main():
     parser.add_argument('--branch', required=True)
     parser.add_argument('--head', required=True, help='The commit this run pushed to the branch')
     parser.add_argument('--develop', required=True, help='The develop commit the run started from')
+    parser.add_argument('--promoted', required=True, help='"true" when main already held that develop commit')
     args = parser.parse_args()
     try:
-        publish(args.repo, args.branch, args.head, args.develop)
+        publish(args.repo, args.branch, args.head, args.develop, args.promoted == 'true')
     except NeedsPerson as reason:
         recovery = reason.recovery or 'Review the open data pull request, then merge it and promote develop by hand.'
         print(f'::error::Daily data was not published automatically: {reason}. {recovery}')
