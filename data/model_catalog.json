@@ -22724,14 +22724,14 @@
           "created": "2026-04-23",
           "Input$/M": "0.09",
           "Output$/M": "0.18",
-          "Multimodal": "No",
-          "Model": "DeepSeek-V4-Flash-Max",
-          "Speed": "69c/s",
-          "Context": "1.0M",
           "Country": "🇨🇳",
-          "Parameters(B)": "284",
           "Latency": "14.8s",
-          "License": "Open"
+          "Model": "DeepSeek-V4-Flash-Max",
+          "License": "Open",
+          "Context": "1.0M",
+          "Speed": "69c/s",
+          "Parameters(B)": "284",
+          "Multimodal": "No"
         }
       },
       "benchmarks": {
@@ -70754,14 +70754,14 @@
           "created": "2026-09-02",
           "Input$/M": "0.75",
           "Output$/M": "3.75",
+          "Country": "🇺🇸",
+          "Latency": "8252 ms",
+          "Model": "Gemini 3.8 Flash",
           "KnowledgeCutoff": "Mar. 2026",
           "License": "Closed",
-          "Model": "Gemini 3.8 Flash",
-          "Multimodal": "Yes",
           "Context": "1.0M",
-          "Latency": "8252 ms",
           "Speed": "141c/s",
-          "Country": "🇺🇸"
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -106762,11 +106762,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "KnowledgeCutoff": "May 2026",
-          "Multimodal": "Yes",
+          "Country": "🇺🇸",
           "Model": "GPT-6 Luna",
+          "KnowledgeCutoff": "May 2026",
           "Context": "1.1M",
-          "Country": "🇺🇸"
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -123830,11 +123830,11 @@
           "created": "2026-11-05",
           "Input$/M": "0.3",
           "Output$/M": "1",
+          "Country": "🇺🇸",
           "Model": "Inkling 2 Small",
-          "Parameters(B)": "594",
-          "Multimodal": "Yes",
           "Context": "256k",
-          "Country": "🇺🇸"
+          "Parameters(B)": "594",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -125921,11 +125921,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Multimodal": "Yes",
+          "Country": "🇨🇳",
           "Model": "Qwen4-35B-A3B",
           "Context": "983k",
-          "Country": "🇨🇳",
-          "Parameters(B)": "35"
+          "Parameters(B)": "35",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {

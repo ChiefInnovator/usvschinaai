@@ -1,6 +1,15 @@
 {
-  "lastUpdated": "2026-12-27T03:38:28.024107+00:00",
+  "lastUpdated": "2026-12-28T03:39:09.767760+00:00",
   "items": [
+    {
+      "id": "475f7a4e7e12b4ba",
+      "headline": "Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software — claims up to 7.86 times the...",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/chinese-minimax-ai-model-designed-a-55nm-ai-accelerator-with-china-made-chip-software-claims-up-to-7-86-times-the-energy-efficiency-of-nvidias-rtx-pro-6000-though-it-has-only-run-on-fpgas",
+      "source": "Whatfinger News",
+      "country": "CN",
+      "publishedAt": "2026-12-27 12:40:00",
+      "relevanceScore": 0.32
+    },
     {
       "id": "4c67bba0c953d701",
       "headline": "What's actually in the AI chip bill Trump is about to sign? Things it would change, from China sales to your stock",
@@ -171,15 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-12-19 22:40:20",
       "relevanceScore": 0.6
-    },
-    {
-      "id": "edf582fe3358e0e8",
-      "headline": "US Will Not Sell to China AI Chips More Advanced Than Nvidia’s H200, Bessent Says",
-      "url": "https://www.theepochtimes.com/us/us-will-not-sell-to-china-ai-chips-more-advanced-than-nvidias-h200-bessent-says-6138656/?src_cmp=whatfinger&src_src=partner",
-      "source": "Whatfinger News",
-      "country": "Both",
-      "publishedAt": "2026-12-18 15:20:04",
-      "relevanceScore": 0.4
     }
   ]
 }

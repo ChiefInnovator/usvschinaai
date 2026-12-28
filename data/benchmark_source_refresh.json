@@ -1,10 +1,15 @@
 {
-  "retrievedAt": "2026-12-27",
-  "modelsChecked": 327,
-  "sourcesChecked": 337,
-  "findings": 1561,
+  "retrievedAt": "2026-12-28",
+  "modelsChecked": 335,
+  "sourcesChecked": 345,
+  "findings": 1574,
   "accepted": 0,
-  "failures": [],
+  "failures": [
+    {
+      "source": "llm-stats:GPT-5.5",
+      "error": "HTTP Error 403: Forbidden"
+    }
+  ],
   "skippedConfigurations": [],
   "rejected": [],
   "leaderboardCoverage": [
@@ -383,69 +388,70 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "artificial-analysis": {
       "status": "ok",
       "findings": 23,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "epoch": {
       "status": "ok",
-      "findings": 218,
+      "findings": 226,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 956,
+      "findings": 961,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27",
-      "pages": 327,
-      "failedPages": 0
+      "lastOk": "2026-12-28",
+      "pages": 335,
+      "failedPages": 1,
+      "error": "HTTP Error 403: Forbidden"
     },
     "toolathlon": {
       "status": "ok",
       "findings": 41,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "vals:gpqa": {
       "status": "ok",
       "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "vals:lcb": {
       "status": "ok",
       "findings": 50,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "vals:mmlu_pro": {
       "status": "ok",
       "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "vals:swebench": {
       "status": "ok",
       "findings": 45,
       "since": "2026-11-10",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
       "findings": 62,
       "since": "2026-11-11",
-      "lastOk": "2026-12-27"
+      "lastOk": "2026-12-28"
     }
   }
 }
