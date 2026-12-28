@@ -55,7 +55,11 @@ class SourceCopyTests(unittest.TestCase):
     def freshest(self, *copies):
         with patch.object(scrape_models, 'extract_leaderboard_metadata', side_effect=copies), \
              patch.object(scrape_models, 'SOURCE_LOADS', len(copies)):
-            return scrape_models.freshest_metadata(self.Source())
+            source = self.Source()
+            found = scrape_models.freshest_metadata(source)
+            # The second country reuses the choice; the copies above are used up.
+            self.assertIs(scrape_models.freshest_metadata(source), found)
+            return found
 
     def test_the_copy_with_the_newest_release_wins_whenever_it_is_served(self):
         old, new = {'claude-opus-5-5': {}}, {'claude-opus-5-5': {}, 'claude-opus-5-6': {}}

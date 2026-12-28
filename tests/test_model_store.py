@@ -125,7 +125,7 @@ class ModelStoreTests(unittest.TestCase):
             self.assertEqual(json.loads(actual),hydrate(stored,catalog))
 
     def test_scoring_uses_the_previous_version_result_but_research_still_sees_the_gap(self):
-        from rescore_history import apply_evidence
+        from rescore_history import apply_evidence, audit_gaps
         record=lambda rid,model,score:{'id':rid,'model':model,'component':'mmlu-pro','score':score,'unit':'percent',
             'source':'https://example.org/'+rid,'configuration':'c','availableFrom':'2026-01-01','retrievedAt':'2026-01-01'}
         evidence={'results':[record('a','Test Model 1',80.0),record('b','Test Model 0',90.0)]}
@@ -134,6 +134,7 @@ class ModelStoreTests(unittest.TestCase):
         row=inherited['teams']['US'][0]
         # The nearest previous version wins, even over a higher score further back.
         self.assertEqual((row['MMLU-Pro'],row['_provenance']['MMLU-Pro']['inheritedFrom']),('80%','Test Model 1'))
+        self.assertIn(('Test Model 2','mmlu-pro'),audit_gaps([inherited]),'an inherited result is still a gap')
         exact=snapshot();apply_evidence(exact,evidence,inherit=False)
         self.assertNotIn('MMLU-Pro',exact['teams']['US'][0])
         # Research after an inheriting pass (refresh_sources) still sees the gap.

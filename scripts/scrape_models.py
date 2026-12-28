@@ -4,6 +4,7 @@ Scrape LLM leaderboard data from llm-stats.com with staged architecture.
 Supports --leaderboard-basic (Stage 1), --leaderboard-full (Stage 2), and full scrape (Stage 3).
 """
 from preconditions import preconditions
+import functools
 import copy
 import argparse
 import csv
@@ -469,6 +470,7 @@ def discover_released_models(entries, metadata, country, today, catalog=None):
 
 
 @preconditions(page='page')
+@functools.lru_cache(maxsize=1)  # one choice per run: both countries read the same copy
 def freshest_metadata(page) -> Dict[str, Dict[str, Any]]:
     """The most complete source dataset over several loads of the leaderboard.
 

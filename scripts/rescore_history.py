@@ -199,13 +199,15 @@ def rescore_snapshot(snapshot, evidence, *, indexed=None):
 
 @preconditions(history='sequence')
 def audit_gaps(history):
+    """Days on which each model lacks a result of its own; an inherited one is still a gap."""
     gaps = {}
     components = load_config()['benchmarks']
     for snapshot in history:
         for _, row in rows(snapshot):
             for component in components:
                 key = component_key(row, component)
-                if row.get(key, '') in MISSING_VALUE_MARKERS:
+                inherited = ((row.get('_provenance') or {}).get(key) or {}).get('inheritedFrom')
+                if inherited or row.get(key, '') in MISSING_VALUE_MARKERS:
                     pair = (row['model'], component['id'])
                     gaps.setdefault(pair, set()).add(utc_day(snapshot['timestamp']))
     return gaps
