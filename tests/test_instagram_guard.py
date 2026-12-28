@@ -46,7 +46,9 @@ class AlreadyPostedThisWeekTests(unittest.TestCase):
     def test_other_projects_posts_never_count(self):
         reels = [{"id": "3", "timestamp": "2026-09-04T05:05:06+0000", "caption": "Another product #AI"},
                  {"id": "2", "timestamp": "2026-09-03T05:05:06+0000", "caption": None},
-                 {"id": "1", "timestamp": "2026-09-02T05:05:06+0000", "caption": ""}]
+                 {"id": "1", "timestamp": "2026-09-02T05:05:06+0000", "caption": ""},
+                 {"id": "0", "timestamp": "2026-09-02T04:05:06+0000",
+                  "caption": "US vs China update on usvschina.ai #USvsChinaTrade"}]
         self._with({"data": reels})
         self.assertIsNone(pti.already_posted_this_week("t", "u", now=NOW))
         self.assertIsNone(pti.posted_since("2026-09-01", "t", "u"))
@@ -70,6 +72,7 @@ class AlreadyPostedThisWeekTests(unittest.TestCase):
     def test_every_published_caption_identifies_the_post(self):
         self.assertEqual(pti.with_marker("Hook\n\n#AI #USvsChina"), "Hook\n\n#AI #USvsChina")
         self.assertEqual(pti.with_marker("Hook\n\n#AI"), "Hook\n\n#AI\n\n#USvsChina")
+        self.assertEqual(pti.with_marker("Hook\n\n#USvsChinaAI"), "Hook\n\n#USvsChinaAI\n\n#USvsChina")
         # The site link is dropped before publishing, so it cannot be the marker.
         published = pti.without_site_link(pti.with_marker("Hook\nhttps://usvschina.ai"))
         self.assertTrue(pti.OWN_POST.search(published))

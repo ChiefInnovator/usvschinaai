@@ -102,7 +102,7 @@ FIRST_COMMENT = "Live board and full rankings: https://usvschina.ai"
 # Other projects post to the same Instagram account. A post is this site's when
 # its caption carries this marker; with_marker() puts it on every caption.
 OWN_TAG = "#USvsChina"
-OWN_POST = re.compile(r"usvschina|US vs.*China", re.I)
+OWN_POST = re.compile(rf"{OWN_TAG}\b", re.I)
 
 
 @preconditions(path="nonempty", access_token="nonempty", params="?mapping")
