@@ -2,14 +2,9 @@
   "retrievedAt": "2026-12-28",
   "modelsChecked": 335,
   "sourcesChecked": 345,
-  "findings": 1574,
+  "findings": 1582,
   "accepted": 0,
-  "failures": [
-    {
-      "source": "llm-stats:GPT-5.5",
-      "error": "HTTP Error 403: Forbidden"
-    }
-  ],
+  "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
   "leaderboardCoverage": [
@@ -410,12 +405,11 @@
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 961,
+      "findings": 969,
       "since": "2026-11-10",
       "lastOk": "2026-12-28",
       "pages": 335,
-      "failedPages": 1,
-      "error": "HTTP Error 403: Forbidden"
+      "failedPages": 0
     },
     "toolathlon": {
       "status": "ok",
