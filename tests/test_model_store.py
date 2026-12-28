@@ -100,4 +100,50 @@ class ModelStoreTests(unittest.TestCase):
             with self.assertRaises(KeyError):hydrate(stored,catalog)
 
 
+    def test_missing_result_falls_back_to_the_previous_version_and_is_marked(self):
+        # GPT-6.3 Astra, Dec 2026: no published BrowseComp of its own; GPT-6 Astra's is used and labelled.
+        older={'model':'Test Model 1','link':'https://example.org/1','origin':'US','Input$/M':'$1.00',
+               'Output$/M':'$2.00','GPQADiamond':'60%','MMLU-Pro':'80%','avgIq':1,'value':1,'unified':1}
+        newer=dict(older,model='Test Model 2',link='https://example.org/2',GPQADiamond='70%')
+        newer.pop('MMLU-Pro')
+        data={'history':[{'timestamp':'2026-03-03T12:00:00Z','teams':{'US':[newer],'CN':[]}},
+                         {'timestamp':'2026-02-02T12:00:00Z','teams':{'US':[older],'CN':[]}}]}
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'models.json';stored=save_data(data,path)
+            catalog=read_catalog(path.parent/'data/model_catalog.json')
+            row=hydrate(stored,catalog)['history'][0]['teams']['US'][0]
+            self.assertEqual((row['GPQADiamond'],row['MMLU-Pro']),('70%','80%'))
+            self.assertNotIn('inheritedFrom',row['_provenance']['GPQADiamond'])
+            self.assertEqual((row['_provenance']['MMLU-Pro']['type'],row['_provenance']['MMLU-Pro']['inheritedFrom']),
+                             ('inherited','Test Model 1'))
+            # The older version never inherits from the newer one.
+            self.assertEqual(hydrate(stored,catalog)['history'][1]['teams']['US'][0]['GPQADiamond'],'60%')
+            script=Path(__file__).resolve().parents[1]/'js/model-store.js'
+            actual=subprocess.check_output(['node','-e',
+                'const fs=require("fs"),s=require(process.argv[1]),v=JSON.parse(fs.readFileSync(0,"utf8"));process.stdout.write(JSON.stringify(s.hydrate(v.data,v.catalog)));',str(script)],
+                input=json.dumps(dict(data=stored,catalog=catalog)).encode())
+            self.assertEqual(json.loads(actual),hydrate(stored,catalog))
+
+    def test_scoring_uses_the_previous_version_result_but_research_still_sees_the_gap(self):
+        from rescore_history import apply_evidence, audit_gaps
+        record=lambda rid,model,score:{'id':rid,'model':model,'component':'mmlu-pro','score':score,'unit':'percent',
+            'source':'https://example.org/'+rid,'configuration':'c','availableFrom':'2026-01-01','retrievedAt':'2026-01-01'}
+        evidence={'results':[record('a','Test Model 1',80.0),record('b','Test Model 0',90.0)]}
+        snapshot=lambda:{'timestamp':'2026-03-03T12:00:00Z','teams':{'US':[{'model':'Test Model 2'}]}}
+        inherited=snapshot();apply_evidence(inherited,evidence)
+        row=inherited['teams']['US'][0]
+        # The nearest previous version wins, even over a higher score further back.
+        self.assertEqual((row['MMLU-Pro'],row['_provenance']['MMLU-Pro']['inheritedFrom']),('80%','Test Model 1'))
+        self.assertIn(('Test Model 2','mmlu-pro'),audit_gaps([inherited]),'an inherited result is still a gap')
+        exact=snapshot();apply_evidence(exact,evidence,inherit=False)
+        self.assertNotIn('MMLU-Pro',exact['teams']['US'][0])
+        # Research after an inheriting pass (refresh_sources) still sees the gap.
+        apply_evidence(inherited,evidence,inherit=False)
+        self.assertEqual((row['MMLU-Pro'],row['_provenance']),('—',{}))
+        # The model's own result replaces the inherited one even when it is lower.
+        apply_evidence(inherited,evidence)
+        evidence['results'].append(record('c','Test Model 2',70.0))
+        apply_evidence(inherited,evidence)
+        self.assertEqual((row['MMLU-Pro'],row['_provenance']['MMLU-Pro']['type']),('70%','historical-evidence'))
+
 if __name__=='__main__':unittest.main()

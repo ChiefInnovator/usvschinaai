@@ -4,6 +4,7 @@ Scrape LLM leaderboard data from llm-stats.com with staged architecture.
 Supports --leaderboard-basic (Stage 1), --leaderboard-full (Stage 2), and full scrape (Stage 3).
 """
 from preconditions import preconditions
+import functools
 import copy
 import argparse
 import csv
@@ -343,6 +344,10 @@ def format_table(
 # Display limit for basic/full diagnostic exports. Production metadata scraping
 # discovers all released candidates and applies its top-10 limit after scoring.
 COHORT_POOL_SIZE = 15
+LEADERBOARD_URL = "https://llm-stats.com/leaderboards/llm-leaderboard"
+# How many copies of the source dataset to compare. Two loads in three returned
+# the older copy when this was measured; each load takes about half a second.
+SOURCE_LOADS = 12
 
 
 @preconditions(page='content_page')
@@ -464,6 +469,28 @@ def discover_released_models(entries, metadata, country, today, catalog=None):
     return dedupe_superseded_versions(candidates)
 
 
+@preconditions(page='page')
+@functools.lru_cache(maxsize=1)  # one choice per run: both countries read the same copy
+def freshest_metadata(page) -> Dict[str, Dict[str, Any]]:
+    """The most complete source dataset over several loads of the leaderboard.
+
+    llm-stats serves cached copies of different ages, sometimes within one run.
+    On December 24, 26 and 27, 2026 the older copy lacked Claude Opus 5.6, which
+    kept it off the board. New releases only add models, so the largest copy is
+    taken as the newest. A load that fails is skipped; the caller reads its own.
+    """
+    copies = [{}]
+    for _ in range(SOURCE_LOADS):
+        try:
+            page.goto(LEADERBOARD_URL, timeout=60000)
+            page.wait_for_load_state("domcontentloaded")
+            copies.append(extract_leaderboard_metadata(page))
+        except (PlaywrightError, ValueError) as error:
+            print(f"  Skipping one source copy: {error}")
+    print(f"  Source copies: {[len(copy) for copy in copies[1:]]} models")
+    return max(copies, key=len)
+
+
 @preconditions(page='page', origin_code='text', timeout='positive')
 def wait_for_country_rows(page, origin_code: str, timeout: float = 20.0) -> bool:
     """Wait until every table row belongs to the filtered country.
@@ -506,8 +533,10 @@ def scrape_country_leaderboard(
     """
     print(f"\nScraping {country_name} ({origin_code})...")
     
+    freshest = freshest_metadata(page) if stage == 'metadata' else {}
+
     # Navigate to leaderboard
-    page.goto("https://llm-stats.com/leaderboards/llm-leaderboard", timeout=60000)
+    page.goto(LEADERBOARD_URL, timeout=60000)
     page.wait_for_load_state("domcontentloaded")
     time.sleep(3)
     
@@ -580,6 +609,8 @@ def scrape_country_leaderboard(
     benchmark_headers = [h for h in all_headers if canonicalize_benchmark_name(h) in supported]
     retained_headers = set(benchmark_headers) | MODEL_FIELDS | {'Rank', 'Input', 'Output', 'Created', 'Description'}
     metadata = extract_leaderboard_metadata(page) if stage == 'metadata' or 'Released' not in all_headers else None
+    if metadata is not None and len(freshest) > len(metadata):
+        metadata = {**metadata, **freshest}
     metadata_fields = {'Released': 'release_date', 'Input $/M': 'input_price',
                        'Output $/M': 'output_price', 'Organization': 'organization'}
     
@@ -713,7 +744,7 @@ def scrape_global_leaderboard(page) -> Dict[str, int]:
     print(f"\nScraping global leaderboard (no country filter)...")
     
     # Navigate to leaderboard
-    page.goto("https://llm-stats.com/leaderboards/llm-leaderboard", timeout=60000)
+    page.goto(LEADERBOARD_URL, timeout=60000)
     page.wait_for_load_state("domcontentloaded")
     time.sleep(3)
     
@@ -1005,7 +1036,7 @@ def prepend_history(models_path: Path, new_entry: Dict[str, Any]):
             date_label = ts[:10]
         data["metadata"]["footerText"] = (
             f"Data Audited {date_label} | Source: llm-stats.com | "
-            "IQ = seventeen configured weights; missing results count as zero"
+            "IQ = seventeen configured weights; missing results use the previous version's, else count as zero"
         )
 
     # Store observations once, then recompute every retained roster from them.
@@ -1512,7 +1543,9 @@ def run_scraper(args):
                     from refresh_benchmark_sources import refresh_sources, persist_ai_findings
                     refresh_sources(combined_entries, write=not args.dry_run)
                     from rescore_history import fill_current_entries
-                    fill_current_entries(combined_entries, datetime.now(timezone.utc).isoformat())
+                    # Exact results only: an inherited value must not stop
+                    # research from looking for the model's own result.
+                    fill_current_entries(combined_entries, datetime.now(timezone.utc).isoformat(), inherit=False)
                     scrape_run_ts = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
                     try:
                         # Budgets are spent in list order: board models and real

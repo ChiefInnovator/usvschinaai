@@ -15,6 +15,7 @@ from pathlib import Path
 
 from avg_iq_benchmarks import MODEL_FIELDS, load_config
 from benchmark_names import canonicalize_benchmark_name as canonical
+from model_families import predecessors
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG_PATH = ROOT / 'data/model_catalog.json'
@@ -120,20 +121,40 @@ def save_evidence(evidence, path=CATALOG_PATH):
     atomic_json(path, catalog)
 
 
-@preconditions(model='mapping', day='date')
-def benchmark_columns(model, day):
+@preconditions(model='mapping', component='text', day='date')
+def best_result(model, component, day):
+    candidates = [(rid, r) for rid, r in model['benchmarks'].get(component, {}).items()
+                  if not r.get('excludedReason') and r['availableFrom'] <= day]
+    return min(candidates, key=lambda pair: (-pair[1]['score'], pair[1]['availableFrom'], pair[0])) if candidates else None
+
+
+@preconditions(model='mapping', day='date', older='?sequence')
+def benchmark_columns(model, day, older=None):
+    """Published columns for one model on one day.
+
+    `older` lists previous versions of the model (catalog records, newest
+    first); a component the model lacks takes the first one's result, marked
+    'inherited' (rescore_history.inherit_missing applies the same rule).
+    """
     columns, provenance = {}, {}
     for component in load_config()['benchmarks']:
         key = component['aliases'][0].replace(' ', '')
-        candidates = [(rid, r) for rid, r in model['benchmarks'].get(component['id'], {}).items()
-                      if not r.get('excludedReason') and r['availableFrom'] <= day]
+        found, inherited_from = best_result(model, component['id'], day), None
+        for previous in (older or ()) if not found else ():
+            found = best_result(previous, component['id'], day)
+            if found:
+                inherited_from = previous['name']
+                break
         columns[key] = '—'
-        if candidates:
-            rid, result = min(candidates, key=lambda pair: (-pair[1]['score'], pair[1]['availableFrom'], pair[0]))
+        if found:
+            rid, result = found
             columns[key] = f"{result['score']:g}%"
-            provenance[key] = dict(type='historical-evidence', url=result['source'], evidenceId=rid,
+            provenance[key] = dict(type='inherited' if inherited_from else 'historical-evidence',
+                                   url=result['source'], evidenceId=rid,
                                    configuration=result['configuration'], availableFrom=result['availableFrom'],
                                    retrievedAt=result['retrievedAt'])
+            if inherited_from:
+                provenance[key]['inheritedFrom'] = inherited_from
     columns['_provenance'] = provenance
     return columns
 
@@ -143,6 +164,9 @@ def hydrate(data, catalog):
     if data.get('schemaVersion') != 2:
         return copy.deepcopy(data)
     result = copy.deepcopy(data)
+    by_name = {model['name']: model for model in catalog['models'].values() if model.get('name')}
+    older = {mid: [by_name[name] for name in predecessors(model['name'], list(by_name))] if model.get('name') else []
+             for mid, model in catalog['models'].items()}
     for snapshot in result['history']:
         cache = {}
         for country, rows in snapshot['teams'].items():
@@ -152,7 +176,7 @@ def hydrate(data, catalog):
                 model = catalog['models'][mid]  # Dangling references must fail loudly.
                 profile = model['profiles'][ref['profileId']]
                 if mid not in cache:
-                    cache[mid] = benchmark_columns(model, utc_day(snapshot['timestamp']))
+                    cache[mid] = benchmark_columns(model, utc_day(snapshot['timestamp']), older[mid])
                 expanded.append({**copy.deepcopy(profile), **copy.deepcopy(cache[mid]),
                                  'modelId': mid, 'profileId': ref['profileId'],
                                  **{k: v for k, v in ref.items() if k in SCORES}})
@@ -198,8 +222,11 @@ def normalize(data, catalog):
                         continue
                     if not 0 <= score <= 100:
                         raise ValueError('Invalid benchmark percentage')
-                    records = model['benchmarks'].setdefault(component['id'], {})
                     provenance = row.get('_provenance', {}).get(key, {})
+                    # A previous version's result belongs to that version, not this one.
+                    if provenance.get('inheritedFrom'):
+                        continue
+                    records = model['benchmarks'].setdefault(component['id'], {})
                     # Already represented centrally; never duplicate it per day.
                     if any(not r.get('excludedReason') and r['score'] == score and r['availableFrom'] <= day
                            for r in records.values()):
@@ -241,6 +268,10 @@ def save_data(data, path, *, catalog=None):
     ordered = copy.deepcopy(data)
     ordered['history'] = sorted(ordered['history'], key=lambda s: utc_day(s['timestamp']))
     normalized = normalize(ordered, catalog)
+    # Previous versions, newest first, for the browser's fallback to their results.
+    ids = {model['name']: mid for mid, model in catalog['models'].items() if model.get('name')}
+    for model in catalog['models'].values():
+        model['predecessors'] = [ids[name] for name in predecessors(model['name'], list(ids))] if model.get('name') else []
     by_timestamp = {s['timestamp']: s for s in normalized['history']}
     if len(by_timestamp) != len(data['history']):
         raise ValueError('Duplicate snapshot timestamp')

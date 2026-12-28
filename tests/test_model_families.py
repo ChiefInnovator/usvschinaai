@@ -12,7 +12,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 
-from model_families import model_family_key, model_version_key, superseded_models
+from model_families import model_family_key, model_version_key, predecessors, superseded_models
 
 
 def dropped(names):
@@ -170,6 +170,18 @@ class SupersededTests(unittest.TestCase):
         names = ["Claude Opus 4.8", "Claude Opus 5"]
         self.assertEqual(superseded_models(names)[0], "Claude Opus 5")
 
+
+
+class PredecessorTests(unittest.TestCase):
+    def test_previous_versions_of_the_same_tier_newest_first(self):
+        names = ["GPT-6 Astra", "GPT-6.3 Astra", "GPT-6.2 Astra", "GPT-6.2 Astra Law", "GPT-6 Luna", "GPT-7 Astra"]
+        self.assertEqual(predecessors("GPT-6.3 Astra", names), ["GPT-6.2 Astra", "GPT-6 Astra"])
+        self.assertEqual(predecessors("GPT-6 Astra", names), [])
+
+    def test_unversioned_original_release_comes_last(self):
+        self.assertEqual(predecessors("Inkling 2 Small", ["Inkling-Small", "Inkling 1.5 Small"]),
+                         ["Inkling 1.5 Small", "Inkling-Small"])
+        self.assertEqual(predecessors("Inkling-Small", ["Inkling 2 Small"]), [])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

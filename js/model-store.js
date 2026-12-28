@@ -15,19 +15,28 @@
                     const row = {...profile, ...ref, _provenance: {}};
                     const activeWeights = snapshot.scoring?.avgIqWeights;
                     const components = activeWeights ? catalog.components.filter(component => Object.prototype.hasOwnProperty.call(activeWeights, component.column)) : catalog.components;
+                    const day = new Date(snapshot.timestamp).toISOString().slice(0, 10);
+                    const best = (record, id) => Object.entries(record.benchmarks[id] || {})
+                        .filter(([, r]) => !r.excludedReason && r.availableFrom <= day)
+                        .sort(([aid, a], [bid, b]) => b.score - a.score ||
+                            a.availableFrom.localeCompare(b.availableFrom) || aid.localeCompare(bid))[0];
                     for (const component of components) {
                         const key = component.column;
                         row[key] = '—';
-                        const candidates = Object.entries(model.benchmarks[component.id] || {})
-                            .filter(([, r]) => !r.excludedReason && r.availableFrom <= new Date(snapshot.timestamp).toISOString().slice(0, 10))
-                            .sort(([aid, a], [bid, b]) => b.score - a.score ||
-                                a.availableFrom.localeCompare(b.availableFrom) || aid.localeCompare(bid));
-                        if (candidates.length) {
-                            const [id, r] = candidates[0];
+                        let found = best(model, component.id), inheritedFrom = null;
+                        // No result of its own: fall back to the nearest previous version's.
+                        for (const previousId of found ? [] : (model.predecessors || [])) {
+                            const previous = catalog.models[previousId];
+                            found = previous && best(previous, component.id);
+                            if (found) { inheritedFrom = previous.name; break; }
+                        }
+                        if (found) {
+                            const [id, r] = found;
                             row[key] = `${r.score}%`;
-                            row._provenance[key] = {type: 'historical-evidence', url: r.source,
+                            row._provenance[key] = {type: inheritedFrom ? 'inherited' : 'historical-evidence', url: r.source,
                                 evidenceId: id, configuration: r.configuration,
                                 availableFrom: r.availableFrom, retrievedAt: r.retrievedAt};
+                            if (inheritedFrom) row._provenance[key].inheritedFrom = inheritedFrom;
                         }
                     }
                     return row;

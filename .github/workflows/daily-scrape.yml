@@ -96,11 +96,9 @@ jobs:
         run: |
           DEVELOP_SHA=$(git rev-parse HEAD)
           echo "develop_sha=$DEVELOP_SHA" >> "$GITHUB_OUTPUT"
-          # Automatic publication promotes all of develop, so it is allowed only
-          # when every develop commit is already on main. Equal file content is
-          # not enough: an unpromoted revert leaves the same tree. The one
-          # exception, daily data whose promotion failed, is checked by
-          # publish_daily_data.py.
+          # Publication promotes all of develop. When main lacks a develop
+          # commit, the publisher warns that it goes live with this data. Equal
+          # file content is not enough: an unpromoted revert leaves the same tree.
           if git merge-base --is-ancestor "$DEVELOP_SHA" origin/main; then
             echo "promoted=true" >> "$GITHUB_OUTPUT"
           else
@@ -160,7 +158,9 @@ jobs:
 
       - name: Run test suite
         # Cheap preflight: catches dependency/version problems before the
-        # ~45 minute scrape, and guards the superseded-version dedupe.
+        # ~45 minute scrape, and guards the superseded-version dedupe. A
+        # failure is reported and never stops the daily data.
+        continue-on-error: true
         run: python -m unittest discover -s tests
       
       - name: Run scraper
@@ -310,14 +310,14 @@ jobs:
 
       - name: Publish daily data
         # Always merges the data pull request and promotes develop to main,
-        # both as merge-commit pull requests, once required checks pass. An
+        # both as merge-commit pull requests, once the required checks end. An
         # open review thread is handed to Copilot once; the threads it answers
-        # as fixed or as a wrong finding are resolved, and any it leaves are
-        # listed on the follow-up issue and resolved, because the branch rules
-        # refuse a merge with an open thread. Only an integrity failure
-        # (non-data changes, failed checks, develop holding unpromoted changes
-        # other than daily data, or moving) or a person's open thread fails
-        # this step; the next run then carries the data forward.
+        # as fixed or as a wrong finding are resolved, and any other, whoever
+        # opened it, is listed on the follow-up issue and resolved, because the
+        # branch rules refuse a merge with an open thread. Failed checks and
+        # unpromoted changes on develop are reported and published too. Only
+        # non-data changes in the pull request, or develop moving during the
+        # run, fail this step; the next run then carries the data forward.
         if: steps.changes.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN }}

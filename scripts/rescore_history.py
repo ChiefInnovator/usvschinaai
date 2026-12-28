@@ -8,6 +8,7 @@ Without --write, validates and reports without modifying application data.
 from preconditions import preconditions
 import argparse
 import copy
+from model_families import predecessors
 from model_store import load_data, load_evidence, save_data, read_catalog, normalize, atomic_json, roster_identity, utc_day
 from scoring_revision import scoring_revision, revision_record, generation_id
 from site_summary import build_summary
@@ -71,13 +72,26 @@ def index_evidence(evidence):
     return indexed
 
 
-@preconditions(snapshot='mapping', evidence='mapping', indexed='?mapping')
-def apply_evidence(snapshot, evidence, *, indexed=None):
+@preconditions(snapshot='mapping', evidence='mapping', indexed='?mapping', inherit='bool')
+def apply_evidence(snapshot, evidence, *, indexed=None, inherit=True):
+    """Fill each row with its highest date-applicable verified result.
+
+    A component the model has no result for falls back to the nearest previous
+    version of the same model family that has one (`inherit`). Its provenance
+    is marked 'inherited' with the version it came from, so the page can show
+    it, and research still treats the component as missing.
+    """
     components = {b['id']: b for b in load_config()['benchmarks']}
     added = []
     day = utc_day(snapshot['timestamp'])
     indexed = index_evidence(evidence) if indexed is None else indexed
     for _, row in rows(snapshot):
+        # An inherited value never competes with the model's own result, however
+        # low, and never hides the gap: it is dropped here and derived again.
+        provenance = row.get('_provenance') or {}
+        for key in [key for key, source in provenance.items() if source.get('inheritedFrom')]:
+            del provenance[key]
+            row[key] = '—'
         for record in indexed.get(row['model'], ()):
             if record['component'] not in components or record.get('excludedReason') or row['model'] != record['model'] or day < record['availableFrom']:
                 continue
@@ -93,18 +107,49 @@ def apply_evidence(snapshot, evidence, *, indexed=None):
                 'availableFrom': record['availableFrom'], 'retrievedAt': record['retrievedAt'],
             }
             added.append((row['model'], record['component']))
+        if inherit:
+            added += inherit_missing(row, indexed, components, day)
     return added
 
 
-@preconditions(entries='sequence', timestamp='timestamp', evidence='?mapping')
-def fill_current_entries(entries, timestamp, evidence=None):
-    """Reuse validated findings for exact models on or after their evidence dates."""
+@preconditions(row='mapping', indexed='mapping', components='mapping', day='date')
+def inherit_missing(row, indexed, components, day):
+    """Previous-version results for the components a row still lacks."""
+    added = []
+    older_versions = predecessors(row['model'], list(indexed))
+    for component in components.values():
+        key = component_key(row, component)
+        if row.get(key, '') not in MISSING_VALUE_MARKERS:
+            continue
+        for older in older_versions:
+            records = [r for r in indexed[older] if r['component'] == component['id']
+                       and not r.get('excludedReason') and r['availableFrom'] <= day]
+            if not records:
+                continue
+            record = records[0]  # indexed is sorted best score first
+            row[key] = f"{record['score']:g}%"
+            row.setdefault('_provenance', {})[key] = {
+                'type': 'inherited', 'inheritedFrom': older, 'url': record['source'],
+                'evidenceId': record['id'], 'configuration': record['configuration'],
+                'availableFrom': record['availableFrom'], 'retrievedAt': record['retrievedAt'],
+            }
+            added.append((row['model'], component['id']))
+            break
+    return added
+
+
+@preconditions(entries='sequence', timestamp='timestamp', evidence='?mapping', inherit='bool')
+def fill_current_entries(entries, timestamp, evidence=None, inherit=True):
+    """Reuse validated findings for exact models on or after their evidence dates.
+
+    With `inherit`, components still missing take the previous version's result.
+    """
     if evidence is None:
         evidence = load_evidence(EVIDENCE_PATH)
     validate_evidence(evidence)
     proxies = [{**entry.columns, 'model': entry.name} for entry in entries]
     snapshot = {'timestamp': timestamp, 'teams': {'cohort': proxies}}
-    apply_evidence(snapshot, evidence)
+    apply_evidence(snapshot, evidence, inherit=inherit)
     new_headers = []
     for entry, row in zip(entries, proxies):
         for key, value in row.items():
@@ -154,13 +199,15 @@ def rescore_snapshot(snapshot, evidence, *, indexed=None):
 
 @preconditions(history='sequence')
 def audit_gaps(history):
+    """Days on which each model lacks a result of its own; an inherited one is still a gap."""
     gaps = {}
     components = load_config()['benchmarks']
     for snapshot in history:
         for _, row in rows(snapshot):
             for component in components:
                 key = component_key(row, component)
-                if row.get(key, '') in MISSING_VALUE_MARKERS:
+                inherited = ((row.get('_provenance') or {}).get(key) or {}).get('inheritedFrom')
+                if inherited or row.get(key, '') in MISSING_VALUE_MARKERS:
                     pair = (row['model'], component['id'])
                     gaps.setdefault(pair, set()).add(utc_day(snapshot['timestamp']))
     return gaps
@@ -209,7 +256,7 @@ def replay(data, evidence, *, rebuild=False):
     data['scoringRevision'] = revision
     recompute_badges(data)
     data.setdefault('metadata', {})['avgIqBenchmarks'] = [b['name'] for b in load_config()['benchmarks']]
-    data['metadata']['footerText'] = 'Avg IQ: seventeen configured benchmark weights; missing results count as zero. Source: llm-stats and verified benchmark evidence.'
+    data['metadata']['footerText'] = 'Avg IQ: seventeen configured benchmark weights; missing results use the previous version’s, else count as zero. Source: llm-stats and verified benchmark evidence.'
     after = audit_gaps(data['history'])
     dates = sorted({utc_day(s['timestamp']) for s in data['history']})
     return {'firstDate': dates[0], 'lastDate': dates[-1], 'calendarDays': len(dates),

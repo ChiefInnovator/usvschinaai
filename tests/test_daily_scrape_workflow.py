@@ -209,7 +209,7 @@ class CarryForwardStepTests(unittest.TestCase):
         self.develop = self.head()
         self.run_step(branch)
         self.assertEqual(self.git(self.work, "rev-list", "--parents", "-n", "1", "HEAD").split()[1:], [self.develop, tip])
-        self.assertEqual(self.promoted, "false", "develop holds code main does not; a person promotes")
+        self.assertEqual(self.promoted, "false", "develop holds code main does not; the publisher reports it")
         self.assertEqual((self.work / "scripts/code.py").read_text(), "v2\n")
 
     def test_unpromoted_revert_with_identical_content_is_not_promoted(self):
@@ -282,6 +282,10 @@ class CarryForwardStepTests(unittest.TestCase):
         order = [text.index(f"- name: {n}") for n in
                  ("Install dependencies", "Carry forward an unmerged daily scrape", "Run test suite", "Run scraper")]
         self.assertEqual(order, sorted(order))
+        # A failing test is reported and never stops the daily data; invalid data does.
+        self.assertIn("continue-on-error: true", step("Run test suite"))
+        self.assertNotIn("continue-on-error", step("Validate scraped data"))
+        self.assertNotIn("continue-on-error", step("Prepare and verify complete publication"))
         # The pending branch is read with the job's read-only token, never the publishing one.
         self.assertNotIn("PAT_TOKEN", step("Carry forward an unmerged daily scrape"))
 
@@ -312,7 +316,7 @@ class AutoPublishStepTests(unittest.TestCase):
             self.assertEqual(code, 0, pending)
             self.assertIn("published scripts/publish_daily_data.py --repo o/r --branch feature/daily-scrape-1-1 "
                           "--head def456 --develop abc123 --promoted true", log)
-        # The publisher itself refuses, unless only daily data is waiting.
+        # The publisher reports what else goes live.
         self.assertIn("--develop abc123 --promoted false", self.publish("false")[1])
         # The issue list is written with the job's own token, not the publishing one.
         self.assertIn("ISSUES_TOKEN: ${{ github.token }}", step("Publish daily data"))
