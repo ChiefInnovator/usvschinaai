@@ -136,5 +136,13 @@ class ModelStoreTests(unittest.TestCase):
         self.assertEqual((row['MMLU-Pro'],row['_provenance']['MMLU-Pro']['inheritedFrom']),('80%','Test Model 1'))
         exact=snapshot();apply_evidence(exact,evidence,inherit=False)
         self.assertNotIn('MMLU-Pro',exact['teams']['US'][0])
+        # Research after an inheriting pass (refresh_sources) still sees the gap.
+        apply_evidence(inherited,evidence,inherit=False)
+        self.assertEqual((row['MMLU-Pro'],row['_provenance']),('—',{}))
+        # The model's own result replaces the inherited one even when it is lower.
+        apply_evidence(inherited,evidence)
+        evidence['results'].append(record('c','Test Model 2',70.0))
+        apply_evidence(inherited,evidence)
+        self.assertEqual((row['MMLU-Pro'],row['_provenance']['MMLU-Pro']['type']),('70%','historical-evidence'))
 
 if __name__=='__main__':unittest.main()

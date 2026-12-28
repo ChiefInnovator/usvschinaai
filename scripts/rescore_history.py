@@ -86,6 +86,12 @@ def apply_evidence(snapshot, evidence, *, indexed=None, inherit=True):
     day = utc_day(snapshot['timestamp'])
     indexed = index_evidence(evidence) if indexed is None else indexed
     for _, row in rows(snapshot):
+        # An inherited value never competes with the model's own result, however
+        # low, and never hides the gap: it is dropped here and derived again.
+        provenance = row.get('_provenance') or {}
+        for key in [key for key, source in provenance.items() if source.get('inheritedFrom')]:
+            del provenance[key]
+            row[key] = '—'
         for record in indexed.get(row['model'], ()):
             if record['component'] not in components or record.get('excludedReason') or row['model'] != record['model'] or day < record['availableFrom']:
                 continue

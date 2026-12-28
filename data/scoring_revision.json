@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scoringRevision": "8a544d57287f2515e00d4fe8117d7bcd23dc45b96c2b8e0ec488b9e753cc4b81",
+  "scoringRevision": "a2f337940f63c82d10e86c6e8214bb730c7d24115db4f01a0588a210272fc38b",
   "sources": {
     "data/core_benchmarks.json": "77da5b02e0e542e34bb1f65ac0562402dc0cb35c188cf6de66860b1d50de2a17",
     "scripts/ai_models.py": "65da7a0a2085deddeb22b225b424a3e32ceb691fe1a3b1adfe170a6919ae51ac",
@@ -14,7 +14,7 @@
     "scripts/model_store.py": "edfc2d3ef3955bedb88b6d711d94cdf04f4ea5c130430b38ce89a8899fd000a3",
     "scripts/preconditions.py": "52bac796d71db8c04598c7a9d5ae78e404b086daa659ffb9f42dd69651c016c7",
     "scripts/requirements.txt": "a729185eb94ceeab58caafbec9c656a4a1114061fa9c0456d732853b7deb039f",
-    "scripts/rescore_history.py": "c9f04b13bbe5c567b7836436d0b62f3837d3e418cd0675a654e958a245b7b2d5",
+    "scripts/rescore_history.py": "2b0183f10a6baf5e7464d17f5946268bc7a91444106c55c8c816e323a2c4d23c",
     "scripts/scoring.py": "86a26fdc239943b88d7eec3c3e2340326148fd1dcb98bdbd55bd3f3e222d287a",
     "scripts/scoring_revision.py": "2a3345919c02c1b93d96a6674c0dff708805a4fb625b4647825eb2fa08b7c51e",
     "scripts/site_summary.py": "3574ba99c267e0be43d65d86601d697af76cbd05e0cbe7c6c6093865b1460d48",
