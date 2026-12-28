@@ -425,7 +425,9 @@ def collaborator_fields():
 # post in any seven UTC days, and the source of truth for "did we post this
 # week" is Instagram itself, not repo state: ask the account for its latest
 # media. Counting from the last post rather than fixing a weekday means a
-# missed day is made up the next day.
+# missed day is made up the next day. Calendar days, not 168 hours: the nightly
+# deploy varies by minutes, and an exact interval would skip a week's post
+# whenever it ran a little earlier than the week before.
 POST_INTERVAL_DAYS = 7
 
 

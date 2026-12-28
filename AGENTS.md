@@ -10,7 +10,8 @@
   install their latest stable releases. The freshness and wheel checks run in
   their own job, which is never a required check: an upstream release must not
   stop data from publishing.
-- Post to Instagram at most once in seven days (`scripts/post_to_instagram.py`).
+- Post to Instagram once a week: the next post is allowed seven UTC calendar days
+  after the last, whatever the time of day (`scripts/post_to_instagram.py`).
 
 - Branch flow is same-repository feature branch -> develop -> main. A feature
   branch is any nonempty branch other than main, develop or master.

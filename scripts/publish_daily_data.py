@@ -319,9 +319,9 @@ def hand_over(repo, pr):
         links.append(f"- [#{pr} {thread.get('path') or 'review thread'}]({opened.get('url')})")
     try:
         issue = record_findings(repo, '\n'.join(links))
-        warn(f'Published #{pr} with {len(links)} unanswered review finding(s); listed on #{issue} for a person.')
+        warn(f'Publishing #{pr} with {len(links)} unanswered review finding(s); listed on #{issue} for a person.')
     except (NeedsPerson, ValueError) as reason:  # the list is a convenience; the data still publishes
-        warn(f'Published #{pr} with unanswered review findings that could not be listed on an issue ({reason}): '
+        warn(f'Publishing #{pr} with unanswered review findings that could not be listed on an issue ({reason}): '
              + ' '.join(links))
     for thread in threads:
         gh(['api', 'graphql', '-f', 'query=' + RESOLVE, '-f', f"thread={thread['id']}"])
