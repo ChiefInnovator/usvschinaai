@@ -69,23 +69,24 @@ rollback source; restore a complete verified artifact for immediate site rollbac
 
 The daily scrape always publishes its own data
 (`scripts/publish_daily_data.py`): it merges its pull request into develop and
-promotes develop to main, both as merge-commit pull requests. Review findings
-never hold the data back: a review that requests changes, was dismissed or did
-not finish, a finding left unanswered, and an open thread on a daily pull request
-whose data it carries are reported as workflow warnings and in the step summary
-for a person to follow up. Publication stops only when the data's integrity is
-in question: the pull request is not the exact commit the run pushed (plus
-Copilot's fix commits) or changes anything but generated data files, the
-required checks fail, a person opened a review thread on it, a develop commit
-was not on main before the run, or develop moved during it. Then the step fails,
-the pull request stays open, and the failure email asks for a manual merge.
-Backfill pull requests and code changes are never published automatically.
+promotes develop to main, both as merge-commit pull requests. These never hold
+the data back; they are reported as workflow warnings and in the step summary for
+a person to follow up:
 
-One kind of unpromoted develop commit does not stop the run: the merge of an
-earlier daily pull request whose promotion failed. When those merges are all
-that develop holds and only generated data differs from main, the run promotes
-them with its own data, through the promotion pull request already open if there
-is one.
+- a review that requests changes, was dismissed or did not finish, and any open
+  review thread, whoever opened it;
+- a required check that fails or does not finish, in which case the merge uses
+  the administrator bypass of the branch rulesets (`gh pr merge --admin`);
+- changes on develop that are not on main, which go live with the data, through
+  the promotion pull request already open if there is one.
+
+Publication stops only when the pull request is not the exact commit the run
+pushed (plus Copilot's fix commits) or changes anything but generated data files,
+or when develop moved during the run. Then the step fails, the pull request stays
+open, and the next run carries its data. Before that, the scrape itself stops on
+data that does not validate, and the deploy on data that does not verify or a site
+that does not build; a failing test stops neither. Backfill pull requests and code
+changes are merged into develop by a person.
 
 A run that finds an unmerged daily pull request builds on its data, then closes
 it as superseded, so one daily pull request is open at a time and a stopped

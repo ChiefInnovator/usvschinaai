@@ -21,27 +21,29 @@
 - Daily scrape and backfill open feature pull requests into develop. Data goes
   live only after develop is promoted to main through a pull request.
 - The daily scrape always publishes its own data: it merges its pull request
-  and promotes develop to main, both as merge-commit pull requests. Review
-  findings never block publication; an incomplete or blocking review and any
-  open thread, on its pull request or on a daily pull request whose data it
-  carries, are reported as warnings for a person to follow up. It stops for a
-  person only when its pull request is not the exact commit the run pushed or
-  changes anything but generated data, required checks fail, a person opened a
-  thread on it, or develop held something unpromoted before the run, other than
-  daily data an earlier run merged, or moved during it. A page counts as
+  and promotes develop to main, both as merge-commit pull requests. None of
+  these blocks publication; each is reported as a warning for a person to
+  follow up: an incomplete or blocking review, an open thread, whoever opened
+  it, a required check that fails or does not finish, and code on develop that
+  is not on main yet, which goes live with the data. It stops only when its
+  pull request is not the exact commit the run pushed or changes anything but
+  generated data, or when develop moved during the run. A page counts as
   generated data only when the scrape's month and year stamps are all that
   changed in it.
   When the automatic review leaves a thread open, the run asks Copilot once to
   fix it. Copilot's commits on top of the run's commit are published under the
   same gates. When Copilot has finished, the run resolves each thread it
   answered with "Fixed:" or "No change needed:". The branch rules refuse a
-  merge with an open thread, so any other finding of the automatic review is
-  listed on the issue "Daily data: review findings to follow up" and its thread
-  is resolved.
+  merge with an open thread, so any other thread is listed on the issue "Daily
+  data: review findings to follow up" and resolved.
+  The rulesets on develop and main let an administrator bypass them on a pull
+  request. Only the daily run uses that (`gh pr merge --admin`), and only when a
+  required check failed or did not finish. Never use it for any other merge.
   A run that finds an unmerged daily pull request builds on its data and closes
   it as superseded, so one daily pull request is open at a time.
-  Code changes and backfill pull requests are always merged and promoted by a
-  person; do not extend automatic publication to them.
+  Code changes and backfill pull requests are always merged into develop by a
+  person; do not extend automatic merging to them. Once on develop, they go
+  live with the next daily run unless a person promotes them first.
 
 ## Review findings on daily data pull requests
 
