@@ -99,6 +99,11 @@ def build_caption(data):
 GRAPH_API_BASE = "https://graph.facebook.com/v23.0"
 FIRST_COMMENT = "Live board and full rankings: https://usvschina.ai"
 
+# Other projects post to the same Instagram account. A post is this site's when
+# its caption carries this marker; with_marker() puts it on every caption.
+OWN_TAG = "#USvsChina"
+OWN_POST = re.compile(rf"{OWN_TAG}\b", re.I)
+
 
 @preconditions(path="nonempty", access_token="nonempty", params="?mapping")
 def graph_get(path, access_token, params=None):
@@ -149,7 +154,7 @@ def repair_recent_comments(access_token, ig_user_id, days=7):
         if parse_date(post["timestamp"]) < cutoff:
             continue
         # Only repair this campaign's posts, not unrelated account content.
-        if not re.search(r"usvschina|US vs.*China", post.get("caption", ""), re.I):
+        if not OWN_POST.search(post.get("caption") or ""):
             continue
         ensure_first_comment(post["id"], access_token, ig_user_id)
 
@@ -401,6 +406,14 @@ def with_mention(caption, username=None):
     return f"{caption.rstrip()}\n\n@{username}"
 
 
+@preconditions(caption='text')
+def with_marker(caption):
+    """Add OWN_TAG unless the published text already identifies the post as this site's."""
+    if OWN_POST.search(without_site_link(caption)):
+        return caption
+    return f"{caption.rstrip()}\n\n{OWN_TAG}"
+
+
 @preconditions(username='?text')
 def tag_fields(username=None):
     """Extra form fields for an image container so the account is tagged on it."""
@@ -423,54 +436,51 @@ def collaborator_fields():
 # push to main - code changes included. On 2026-09-03 that produced several
 # posts of the same day's board within a few hours. The rule is at most one
 # post in any seven UTC days, and the source of truth for "did we post this
-# week" is Instagram itself, not repo state: ask the account for its latest
-# media. Counting from the last post rather than fixing a weekday means a
-# missed day is made up the next day. Calendar days, not 168 hours: the nightly
-# deploy varies by minutes, and an exact interval would skip a week's post
-# whenever it ran a little earlier than the week before.
+# week" is Instagram itself, not repo state: ask the account for this site's
+# posts. Other projects' posts on the shared account never count. Counting from
+# the last post rather than fixing a weekday means a missed day is made up the
+# next day. Calendar days, not 168 hours: the nightly deploy varies by minutes,
+# and an exact interval would skip a week's post whenever it ran a little
+# earlier than the week before.
 POST_INTERVAL_DAYS = 7
+
+
+@preconditions(access_token='nonempty', ig_user_id='nonempty', since='date')
+def own_posts(access_token, ig_user_id, since):
+    """This site's posts from `since` (YYYY-MM-DD, UTC) or later, newest first."""
+    from datetime import timezone
+    posts = []
+    # Read every page: other projects can fill the first one with their posts.
+    for post in graph_items(f"{ig_user_id}/media", access_token,
+                            params={"fields": "id,timestamp,caption,permalink", "limit": 100}):
+        if not OWN_POST.search(post.get("caption") or ""):
+            continue
+        posted = parse_date(post["timestamp"]).astimezone(timezone.utc)
+        if posted.date().isoformat() >= since:
+            posts.append((posted, post))
+    return [post for _, post in sorted(posts, key=lambda pair: pair[0], reverse=True)]
 
 
 @preconditions(access_token='nonempty', ig_user_id='nonempty', now='?datetime')
 def already_posted_this_week(access_token, ig_user_id, now=None):
-    """Return the timestamp of the newest post from the last seven UTC days, else None.
+    """Return the timestamp of this site's newest post from the last seven UTC days, else None.
 
     Fails CLOSED: if Instagram cannot be asked, returns a sentinel string so
     the caller skips - a missed post is recoverable, a duplicate is not.
     """
-    from datetime import datetime, timezone
+    from datetime import datetime, timedelta, timezone
     now = now or datetime.now(timezone.utc)
     try:
-        resp = requests.get(
-            f"{GRAPH_API_BASE}/{ig_user_id}/media",
-            params={"fields": "id,timestamp,permalink", "limit": 10, "access_token": access_token},
-            timeout=30,
-        )
-        resp.raise_for_status()
-        items = resp.json().get("data", [])
+        first_day = now.astimezone(timezone.utc).date() - timedelta(days=POST_INTERVAL_DAYS - 1)
+        recent = own_posts(access_token, ig_user_id, first_day.isoformat())
     except Exception as exc:  # network, auth, schema - anything
         return f"UNKNOWN (could not query Instagram: {exc})"
-
-    # Graph API timestamps look like 2026-09-03T10:07:00+0000
-    def _parse(ts):
-        try:
-            return datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(timezone.utc)
-        except (TypeError, ValueError):
-            return None
-
-    recent = []
-    for item in items:
-        posted = _parse(item.get("timestamp"))
-        if posted is None:
-            return f"UNKNOWN (unparseable timestamp {item.get('timestamp')!r})"
-        if (now.date() - posted.date()).days < POST_INTERVAL_DAYS:
-            recent.append(item)
     if not recent:
         return None
     # List every recent post so a manual clean-up knows exactly what remains;
     # the guard only sees what Instagram reports, and "I deleted the post" can
     # mean any one of several.
-    print(f"Instagram reports {len(recent)} post(s) in the last {POST_INTERVAL_DAYS} days (UTC):")
+    print(f"Instagram reports {len(recent)} of this site's post(s) in the last {POST_INTERVAL_DAYS} days (UTC):")
     for item in recent:
         print(f"  {item.get('timestamp')}  id={item.get('id')}  {item.get('permalink', '')}")
     return recent[0].get("timestamp", "")
@@ -478,24 +488,18 @@ def already_posted_this_week(access_token, ig_user_id, now=None):
 
 @preconditions(since='nonempty', access_token='nonempty', ig_user_id='nonempty')
 def posted_since(since, access_token, ig_user_id):
-    """Timestamp of the newest post if it is from `since` (YYYY-MM-DD, UTC) or later, else None.
+    """Timestamp of this site's newest post if it is from `since` (YYYY-MM-DD, UTC) or later, else None.
 
     The plan says the scores have not changed since the post planned for
     `since`. That post may never have gone out (a failed run, an unmerged
     pull request), so Instagram decides: only a post that exists makes today
     a repeat. Fails CLOSED like already_posted_this_week().
     """
-    from datetime import datetime, timezone
     try:
-        items = graph_get(f"{ig_user_id}/media", access_token,
-                          {"fields": "id,timestamp", "limit": 1}).get("data", [])
-        if not items:
-            return None
-        ts = items[0].get("timestamp")
-        posted = datetime.strptime(ts, "%Y-%m-%dT%H:%M:%S%z").astimezone(timezone.utc)
+        posts = own_posts(access_token, ig_user_id, since)
     except Exception as exc:  # network, auth, schema - anything
         return f"UNKNOWN (could not query Instagram: {exc})"
-    return ts if posted.strftime("%Y-%m-%d") >= since else None
+    return posts[0]["timestamp"] if posts else None
 
 
 @preconditions(models_path='path', now='?datetime')
@@ -624,8 +628,8 @@ def main():
         return
 
     data = load_caption_data(models_path)
-    caption = with_mention(os.environ.get("IG_CAPTION")
-                           or (plan["caption"] if use_plan else build_caption(data)))
+    caption = with_mention(with_marker(os.environ.get("IG_CAPTION")
+                                       or (plan["caption"] if use_plan else build_caption(data))))
 
     print(f"Caption:\n{caption}\n")
 
