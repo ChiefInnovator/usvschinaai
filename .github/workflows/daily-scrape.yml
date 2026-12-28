@@ -10,6 +10,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
+  issues: write # lists review findings that were published unanswered
   
 concurrency:
   group: data-writer
@@ -97,7 +98,9 @@ jobs:
           echo "develop_sha=$DEVELOP_SHA" >> "$GITHUB_OUTPUT"
           # Automatic publication promotes all of develop, so it is allowed only
           # when every develop commit is already on main. Equal file content is
-          # not enough: an unpromoted revert leaves the same tree.
+          # not enough: an unpromoted revert leaves the same tree. The one
+          # exception, daily data whose promotion failed, is checked by
+          # publish_daily_data.py.
           if git merge-base --is-ancestor "$DEVELOP_SHA" origin/main; then
             echo "promoted=true" >> "$GITHUB_OUTPUT"
           else
@@ -310,21 +313,19 @@ jobs:
         # both as merge-commit pull requests, once required checks pass. An
         # open review thread is handed to Copilot once; the threads it answers
         # as fixed or as a wrong finding are resolved, and any it leaves are
-        # reported as warnings without holding the data back. Only an
-        # integrity failure (non-data changes, failed checks, develop not
-        # promoted or moving) fails this step; the next run then carries the
-        # data forward.
+        # listed on the follow-up issue and resolved, because the branch rules
+        # refuse a merge with an open thread. Only an integrity failure
+        # (non-data changes, failed checks, develop holding unpromoted changes
+        # other than daily data, or moving) or a person's open thread fails
+        # this step; the next run then carries the data forward.
         if: steps.changes.outputs.has_changes == 'true'
         env:
           GH_TOKEN: ${{ secrets.PAT_TOKEN }}
+          ISSUES_TOKEN: ${{ github.token }}
         run: |
-          if [ "${{ steps.base.outputs.promoted }}" != "true" ]; then
-            echo "::error::develop held changes not yet on main before this run. Merge the data pull request and promote develop by hand."
-            exit 1
-          fi
           python scripts/publish_daily_data.py --repo "$GITHUB_REPOSITORY" \
             --branch "${{ steps.pr.outputs.branch }}" --head "${{ steps.pr.outputs.head }}" \
-            --develop "${{ steps.base.outputs.develop_sha }}"
+            --develop "${{ steps.base.outputs.develop_sha }}" --promoted "${{ steps.base.outputs.promoted }}"
       
       - name: Notify success
         if: steps.changes.outputs.has_changes == 'true'

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scoringRevision": "d0e6515cac2c5d7df550d0d20b338c8de54fcd3fc70e084bf50357d26ca060c9",
+  "scoringRevision": "e3ba71ee5f46f08faa9fa6d50ebc1848a6440aa2addea2c04c89db7a6587091f",
   "sources": {
     "data/core_benchmarks.json": "77da5b02e0e542e34bb1f65ac0562402dc0cb35c188cf6de66860b1d50de2a17",
     "scripts/ai_models.py": "65da7a0a2085deddeb22b225b424a3e32ceb691fe1a3b1adfe170a6919ae51ac",
@@ -13,13 +13,13 @@
     "scripts/model_families.py": "ee3bacdfd735e80dc76102f0c92a00fe18b7bde4bb3b169ae8b7b6c23c25315a",
     "scripts/model_store.py": "17682ddbde6af624f0fbe43fdbf94422650d63e473bbcb15eee9d3375faa90b7",
     "scripts/preconditions.py": "52bac796d71db8c04598c7a9d5ae78e404b086daa659ffb9f42dd69651c016c7",
-    "scripts/requirements.txt": "9783532043ce436f9126f1f5e2eebc4f8d7efe28d1fc2de4b2bbdbd999d20029",
+    "scripts/requirements.txt": "a729185eb94ceeab58caafbec9c656a4a1114061fa9c0456d732853b7deb039f",
     "scripts/rescore_history.py": "605056b63f2f6ceeb1691bdf24f1fd719637762ebde85bd8b753d0bc58026f29",
     "scripts/scoring.py": "86a26fdc239943b88d7eec3c3e2340326148fd1dcb98bdbd55bd3f3e222d287a",
     "scripts/scoring_revision.py": "2a3345919c02c1b93d96a6674c0dff708805a4fb625b4647825eb2fa08b7c51e",
     "scripts/site_summary.py": "3574ba99c267e0be43d65d86601d697af76cbd05e0cbe7c6c6093865b1460d48",
     "scripts/social_caption.py": "e088ab76caace3812588772513e84442589c02802a4c9ef0b83eed8bd83435ae",
-    "scripts/social_formats.py": "0438e82d2f553519cb44853db29f6cac84c87588a30165b05bf8071cb83cefbb",
+    "scripts/social_formats.py": "3e8674d828d54804740365db2d7949a15eeab8e4e1bc5a4f1a303cf8a97d6392",
     "scripts/social_publish.py": "ffd6fc21588c7e7eec1c3d8b0fc3858dc4bd60a0cf454a383405d048f8275624",
     "scripts/social_render.py": "395301f7825aa1124e224cfd4797ae5b3c3efde7bfd3fddc1349f50ec67afbc5",
     "scripts/validate_models.py": "2a32f9666f31db3cc8e13f2eba0f97bea5d19a431a0cdb001475d92007dd3bd9"

@@ -29,6 +29,42 @@
         ],
         "createdAt": "2026-12-01T05:31:06.592Z",
         "reason": "Claude decided: Inter is the site's own typeface (index.html body font), so the slide matches the brand"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-28T00:34:22.219Z",
+        "reason": "Agent verified live Chromium computed style on 2026-12-28: all eight text-slate-500/600 elements render #94a3b8 due to the about.html:148 override, contrast at least 7.51:1. Static detector uses the overridden Tailwind #64748b."
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-28T00:34:22.234Z",
+        "reason": "Agent verified live Chromium computed style on 2026-12-28: the outer .glass sections render with transparent background, no border, radius or padding due to the about.html:145 override, so no card contains another."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-28T00:34:22.249Z",
+        "reason": "Claude decided: Inter/system is the site's own typeface, kept in the reviewed index.html exception of 2026-11-02; this page matches it."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "history.html"
+        ],
+        "createdAt": "2026-12-28T00:34:22.263Z",
+        "reason": "Claude decided: Inter/system is the site's own typeface, kept in the reviewed index.html exception of 2026-11-02; this page matches it."
       }
     ]
   }

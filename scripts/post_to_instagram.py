@@ -417,17 +417,23 @@ def collaborator_fields():
 
 
 # ---------------------------------------------------------------------------
-# Once-per-day guard
+# Once-per-week guard
 # ---------------------------------------------------------------------------
 # The workflow fires on every successful deploy, and a deploy follows every
 # push to main - code changes included. On 2026-09-03 that produced several
 # posts of the same day's board within a few hours. The rule is at most one
-# post per UTC day, and the source of truth for "did we post today" is
-# Instagram itself, not repo state: ask the account for its latest media.
+# post in any seven UTC days, and the source of truth for "did we post this
+# week" is Instagram itself, not repo state: ask the account for its latest
+# media. Counting from the last post rather than fixing a weekday means a
+# missed day is made up the next day. Calendar days, not 168 hours: the nightly
+# deploy varies by minutes, and an exact interval would skip a week's post
+# whenever it ran a little earlier than the week before.
+POST_INTERVAL_DAYS = 7
+
 
 @preconditions(access_token='nonempty', ig_user_id='nonempty', now='?datetime')
-def already_posted_today(access_token, ig_user_id, now=None):
-    """Return the timestamp of today's post if one exists, else None.
+def already_posted_this_week(access_token, ig_user_id, now=None):
+    """Return the timestamp of the newest post from the last seven UTC days, else None.
 
     Fails CLOSED: if Instagram cannot be asked, returns a sentinel string so
     the caller skips - a missed post is recoverable, a duplicate is not.
@@ -452,22 +458,22 @@ def already_posted_today(access_token, ig_user_id, now=None):
         except (TypeError, ValueError):
             return None
 
-    today = []
+    recent = []
     for item in items:
         posted = _parse(item.get("timestamp"))
         if posted is None:
             return f"UNKNOWN (unparseable timestamp {item.get('timestamp')!r})"
-        if posted.date() == now.date():
-            today.append(item)
-    if not today:
+        if (now.date() - posted.date()).days < POST_INTERVAL_DAYS:
+            recent.append(item)
+    if not recent:
         return None
-    # List every post from today so a manual clean-up knows exactly what
-    # remains; the guard only sees what Instagram reports, and "I deleted
-    # today's post" can mean any one of several.
-    print(f"Instagram reports {len(today)} post(s) today (UTC):")
-    for item in today:
+    # List every recent post so a manual clean-up knows exactly what remains;
+    # the guard only sees what Instagram reports, and "I deleted the post" can
+    # mean any one of several.
+    print(f"Instagram reports {len(recent)} post(s) in the last {POST_INTERVAL_DAYS} days (UTC):")
+    for item in recent:
         print(f"  {item.get('timestamp')}  id={item.get('id')}  {item.get('permalink', '')}")
-    return today[0].get("timestamp", "")
+    return recent[0].get("timestamp", "")
 
 
 @preconditions(since='nonempty', access_token='nonempty', ig_user_id='nonempty')
@@ -477,7 +483,7 @@ def posted_since(since, access_token, ig_user_id):
     The plan says the scores have not changed since the post planned for
     `since`. That post may never have gone out (a failed run, an unmerged
     pull request), so Instagram decides: only a post that exists makes today
-    a repeat. Fails CLOSED like already_posted_today().
+    a repeat. Fails CLOSED like already_posted_this_week().
     """
     from datetime import datetime, timezone
     try:
@@ -577,13 +583,13 @@ def main():
 
     force = os.environ.get("IG_FORCE", "").lower() in ("1", "true", "yes")
     if force:
-        print("IG_FORCE set - bypassing the once-per-day and freshness guards")
+        print("IG_FORCE set - bypassing the once-per-week and freshness guards")
     else:
-        posted = already_posted_today(access_token, ig_user_id)
+        posted = already_posted_this_week(access_token, ig_user_id)
         if posted and posted.startswith("UNKNOWN"):
             raise RuntimeError("Could not verify existing Instagram posts; refusing to publish")
         if posted:
-            print(f"Skipping: already posted today ({posted}). Maximum one post per day.")
+            print(f"Skipping: already posted this week ({posted}). Maximum one post every {POST_INTERVAL_DAYS} days.")
             return
         if not snapshot_is_today(models_path):
             print("Skipping: latest snapshot is not from today - not re-posting stale data.")
@@ -593,7 +599,7 @@ def main():
     # the daily scrape). IG_CAROUSEL_URLS / IG_CAPTION still override it for a
     # manual post. Without a plan for today nothing is posted: the legacy
     # single tile is the monotonous grid the rotation replaces, and posting it
-    # would spend the day's one post. IG_LEGACY_TILE=1 allows it explicitly.
+    # would spend the week's one post. IG_LEGACY_TILE=1 allows it explicitly.
     plan = load_plan()
     slides = [u.strip() for u in os.environ.get("IG_CAROUSEL_URLS", "").split(",") if u.strip()]
     use_plan = plan is not None and not slides
