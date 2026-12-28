@@ -82,7 +82,7 @@ a person to follow up:
 
 Publication stops only when the pull request is not the exact commit the run
 pushed (plus Copilot's fix commits) or changes anything but generated data files,
-or when develop moved during the run. Then the step fails, the pull request stays
+when its required checks cannot be read, or when develop moved during the run. Then the step fails, the pull request stays
 open, and the next run carries its data. Before that, the scrape itself stops on
 data that does not validate, and the deploy on data that does not verify or a site
 that does not build; a failing test stops neither. Backfill pull requests and code

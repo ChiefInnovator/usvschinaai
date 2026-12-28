@@ -57,6 +57,8 @@ class FakeGitHub:
             return 0, json.dumps(pull)
         if args[:2] == ['pr', 'checks']:
             bucket = self.options['data_checks' if args[2] == '7' else 'promotion_checks']
+            if bucket == 'unreadable':
+                return 1, ''
             return 0, json.dumps([{'name': 'test', 'bucket': bucket}, {'name': 'verify_build', 'bucket': 'pass'}])
         if args[0] == 'api' and '/files?' in args[1]:
             files = self.options.get('fix_files') if self.asked else None
@@ -200,6 +202,10 @@ class PublishDailyDataTests(unittest.TestCase):
                 code, github, log = self.run_publish(**options)
                 self.assertEqual((code, github.merged), (0, [7, 8]), options)
                 self.assertRegex(log, f'::warning::Publishing #{number} into .* although required checks {reason}')
+        # A check nobody could read is not known to have failed: nothing is bypassed.
+        code, github, log = self.run_publish(data_checks='unreadable')
+        self.assertEqual((code, github.merged), (1, []))
+        self.assertIn('could not be read', log)
 
     def test_review_that_does_not_cover_the_exact_head_is_reported_and_the_data_published(self):
         # A look-alike account does not count as the review; the data still publishes.
@@ -377,7 +383,7 @@ class PublishDailyDataTests(unittest.TestCase):
     def test_pull_request_and_base_are_read_again_just_before_merging(self):
         # Retargeted, closed or pushed to while the checks and review ran.
         for later in (dict(baseRefName='main'), dict(state='CLOSED'), dict(headRefOid='d' * 40)):
-            code, github, log = self.run_publish(stable_views=3, later=later)
+            code, github, log = self.run_publish(stable_views=2, later=later)
             self.assertEqual((code, github.merged), (1, []), later)
             self.assertIn('changed while its checks and review ran', log)
         # develop moved after the first check but before the merge.

@@ -24,8 +24,9 @@ as a warning for a person to follow up:
   bypass the branch rules grant administrators on pull requests.
 - Changes on develop that a person has not promoted. They go live with the data.
 
-Publication stops only when the pull request is not the run's own data, develop
-moved while the run worked, or GitHub refuses a step. The run then leaves the
+Publication stops only when the pull request is not the run's own data, its
+checks cannot be read, develop moved while the run worked, or GitHub refuses a
+step. The run then leaves the
 pull request open and exits 1, the workflow-failure email goes out, and the
 next run carries the data forward.
 """
@@ -114,7 +115,11 @@ def gh(args, check=True, token=None):
 
 @preconditions(repo='nonempty', pr='positive_int', head='nonempty', timeout='nonnegative')
 def wait_for_checks(repo, pr, head, timeout):
-    """Wait for the required checks on this head commit; returns what is wrong with them, or None."""
+    """Wait for the required checks on this head commit; returns what is wrong with them, or None.
+
+    Checks that cannot be read stop the run: the merge may bypass a check that
+    is known to have failed or to be unfinished, never one nobody could see.
+    """
     deadline = time.monotonic() + timeout
     while True:
         _, out = gh(['pr', 'checks', str(pr), '--repo', repo, '--required', '--json', 'name,bucket'], check=False)
@@ -131,6 +136,8 @@ def wait_for_checks(repo, pr, head, timeout):
                 raise NeedsPerson('the pull request head changed while its checks ran')
             return None
         if time.monotonic() >= deadline:
+            if not checks:
+                raise NeedsPerson('the required checks could not be read')
             return 'required checks did not finish in time'
         time.sleep(POLL_SECONDS)
 
@@ -473,7 +480,6 @@ def publish(repo, branch, head, started_from, promoted):
         if open_threads(repo, number):
             warn(f'#{number}, whose data this pull request carries, has an open review thread: '
                  f'https://github.com/{repo}/pull/{number}/files')
-    wait_for_checks(repo, data['number'], head, CHECK_TIMEOUT)
     wait_for_review(repo, data['number'], head, REVIEW_TIMEOUT)
     if open_threads(repo, data['number']):
         data['headRefOid'] = copilot_fix(repo, data['number'], head, FIX_TIMEOUT)

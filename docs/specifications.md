@@ -31,7 +31,9 @@ calculation and applicability. Full rules and adjustment history are in
 [two_pass_scoring.md](two_pass_scoring.md).
 
 - Avg IQ is the weighted sum of the selected percentage scores with a fixed
-  denominator; missing results contribute zero.
+  denominator; missing results contribute zero. A model with no result of its own
+  for a benchmark uses its nearest previous version's (same model family), marked
+  in the UI with the version it came from, until its own is published.
 - Value = Avg IQ / (input price + output price), both prices per million tokens.
 - Unified = 10 × (0.9 × cohort-normalized Avg IQ + 0.1 × cohort-normalized Value).
 - National totals sum Unified for each country's entries within the global Top 10.

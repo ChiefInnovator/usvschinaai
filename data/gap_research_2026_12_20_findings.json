@@ -1,0 +1,35 @@
+[
+  {
+    "model": "GPT-6.3 Astra",
+    "component": "deepswe-1.1",
+    "score": 77.8,
+    "sourceUrl": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+    "publishedAt": "2026-12-16",
+    "sourceType": "third_party_leaderboard",
+    "confidence": "medium",
+    "configuration": "Fireworks Specialized Intelligence Index, DeepSWE v1.1 board, row 'GPT-6.3 Astra' (OpenAI), column 'Score (avg@3)' = 77.8% (structured data 77.8133). Effort and harness not shown for this row.",
+    "notes": "Rendered row and embedded structured data read directly (observationDate 2026-12-16). Separate from the 'GPT-6 Astra' row (70.8%)."
+  },
+  {
+    "model": "Claude Fable 5.2",
+    "component": "agents-last-exam",
+    "score": 46.9,
+    "sourceUrl": "https://snorkel.ai/leaderboard/agents-last-exam/",
+    "publishedAt": "2026-11-17",
+    "sourceType": "official_leaderboard",
+    "confidence": "medium",
+    "configuration": "Row 'Fable 5.2‡', harness Claude Code, effort Max, v1.1 board; pass_rate_pct 46.9 (score_pct 72.8). Footnote: excludes 9 downgraded tasks.",
+    "notes": "Read from the page's embedded JSON and text; added to the board Nov 17, 2026 per the page history note. Pass rate is the headline metric, as for other models."
+  },
+  {
+    "model": "Claude Opus 5.5",
+    "component": "mmmu-pro",
+    "score": 87.7,
+    "sourceUrl": "https://artificialanalysis.ai/models/claude-opus-5-5",
+    "publishedAt": "2026-09-22",
+    "sourceType": "third_party_leaderboard",
+    "confidence": "medium",
+    "configuration": "Artificial Analysis row 'Claude Opus 5.5 (Max, Default Fallback)', effort max, mmmuPro = 0.876878612716763.",
+    "notes": "Independent Artificial Analysis evaluation read from embedded page data; date is the model release date on the page."
+  }
+]

@@ -5,6 +5,10 @@
 - A model goes on a country's list only when both its Avg IQ and its Value can
   be calculated. One without benchmark results or public pricing is never listed
   (`scripts/cohort_selection.py`).
+- A benchmark a model has no result for uses its nearest previous version's
+  result (same model family, `scripts/model_families.py` `predecessors`),
+  marked in the UI with the version it came from. Research keeps looking for
+  the model's own result, which replaces the inherited one.
 
 - Always upgrade dependencies. Keep Python dependencies unpinned so workflows
   install their latest stable releases. The freshness and wheel checks run in
@@ -27,7 +31,8 @@
   it, a required check that fails or does not finish, and code on develop that
   is not on main yet, which goes live with the data. It stops only when its
   pull request is not the exact commit the run pushed or changes anything but
-  generated data, or when develop moved during the run. A page counts as
+  generated data, when its checks cannot be read, or when develop moved during
+  the run. A page counts as
   generated data only when the scrape's month and year stamps are all that
   changed in it.
   When the automatic review leaves a thread open, the run asks Copilot once to

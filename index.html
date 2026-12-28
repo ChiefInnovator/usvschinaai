@@ -133,6 +133,13 @@
             transform: scale(1.15);
         }
 
+        /* A result carried over from the model's previous version because the
+           model has none of its own yet. Shown in amber with the source version. */
+        .inherited-score {
+            color: #fbbf24;
+            font-style: italic;
+        }
+
         .cost-badge {
             background: rgba(34, 197, 94, 0.1);
             border: 1px solid rgba(34, 197, 94, 0.3);
@@ -439,7 +446,7 @@
                     <p class="mb-4 text-xs text-slate-400 italic">AvgIQ and Value are normalized within the cohort so every run is self-balancing.</p>
 
                     <h4 class="text-white font-bold mb-2 text-lg">Avg IQ (seventeen benchmarks)</h4>
-                    <p class="mb-2">Avg IQ combines the seventeen selected benchmark scores using fixed allocations. The denominator always includes all seventeen; missing results contribute zero.</p>
+                    <p class="mb-2">Avg IQ combines the seventeen selected benchmark scores using fixed allocations. The denominator always includes all seventeen; missing results contribute zero. A model with no result of its own for a benchmark uses its nearest previous version’s result, shown in amber with the version it came from.</p>
                     <p class="mb-2 text-xs text-slate-400">For each benchmark, we use the highest verified score for the exact model across all effort levels. The benchmark version, subset and evaluation protocol must match; results involving fallback to another model are excluded.</p>
                     <p class="text-xs text-slate-400">Participation does not change benchmark eligibility or scoring. Models have no minimum benchmark-count requirement. Coverage describes available evidence; it does not determine whether a model can rank.</p>
                 </div>
@@ -665,6 +672,14 @@
                     }
                     // Report stored evidence without inferring authorship or confidence.
                     const prov = model.provenanceMap && model.provenanceMap[name];
+                    if (prov && prov.inheritedFrom) {
+                        const tooltip = `No ${model.name} result yet; ${prov.inheritedFrom}'s result is used · source: ${prov.url || '(no url)'}`;
+                        const label = `from ${esc(prov.inheritedFrom)}`;
+                        const mark = prov.url
+                            ? `<a href="${esc(prov.url)}" target="_blank" rel="noopener" class="ai-provenance-mark" title="${esc(tooltip)}" aria-label="${esc(tooltip)}">${label}</a>`
+                            : `<span class="ai-provenance-mark" title="${esc(tooltip)}" aria-label="${esc(tooltip)}">${label}</span>`;
+                        return `<td class="p-3 text-center inherited-score font-semibold">${formatNumber(score)}<br>${mark}</td>`;
+                    }
                     if (prov) {
                         const tooltip = `Evidence · available ${prov.availableFrom || 'not reported'} · source: ${prov.url || '(no url)'}`;
                         const linkHtml = prov.url
@@ -1169,7 +1184,7 @@
                 const row=Object.values(snapshot.teams).flat().find(r=>r.modelId===details.dataset.modelId);
                 if (!row) throw new Error('Evidence is unavailable for this model.');
                 const safeLink=url=>/^https?:\/\//i.test(url || '') ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">Source</a>` : 'Source not reported';
-                content.innerHTML=`<p>Snapshot: ${esc(snapshot.timestamp)}. Input: ${esc(row['Input$/M'] ?? row['Input $/M'] ?? 'Not reported')}; output: ${esc(row['Output$/M'] ?? row['Output $/M'] ?? 'Not reported')} per million tokens. Coverage: ${esc(row.coverage)}. Missing results contribute zero; weights are editor-selected. <a href="about.html">Methodology and weight history</a>.</p><table><thead><tr><th>Benchmark</th><th>Result</th><th>Evidence / configuration / available date</th></tr></thead><tbody>`+siteSummary.benchmarks.map(b=>{const evidence=row._provenance?.[b.column];return `<tr><th>${esc(b.name)}</th><td>${esc(row[b.column] === '—' || row[b.column] == null ? 'Not reported' : row[b.column])}</td><td>${evidence ? `${safeLink(evidence.url)} · ${esc(typeof evidence.configuration === 'object' ? JSON.stringify(evidence.configuration) : evidence.configuration || 'Configuration not reported')} · available ${esc(evidence.availableFrom)}` : 'Not reported'}</td></tr>`;}).join('')+'</tbody></table>';
+                content.innerHTML=`<p>Snapshot: ${esc(snapshot.timestamp)}. Input: ${esc(row['Input$/M'] ?? row['Input $/M'] ?? 'Not reported')}; output: ${esc(row['Output$/M'] ?? row['Output $/M'] ?? 'Not reported')} per million tokens. Coverage: ${esc(row.coverage)}. Missing results contribute zero; weights are editor-selected. <a href="about.html">Methodology and weight history</a>.</p><table><thead><tr><th>Benchmark</th><th>Result</th><th>Evidence / configuration / available date</th></tr></thead><tbody>`+siteSummary.benchmarks.map(b=>{const evidence=row._provenance?.[b.column];return `<tr><th>${esc(b.name)}</th><td>${esc(row[b.column] === '—' || row[b.column] == null ? 'Not reported' : row[b.column])}${evidence?.inheritedFrom ? ` <span class="inherited-score">(from ${esc(evidence.inheritedFrom)})</span>` : ''}</td><td>${evidence ? `${safeLink(evidence.url)} · ${esc(typeof evidence.configuration === 'object' ? JSON.stringify(evidence.configuration) : evidence.configuration || 'Configuration not reported')} · available ${esc(evidence.availableFrom)}` : 'Not reported'}</td></tr>`;}).join('')+'</tbody></table>';
                 details.dataset.loaded='true';
             } catch(error) {content.textContent=error.message+' ';const retry=document.createElement('button');retry.textContent='Retry evidence';retry.onclick=()=>loadEvidence(details);content.append(retry);}
         }

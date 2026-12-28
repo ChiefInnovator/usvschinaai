@@ -130,3 +130,21 @@ def superseded_models(names: List[str]) -> Dict[int, str]:
         if newest_v > versions[i]:
             superseded[i] = names[newest_j]
     return superseded
+
+
+@preconditions(name='text', names='sequence')
+def predecessors(name: str, names: List[str]) -> List[str]:
+    """Earlier versions of `name` among `names`, newest first.
+
+    Only the exact family (brand + tier words) counts, as in rule 1 above: a
+    variant never inherits from a sibling tier. An unversioned name is the
+    family's original release, so it comes last. Used to fall back to a
+    previous version's benchmark result when a model has none of its own.
+    """
+    key, version = model_family_key(name), model_version_key(name)
+    if version is None:
+        return []
+    older = [(other_version or (), other) for other in dict.fromkeys(names)
+             if other != name and model_family_key(other) == key
+             and ((other_version := model_version_key(other)) is None or other_version < version)]
+    return [other for _, other in sorted(older, reverse=True)]
