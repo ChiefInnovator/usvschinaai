@@ -46,6 +46,9 @@ class SourceCopyTests(unittest.TestCase):
         def goto(self, url, timeout=None):
             self.url = url
 
+        def query_selector_all(self, selector):
+            return []
+
         def wait_for_load_state(self, state):
             pass
 
