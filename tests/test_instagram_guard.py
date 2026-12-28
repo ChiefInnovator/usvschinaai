@@ -3,8 +3,8 @@
 
 The workflow fires on every successful deploy, and a deploy follows every
 push to main. On 2026-09-03 the same board was posted several times in a
-few hours. The guard asks Instagram for its latest media and skips if it was
-posted in the last seven days; it also refuses to post a snapshot that is not from today.
+few hours. The guard asks Instagram for this site's posts and skips if one was
+made in the last seven days (other projects share the account and never count); it also refuses to post a snapshot that is not from today.
 """
 import json
 import sys
@@ -37,8 +37,42 @@ class FakeResp:
 @unittest.skipIf(pti is None, "requests not installed")
 class AlreadyPostedThisWeekTests(unittest.TestCase):
     def _with(self, payload, status=200):
+        """Serve `payload`; a post is this site's unless it brings its own caption."""
+        for post in payload.get("data", []):
+            post.setdefault("caption", "Board update\n\n#AI #USvsChina")
         self.addCleanup(setattr, pti.requests, "get", pti.requests.get)
         pti.requests.get = lambda *a, **k: FakeResp(payload, status)
+
+    def test_other_projects_posts_never_count(self):
+        reels = [{"id": "3", "timestamp": "2026-09-04T05:05:06+0000", "caption": "Another product #AI"},
+                 {"id": "2", "timestamp": "2026-09-03T05:05:06+0000", "caption": None},
+                 {"id": "1", "timestamp": "2026-09-02T05:05:06+0000", "caption": ""}]
+        self._with({"data": reels})
+        self.assertIsNone(pti.already_posted_this_week("t", "u", now=NOW))
+        self.assertIsNone(pti.posted_since("2026-09-01", "t", "u"))
+        self._with({"data": reels + [{"id": "0", "timestamp": "2026-09-01T03:47:29+0000"}]})
+        self.assertEqual(pti.already_posted_this_week("t", "u", now=NOW), "2026-09-01T03:47:29+0000")
+        self.assertEqual(pti.posted_since("2026-09-01", "t", "u"), "2026-09-01T03:47:29+0000")
+
+    def test_own_post_behind_a_page_of_other_posts_still_blocks(self):
+        pages = [{"data": [{"id": str(i), "timestamp": "2026-09-04T05:05:06+0000", "caption": "Other"}
+                           for i in range(100)],
+                  "paging": {"next": "ignored", "cursors": {"after": "cursor"}}},
+                 {"data": [{"id": "ours", "timestamp": "2026-09-01T03:47:29+0000", "caption": "#USvsChina"}]}]
+        self.addCleanup(setattr, pti.requests, "get", pti.requests.get)
+        pti.requests.get = lambda *a, **k: FakeResp(pages.pop(0))
+        self.assertEqual(pti.already_posted_this_week("t", "u", now=NOW), "2026-09-01T03:47:29+0000")
+
+    def test_unreadable_time_on_an_own_post_fails_closed(self):
+        self._with({"data": [{"id": "1", "timestamp": None}]})
+        self.assertTrue(pti.already_posted_this_week("t", "u", now=NOW).startswith("UNKNOWN"))
+
+    def test_every_published_caption_identifies_the_post(self):
+        self.assertEqual(pti.with_marker("Hook\n\n#AI #USvsChina"), "Hook\n\n#AI #USvsChina")
+        self.assertEqual(pti.with_marker("Hook\n\n#AI"), "Hook\n\n#AI\n\n#USvsChina")
+        # The site link is dropped before publishing, so it cannot be the marker.
+        published = pti.without_site_link(pti.with_marker("Hook\nhttps://usvschina.ai"))
+        self.assertTrue(pti.OWN_POST.search(published))
 
     def test_post_earlier_today_blocks(self):
         self._with({"data": [{"id": "1", "timestamp": "2026-09-04T03:35:00+0000"}]})
@@ -342,6 +376,7 @@ class PlanTests(unittest.TestCase):
                                {"IG_CAROUSEL_URLS": "https://x/1.png,https://x/2.png", "IG_CAPTION": "Manual"},
                                posted_since="2026-09-03T10:07:00+0000")
         self.assertEqual(calls[0][1], ["https://x/1.png", "https://x/2.png"])
+        self.assertIn("#USvsChina", calls[0][2])
         self.assertEqual(self.asked, [])
 
     def test_no_plan_posts_nothing(self):

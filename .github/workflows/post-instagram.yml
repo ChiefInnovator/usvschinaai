@@ -53,8 +53,9 @@ jobs:
           FB_APP_ID: ${{ secrets.FB_APP_ID }}
           FB_APP_SECRET: ${{ secrets.FB_APP_SECRET }}
           IG_COMMENTS_ONLY: ${{ inputs.comments_only && '1' || '' }}
-          # The script asks Instagram for its latest post and skips if that was
-          # less than seven days ago. Only a manual dispatch with force=true bypasses it. It posts
+          # The script asks Instagram for this site's latest post and skips if that was
+          # less than seven days ago; other projects' posts on the account do not
+          # count. Only a manual dispatch with force=true bypasses it. It posts
           # the carousel in social/plan.json (written by the daily scrape) and
           # skips when there is no plan for today.
           IG_FORCE: ${{ github.event.inputs.force == 'true' && '1' || '' }}
