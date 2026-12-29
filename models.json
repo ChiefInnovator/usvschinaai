@@ -64,6 +64,314 @@
   ],
   "history": [
     {
+      "timestamp": "2026-12-29T03:43:13+00:00",
+      "teams": {
+        "US": [
+          {
+            "modelId": "1880a0ee12458f6f57e9",
+            "profileId": "b0fbbda9dfdb63655314",
+            "avgIq": 87.2,
+            "value": 1.82,
+            "unified": 899.97,
+            "coverage": "15/17",
+            "provisional": false
+          },
+          {
+            "modelId": "91d8816ced2f09935b8e",
+            "profileId": "84660872cc59ea3c225a",
+            "avgIq": 85.41,
+            "value": 3.56,
+            "unified": 863.8,
+            "coverage": "17/17",
+            "provisional": false
+          },
+          {
+            "modelId": "ff1584f84876432cb89d",
+            "profileId": "d4bf2823bf3510139e0b",
+            "avgIq": 84.78,
+            "value": 7.06,
+            "unified": 853.28,
+            "coverage": "17/17",
+            "provisional": false
+          },
+          {
+            "modelId": "2c77b7d8336cd4c8a3b9",
+            "profileId": "75e9eafa2a2303d88d9e",
+            "avgIq": 84.99,
+            "value": 1.77,
+            "unified": 853.47,
+            "coverage": "10/17",
+            "provisional": false
+          },
+          {
+            "modelId": "1f72365f9929b6bd13da",
+            "profileId": "3ab0eec19a98e894ed1f",
+            "avgIq": 84.54,
+            "value": 7.05,
+            "unified": 848.41,
+            "coverage": "16/17",
+            "provisional": false
+          },
+          {
+            "modelId": "7e5f2d334ea2c6151381",
+            "profileId": "92638bdd8eb72d0507c5",
+            "avgIq": 81.2,
+            "value": 13.53,
+            "unified": 783.28,
+            "coverage": "16/17",
+            "provisional": false
+          },
+          {
+            "modelId": "a276059f28b67f49e058",
+            "profileId": "de5fecba2c9b620dab60",
+            "avgIq": 80.61,
+            "value": 3.36,
+            "unified": 762.68,
+            "coverage": "9/17",
+            "provisional": false
+          },
+          {
+            "modelId": "e43da5e7a8e3d9626107",
+            "profileId": "6ec80dda38352f10e4b6",
+            "avgIq": 76.69,
+            "value": 17.04,
+            "unified": 691.16,
+            "coverage": "16/17",
+            "provisional": false
+          },
+          {
+            "modelId": "822c760d6aa27b46cc0b",
+            "profileId": "c462fc8255ec2f189c92",
+            "avgIq": 70.98,
+            "value": 118.3,
+            "unified": 653.48,
+            "coverage": "13/17",
+            "provisional": false
+          },
+          {
+            "modelId": "2695f11d72021d3a19e7",
+            "profileId": "81d4d002ef1b856bb3b1",
+            "avgIq": 75.68,
+            "value": 3.15,
+            "unified": 658.66,
+            "coverage": "7/17",
+            "provisional": false
+          }
+        ],
+        "CN": [
+          {
+            "modelId": "9c77519b9fb801736826",
+            "profileId": "6e32ab62bb2ab695fde0",
+            "avgIq": 76.04,
+            "value": 50.7,
+            "unified": 705.04,
+            "coverage": "16/17",
+            "provisional": false
+          },
+          {
+            "modelId": "27c9865821933f9dafd1",
+            "profileId": "80061717f993fe657063",
+            "avgIq": 71.39,
+            "value": 109.82,
+            "unified": 655.17,
+            "coverage": "17/17",
+            "provisional": false
+          },
+          {
+            "modelId": "d33cd77526f9f2073554",
+            "profileId": "678cdfc0653f6056e075",
+            "avgIq": 74.3,
+            "value": 4.34,
+            "unified": 630.49,
+            "coverage": "17/17",
+            "provisional": false
+          },
+          {
+            "modelId": "7cc8168d3be894837e46",
+            "profileId": "a61a1b6a35d84a21c6ba",
+            "avgIq": 70.59,
+            "value": 18.1,
+            "unified": 563.62,
+            "coverage": "14/17",
+            "provisional": false
+          },
+          {
+            "modelId": "9bb84a83e9804052c09c",
+            "profileId": "27857226a6ff40654c64",
+            "avgIq": 66.99,
+            "value": 11.55,
+            "unified": 482.56,
+            "coverage": "15/17",
+            "provisional": false
+          },
+          {
+            "modelId": "e9b6998ab575f10a29d1",
+            "profileId": "2243d581d66d0a139c0c",
+            "avgIq": 64.93,
+            "value": 10.82,
+            "unified": 438.56,
+            "coverage": "13/17",
+            "provisional": false
+          },
+          {
+            "modelId": "50a8654725b7b634f05d",
+            "profileId": "4d8f309cfd395030da5a",
+            "avgIq": 52.31,
+            "value": 124.54,
+            "unified": 265.62,
+            "coverage": "13/17",
+            "provisional": false
+          },
+          {
+            "modelId": "088f3a563d79d06df736",
+            "profileId": "1a73d20d9bbed839c9ed",
+            "avgIq": 57.85,
+            "value": 14.83,
+            "unified": 292.99,
+            "coverage": "12/17",
+            "provisional": false
+          },
+          {
+            "modelId": "175a962cb4b24bfdbde0",
+            "profileId": "174b8a6ef33c99241f47",
+            "avgIq": 51.25,
+            "value": 15.07,
+            "unified": 154.16,
+            "coverage": "14/17",
+            "provisional": false
+          },
+          {
+            "modelId": "ea0a7dfc3c30203d824c",
+            "profileId": "577b5d5126b8f194c27b",
+            "avgIq": 44.44,
+            "value": 105.8,
+            "unified": 84.73,
+            "coverage": "12/17",
+            "provisional": false
+          }
+        ]
+      },
+      "scoring": {
+        "version": 4,
+        "avgIqWeights": {
+          "Toolathlon": 0.003889514915125296,
+          "Agents'LastExam": 0.013999999999999999,
+          "DeepSWE": 0.0016669349636251266,
+          "DeepSWE1.1": 0.1365464714295311,
+          "LiveCodeBenchv6": 0.008939466115103815,
+          "Terminal-Bench4.0": 0.02,
+          "BrowseComp": 0.02,
+          "MMMU-Pro": 0.018000000000000002,
+          "CharXiv-R": 0.0019447574575626502,
+          "ARC-AGI-2": 0.1630355729928029,
+          "OfficeQAPro": 0.001,
+          "IFBench": 0.00222257995150017,
+          "GPQADiamond": 0.3282950111865068,
+          "FrontierMathTiers1–3v2": 0.16195809437265374,
+          "MMLU-Pro": 0.009127133196960582,
+          "Humanity’sLastExam": 0.10687446341862787,
+          "SWE-benchVerified": 0.0025
+        },
+        "qualified": [
+          "ARC-AGI-2",
+          "Agents'LastExam",
+          "BrowseComp",
+          "CharXiv-R",
+          "DeepSWE",
+          "DeepSWE1.1",
+          "FrontierMathTiers1–3v2",
+          "GPQADiamond",
+          "Humanity’sLastExam",
+          "IFBench",
+          "LiveCodeBenchv6",
+          "MMLU-Pro",
+          "MMMU-Pro",
+          "OfficeQAPro",
+          "SWE-benchVerified",
+          "Terminal-Bench4.0",
+          "Toolathlon"
+        ],
+        "qualifiedMinReports": 0,
+        "bounds": {
+          "minAvgIq": 44.44,
+          "maxAvgIq": 87.2,
+          "minValue": 1.77,
+          "maxValue": 124.54
+        },
+        "benchmarkRanges": {
+          "ARC-AGI-2": [
+            0.0,
+            100.0
+          ],
+          "Agents'LastExam": [
+            0.0,
+            100.0
+          ],
+          "BrowseComp": [
+            0.0,
+            100.0
+          ],
+          "CharXiv-R": [
+            0.0,
+            100.0
+          ],
+          "DeepSWE": [
+            0.0,
+            100.0
+          ],
+          "DeepSWE1.1": [
+            0.0,
+            100.0
+          ],
+          "FrontierMathTiers1–3v2": [
+            0.0,
+            100.0
+          ],
+          "GPQADiamond": [
+            0.0,
+            100.0
+          ],
+          "Humanity’sLastExam": [
+            0.0,
+            100.0
+          ],
+          "IFBench": [
+            0.0,
+            100.0
+          ],
+          "LiveCodeBenchv6": [
+            0.0,
+            100.0
+          ],
+          "MMLU-Pro": [
+            0.0,
+            100.0
+          ],
+          "MMMU-Pro": [
+            0.0,
+            100.0
+          ],
+          "OfficeQAPro": [
+            0.0,
+            100.0
+          ],
+          "SWE-benchVerified": [
+            0.0,
+            100.0
+          ],
+          "Terminal-Bench4.0": [
+            0.0,
+            100.0
+          ],
+          "Toolathlon": [
+            0.0,
+            100.0
+          ]
+        },
+        "revision": "c4381deae2c347a2e50d8d48ea632612965a6b81a9d220b1519433999383e5d5"
+      }
+    },
+    {
       "timestamp": "2026-12-28T04:36:42+00:00",
       "teams": {
         "US": [
