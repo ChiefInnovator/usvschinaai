@@ -1,6 +1,24 @@
 {
-  "lastUpdated": "2026-12-28T04:38:02.250699+00:00",
+  "lastUpdated": "2026-12-29T03:45:16.062271+00:00",
   "items": [
+    {
+      "id": "8ffa58445c1e428d",
+      "headline": "China Vows to Retaliate Against US Measures to Restrict Tech Exports",
+      "url": "https://www.financialcontent.com/article/nnwire-2026-12-28-china-vows-to-retaliate-against-us-measures-to-restrict-tech-exports",
+      "source": "Financialcontent",
+      "country": "Both",
+      "publishedAt": "2026-12-28 15:05:00",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "98aec6a4e84ea73e",
+      "headline": "Huawei’s patent suggests a sanctions-swerving path to 1.4nm-class chip interconnects without EUV — even dry DUV...",
+      "url": "https://www.tomshardware.com/tech-industry/semiconductors/huaweis-patent-suggests-a-sanctions-swerving-path-to-1-4nm-class-chip-interconnects-without-euv-even-dry-duv-scanners-could-theoretically-do-the-job-though-overlay-limits-and-yields-loom-large",
+      "source": "Whatfinger News",
+      "country": "Both",
+      "publishedAt": "2026-12-28 14:30:00",
+      "relevanceScore": 0.23
+    },
     {
       "id": "475f7a4e7e12b4ba",
       "headline": "Chinese MiniMax AI model designed a 55nm AI accelerator with China-made chip software — claims up to 7.86 times the...",
@@ -162,24 +180,6 @@
       "country": "US",
       "publishedAt": "2026-12-20 02:25:07",
       "relevanceScore": 0.3
-    },
-    {
-      "id": "243126288c1e76a1",
-      "headline": "Articles On: Huawei’s HarmonyOS, DeepSeek, AI Investment Risks, U.S.-China AI Dialogue, OpenAI, AI Model...",
-      "url": "https://cms.hoover.org/research/articles-huaweis-harmonyos-deepseek-ai-investment-risks-us-china-ai-dialogue-openai-ai",
-      "source": "Hoover Institution",
-      "country": "Both",
-      "publishedAt": "2026-12-20 00:00:00",
-      "relevanceScore": 1.0
-    },
-    {
-      "id": "05fba153d8a03741",
-      "headline": "Anthropic expands safeguards to block AI research on pretraining in next Claude Opus model",
-      "url": "https://completeaitraining.com/news/anthropic-expands-safeguards-to-block-ai-research-on/",
-      "source": "Complete Ai Training",
-      "country": "Both",
-      "publishedAt": "2026-12-19 22:40:20",
-      "relevanceScore": 0.6
     }
   ]
 }

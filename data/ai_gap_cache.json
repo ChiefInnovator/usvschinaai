@@ -1901,6 +1901,16 @@
       "score": "85.8%",
       "source_type": "official_leaderboard",
       "source_url": "https://arcprize.org/results/openai-gpt-6-2-sol"
+    },
+    "MMMU-Pro": {
+      "benchmark": "MMMU-Pro",
+      "cached_at": "2026-12-29T03:37:55.541061+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "GPT 6.2 Sol column; maximum reasoning effort. The image does not specify the MMMU-Pro subset or an individual result publication date.",
+      "score": "87.6%",
+      "source_type": "vendor_blog",
+      "source_url": "https://kimi-img.kimi.ai/pub/slides/kimi-fs/managed-assets/83d3cb46-f214-4f02-9a2a-1e798fa53f31.webp"
     }
   },
   "GPT-6.3 Astra": {
@@ -2557,6 +2567,38 @@
       "source_url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hy4-preview/main/assets/benchmark-appendix.jpg"
     }
   },
+  "Hy4.1 flash": {
+    "DeepSWE 1.1": {
+      "benchmark": "DeepSWE 1.1",
+      "cached_at": "2026-12-29T03:37:55.541061+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Base (BF16) row: original released model, high effort, mini-SWE-agent, one run over 113 tasks; publication date unknown.",
+      "score": "63.7%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF"
+    },
+    "GPQA Diamond": {
+      "benchmark": "GPQA Diamond",
+      "cached_at": "2026-12-29T03:37:55.541061+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Base (BF16) row: original released model, high effort, averaged over three runs; publication date unknown.",
+      "score": "92.8%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF"
+    },
+    "LiveCodeBench v6": {
+      "benchmark": "LiveCodeBench v6",
+      "cached_at": "2026-12-29T03:37:55.541061+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "Base (BF16) row: original released model, high effort, averaged over three runs; publication date unknown.",
+      "score": "83.1%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF"
+    }
+  },
   "IBM Granite 4.2 30B": {
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
@@ -3181,6 +3223,26 @@
       "score": "67.9%",
       "source_type": "paper",
       "source_url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL/blob/main/MiMo_V2_6_technical_report.pdf"
+    },
+    "GPQA Diamond": {
+      "benchmark": "GPQA Diamond",
+      "cached_at": "2026-12-29T03:37:55.541061+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "MXFP4/FP8 baseline row: original MiMo-V2.6-Flash-RL; temperature 1.0, top-p 0.95, 131,072-token cap; effort and result publication date unspecified.",
+      "score": "83.6%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4/blob/a8e51405a16b441ff0a08ef272ec6256d6ac822a/README.md"
+    },
+    "IFBench": {
+      "benchmark": "IFBench",
+      "cached_at": "2026-12-29T03:37:55.541061+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "MXFP4/FP8 baseline row: original MiMo-V2.6-Flash-RL; temperature 1.0, top-p 0.95, 65,536-token cap; effort and result publication date unspecified.",
+      "score": "54.1%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4/blob/a8e51405a16b441ff0a08ef272ec6256d6ac822a/README.md"
     }
   },
   "MiMo-V2.6-Pro": {
