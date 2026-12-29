@@ -70901,14 +70901,14 @@
           "created": "2026-09-02",
           "Input$/M": "0.75",
           "Output$/M": "3.75",
-          "Country": "🇺🇸",
+          "License": "Closed",
+          "Multimodal": "Yes",
           "Latency": "8252 ms",
           "Model": "Gemini 3.8 Flash",
-          "KnowledgeCutoff": "Mar. 2026",
-          "License": "Closed",
+          "Country": "🇺🇸",
           "Context": "1.0M",
           "Speed": "141c/s",
-          "Multimodal": "Yes"
+          "KnowledgeCutoff": "Mar. 2026"
         }
       },
       "benchmarks": {
@@ -106112,6 +106112,36 @@
             "modelAvailableFrom": "2026-11-11",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
           }
+        },
+        "ifbench": {
+          "571a42cd40a480b7": {
+            "benchmark": "IFBench",
+            "score": 54.1,
+            "unit": "percent",
+            "source": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4/blob/a8e51405a16b441ff0a08ef272ec6256d6ac822a/README.md",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "MXFP4/FP8 baseline row: original MiMo-V2.6-Flash-RL; temperature 1.0, top-p 0.95, 65,536-token cap; effort and result publication date unspecified.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-28"
+          }
+        },
+        "gpqa-diamond": {
+          "b8f057e24b04c67d": {
+            "benchmark": "GPQA Diamond",
+            "score": 83.6,
+            "unit": "percent",
+            "source": "https://huggingface.co/nvidia/MiMo-V2.6-Flash-RL-NVFP4/blob/a8e51405a16b441ff0a08ef272ec6256d6ac822a/README.md",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "MXFP4/FP8 baseline row: original MiMo-V2.6-Flash-RL; temperature 1.0, top-p 0.95, 131,072-token cap; effort and result publication date unspecified.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-28"
+          }
         }
       },
       "predecessors": [
@@ -107049,11 +107079,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Country": "🇺🇸",
+          "Multimodal": "Yes",
           "Model": "GPT-6 Luna",
-          "KnowledgeCutoff": "May 2026",
+          "Country": "🇺🇸",
           "Context": "1.1M",
-          "Multimodal": "Yes"
+          "KnowledgeCutoff": "May 2026"
         }
       },
       "benchmarks": {
@@ -126522,11 +126552,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Country": "🇨🇳",
+          "Multimodal": "Yes",
           "Model": "Qwen4-35B-A3B",
-          "Context": "983k",
           "Parameters(B)": "35",
-          "Multimodal": "Yes"
+          "Country": "🇨🇳",
+          "Context": "983k"
         }
       },
       "benchmarks": {
@@ -127059,6 +127089,25 @@
           "KnowledgeCutoff": "May 2026",
           "Multimodal": "Yes",
           "Input$/M": "8"
+        },
+        "75e9eafa2a2303d88d9e": {
+          "model": "GPT-6.3 Astra",
+          "organization": "OpenAI",
+          "link": "https://llm-stats.com/models/gpt-6.3-astra",
+          "origin": "US",
+          "description": "GPT-6.3 Astra by OpenAI — released Dec 11, 2026; $8.00/M input, $0.400/M cached input, $40.00/M output; 1.1M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-12-11",
+          "Model": "GPT-6.3 Astra",
+          "Country": "🇺🇸",
+          "Context": "1.1M",
+          "Output$/M": "40",
+          "Speed": "3c/s",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "1691 ms",
+          "KnowledgeCutoff": "May 2026",
+          "Multimodal": "Yes",
+          "Input$/M": "8"
         }
       },
       "benchmarks": {
@@ -127318,6 +127367,20 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-12-26"
+          },
+          "d46d925714109cd7": {
+            "benchmark": "ARC-AGI-2",
+            "score": 80.8,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Epoch AI evaluation of deepseek-v4.1-flash-1214_max; Epoch publishes no evaluation date for this table",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-28",
+            "notes": "Epoch AI benchmark dump, arc_agi_2_external.csv, row deepseek-v4.1-flash-1214_max."
           }
         },
         "deepswe-1.1": {
@@ -127782,6 +127845,127 @@
         "4bbd2c871f3e10bc5788",
         "c38950ae51a43a589b66"
       ]
+    },
+    "042f4116a440fa528a82": {
+      "name": "Nemotron Labs Dory 2.0 (4B)",
+      "profiles": {},
+      "benchmarks": {
+        "livecodebench-v6": {
+          "7de4ed27a6c1490d": {
+            "benchmark": "LiveCodeBench v6",
+            "score": 77.4,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/nemotron-labs-dory-2.0-4b",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        },
+        "ifbench": {
+          "1e10d3d3f902341d": {
+            "benchmark": "IFBench",
+            "score": 76.0,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/nemotron-labs-dory-2.0-4b",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        },
+        "gpqa-diamond": {
+          "cefbbfb021d0e4ec": {
+            "benchmark": "GPQA Diamond",
+            "score": 75.6,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/nemotron-labs-dory-2.0-4b",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        },
+        "humanitys-last-exam": {
+          "5be4a610a4342dcd": {
+            "benchmark": "Humanity’s Last Exam",
+            "score": 15.8,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/nemotron-labs-dory-2.0-4b",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        },
+        "swe-bench-verified": {
+          "6083c210255cff8b": {
+            "benchmark": "SWE-bench Verified",
+            "score": 65.5,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/nemotron-labs-dory-2.0-4b",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        }
+      },
+      "predecessors": [
+        "41872d05ddbf74769327"
+      ]
+    },
+    "cfc716a1bd88a5fac153": {
+      "name": "Kimi K3.2 Flash",
+      "profiles": {},
+      "benchmarks": {
+        "mmmu-pro": {
+          "83923ca227285502": {
+            "benchmark": "MMMU-Pro",
+            "score": 83.9,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/kimi-k3.2-flash",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        },
+        "gpqa-diamond": {
+          "6ad182978722057a": {
+            "benchmark": "GPQA Diamond",
+            "score": 93.2,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/kimi-k3.2-flash",
+            "availableFrom": "2026-12-29",
+            "retrievedAt": "2026-12-29",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-29"
+          }
+        }
+      },
+      "predecessors": []
     }
   },
   "components": [
