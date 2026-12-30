@@ -1,18 +1,19 @@
 {
-  "format": "head_to_head",
-  "palette": "newsprint",
+  "format": "price_vs_power",
+  "palette": "midnight",
   "weight": 1,
-  "date": "2026-12-29",
-  "timestamp": "2026-12-29T03:43:13+00:00",
+  "date": "2026-12-30",
+  "timestamp": "2026-12-30T03:36:00+00:00",
   "slides": [
-    "2026-12-29-1-head_to_head-newsprint.png",
-    "2026-12-29-2-leaderboard-newsprint.png"
+    "2026-12-30-1-price_vs_power-midnight.png",
+    "2026-12-30-2-leaderboard-midnight.png"
   ],
   "urls": [
-    "https://usvschina.ai/social/2026-12-29-1-head_to_head-newsprint.png",
-    "https://usvschina.ai/social/2026-12-29-2-leaderboard-newsprint.png"
+    "https://usvschina.ai/social/2026-12-30-1-price_vs_power-midnight.png",
+    "https://usvschina.ai/social/2026-12-30-2-leaderboard-midnight.png"
   ],
-  "caption": "Claude Fable 5.2 vs DeepSeek-V4.1-Flash-1214\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 7215 vs Team China 705\n• 9 US and 1 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
+  "caption": "Team USA leads by 6510\n\n• #1 overall: Claude Fable 5.2 at 900 Unified\n• Team USA 7215 vs Team China 705\n• 9 US and 1 Chinese models in the top 10\n\nWhich lab would you bet on for the rest of 2026?\n\n#AI #ArtificialIntelligence #USvsChina #LLM #AIRace #TechNews",
   "caption_source": "deterministic",
-  "generated_at": "2026-12-29T03:43:13+00:00"
+  "generated_at": "2026-12-30T03:36:00+00:00",
+  "unchanged_since": "2026-12-29"
 }

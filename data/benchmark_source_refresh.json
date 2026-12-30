@@ -1,9 +1,9 @@
 {
-  "retrievedAt": "2026-12-29",
+  "retrievedAt": "2026-12-30",
   "modelsChecked": 336,
   "sourcesChecked": 346,
-  "findings": 1562,
-  "accepted": 8,
+  "findings": 1580,
+  "accepted": 1,
   "failures": [],
   "skippedConfigurations": [],
   "rejected": [],
@@ -384,31 +384,31 @@
       "status": "ok",
       "findings": 68,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "artificial-analysis": {
       "status": "ok",
       "findings": 23,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "charxiv": {
       "status": "ok",
       "findings": 2,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "epoch": {
       "status": "ok",
-      "findings": 227,
+      "findings": 228,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "llm-stats": {
       "status": "ok",
-      "findings": 949,
+      "findings": 966,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29",
+      "lastOk": "2026-12-30",
       "pages": 336,
       "failedPages": 0
     },
@@ -416,37 +416,37 @@
       "status": "ok",
       "findings": 41,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "vals:gpqa": {
       "status": "ok",
       "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "vals:lcb": {
       "status": "ok",
       "findings": 50,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "vals:mmlu_pro": {
       "status": "ok",
       "findings": 48,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "vals:swebench": {
       "status": "ok",
       "findings": 45,
       "since": "2026-11-10",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     },
     "vals:terminal-bench-4": {
       "status": "ok",
       "findings": 61,
       "since": "2026-11-11",
-      "lastOk": "2026-12-29"
+      "lastOk": "2026-12-30"
     }
   }
 }
