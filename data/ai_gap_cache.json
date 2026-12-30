@@ -1902,6 +1902,16 @@
       "source_type": "official_leaderboard",
       "source_url": "https://arcprize.org/results/openai-gpt-6-2-sol"
     },
+    "DeepSWE 1.1": {
+      "benchmark": "DeepSWE 1.1",
+      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "GPT-6.2 Sol row, Official verifier; 113 tasks, high effort, codex-native harness. Individual result publication date unknown.",
+      "score": "69.4%",
+      "source_type": "vendor_blog",
+      "source_url": "https://fidian.ai/collina/"
+    },
     "MMMU-Pro": {
       "benchmark": "MMMU-Pro",
       "cached_at": "2026-12-29T03:37:55.541061+00:00",
@@ -2570,30 +2580,30 @@
   "Hy4.1 flash": {
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-29T03:37:55.541061+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "confidence": "high",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row: original released model, high effort, mini-SWE-agent, one run over 113 tasks; publication date unknown.",
-      "score": "63.7%",
-      "source_type": "model_card",
-      "source_url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF"
+      "notes": "Hy4.1 Flash row; avg@3; reasoning effort and individual result publication date not specified.",
+      "score": "65.7%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
     },
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
-      "cached_at": "2026-12-29T03:37:55.541061+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "confidence": "high",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row: original released model, high effort, averaged over three runs; publication date unknown.",
+      "notes": "Base (BF16) row; high effort, vLLM, mean of three runs; individual result publication date unknown.",
       "score": "92.8%",
       "source_type": "model_card",
       "source_url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF"
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-29T03:37:55.541061+00:00",
-      "confidence": "medium",
+      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "confidence": "high",
       "llm_model": "gpt-6.1-terra",
-      "notes": "Base (BF16) row: original released model, high effort, averaged over three runs; publication date unknown.",
+      "notes": "Base (BF16) row; high effort, vLLM, mean of three runs; individual result publication date unknown.",
       "score": "83.1%",
       "source_type": "model_card",
       "source_url": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF"
@@ -3214,6 +3224,16 @@
     }
   },
   "MiMo-V2.6-Flash": {
+    "BrowseComp": {
+      "benchmark": "BrowseComp",
+      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "confidence": "medium",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "MiMo V2.6 Flash column; peer model’s effort and configuration are unspecified. Published November 5, 2026.",
+      "score": "78.1%",
+      "source_type": "vendor_blog",
+      "source_url": "https://thinkingmachines.ai/news/inkling-2-small/"
+    },
     "DeepSWE": {
       "benchmark": "DeepSWE",
       "cached_at": "2026-09-25T03:32:35.389699+00:00",

@@ -70902,13 +70902,13 @@
           "Input$/M": "0.75",
           "Output$/M": "3.75",
           "License": "Closed",
-          "Multimodal": "Yes",
-          "Latency": "8252 ms",
-          "Model": "Gemini 3.8 Flash",
-          "Country": "🇺🇸",
           "Context": "1.0M",
+          "Multimodal": "Yes",
+          "Model": "Gemini 3.8 Flash",
           "Speed": "141c/s",
-          "KnowledgeCutoff": "Mar. 2026"
+          "KnowledgeCutoff": "Mar. 2026",
+          "Country": "🇺🇸",
+          "Latency": "8252 ms"
         }
       },
       "benchmarks": {
@@ -107079,11 +107079,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
+          "Context": "1.1M",
           "Multimodal": "Yes",
           "Model": "GPT-6 Luna",
-          "Country": "🇺🇸",
-          "Context": "1.1M",
-          "KnowledgeCutoff": "May 2026"
+          "KnowledgeCutoff": "May 2026",
+          "Country": "🇺🇸"
         }
       },
       "benchmarks": {
@@ -126552,11 +126552,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
+          "Context": "983k",
+          "Parameters(B)": "35",
           "Multimodal": "Yes",
           "Model": "Qwen4-35B-A3B",
-          "Parameters(B)": "35",
-          "Country": "🇨🇳",
-          "Context": "983k"
+          "Country": "🇨🇳"
         }
       },
       "benchmarks": {
@@ -127962,10 +127962,79 @@
             "sourceType": "third_party_leaderboard",
             "confidence": "medium",
             "modelAvailableFrom": "2026-12-29"
+          },
+          "0c70168300b435ef": {
+            "benchmark": "GPQA Diamond",
+            "score": 92.1,
+            "unit": "percent",
+            "source": "https://epoch.ai/data/benchmark_data.zip",
+            "availableFrom": "2026-12-30",
+            "retrievedAt": "2026-12-30",
+            "configuration": "Epoch AI evaluation of kimi-k3.2-flash_max; evaluation started 2026-12-29",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2026-12-30",
+            "notes": "Epoch AI benchmark dump, gpqa_diamond.csv, row kimi-k3.2-flash_max."
           }
         }
       },
       "predecessors": []
+    },
+    "8c31792f45faaf069876": {
+      "name": "Hy4.1 flash",
+      "profiles": {},
+      "benchmarks": {
+        "deepswe-1.1": {
+          "d342479c5c99f204": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 65.7,
+            "unit": "percent",
+            "source": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+            "availableFrom": "2026-12-30",
+            "retrievedAt": "2026-12-30",
+            "configuration": "Hy4.1 Flash row; avg@3; reasoning effort and individual result publication date not specified.",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "high",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-12-30"
+          }
+        },
+        "livecodebench-v6": {
+          "e7c1fb25f5109bb6": {
+            "benchmark": "LiveCodeBench v6",
+            "score": 83.1,
+            "unit": "percent",
+            "source": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF",
+            "availableFrom": "2026-12-30",
+            "retrievedAt": "2026-12-30",
+            "configuration": "Base (BF16) row; high effort, vLLM, mean of three runs; individual result publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-30"
+          }
+        },
+        "gpqa-diamond": {
+          "d7f464c4fc7976c5": {
+            "benchmark": "GPQA Diamond",
+            "score": 92.8,
+            "unit": "percent",
+            "source": "https://huggingface.co/ISTA-DASLab/Hy4.1-flash-GSQ-RCO-GGUF",
+            "availableFrom": "2026-12-30",
+            "retrievedAt": "2026-12-30",
+            "configuration": "Base (BF16) row; high effort, vLLM, mean of three runs; individual result publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-30"
+          }
+        }
+      },
+      "predecessors": [
+        "9a7f6e62bc4092b328ea"
+      ]
     }
   },
   "components": [
