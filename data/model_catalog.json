@@ -70901,14 +70901,14 @@
           "created": "2026-09-02",
           "Input$/M": "0.75",
           "Output$/M": "3.75",
+          "Model": "Gemini 3.8 Flash",
+          "Latency": "8252 ms",
+          "Country": "🇺🇸",
           "License": "Closed",
+          "KnowledgeCutoff": "Mar. 2026",
           "Context": "1.0M",
           "Multimodal": "Yes",
-          "Model": "Gemini 3.8 Flash",
-          "Speed": "141c/s",
-          "KnowledgeCutoff": "Mar. 2026",
-          "Country": "🇺🇸",
-          "Latency": "8252 ms"
+          "Speed": "141c/s"
         }
       },
       "benchmarks": {
@@ -106142,6 +106142,21 @@
             "confidence": "high",
             "modelAvailableFrom": "2026-12-28"
           }
+        },
+        "charxiv-r": {
+          "8492fe9624970c45": {
+            "benchmark": "CharXiv-R",
+            "score": 66.2,
+            "unit": "percent",
+            "source": "https://huggingface.co/thinkingmachines/Inkling-2-Small",
+            "availableFrom": "2026-12-31",
+            "retrievedAt": "2026-12-31",
+            "configuration": "MiMo V2.6 Flash column; Charxiv RQ original, without Python; effort not specified; result publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-28"
+          }
         }
       },
       "predecessors": [
@@ -107079,11 +107094,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Context": "1.1M",
-          "Multimodal": "Yes",
           "Model": "GPT-6 Luna",
+          "Country": "🇺🇸",
           "KnowledgeCutoff": "May 2026",
-          "Country": "🇺🇸"
+          "Context": "1.1M",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -124018,6 +124033,25 @@
           "KnowledgeCutoff": "-",
           "Multimodal": "Yes",
           "Input$/M": "4"
+        },
+        "82e8a2cd9bc7bfb46503": {
+          "model": "Gemini 4 Carbon",
+          "organization": "Google",
+          "link": "https://llm-stats.com/models/gemini-4-carbon",
+          "origin": "US",
+          "description": "Gemini 4 Carbon by Google — released Oct 28, 2026; $4.00/M input, $0.200/M cached input, $20.00/M output; 1.0M-token context. Compare provider pricing, TTFT and benchmarks.",
+          "created": "2026-10-28",
+          "Model": "Gemini 4 Carbon",
+          "Country": "🇺🇸",
+          "Context": "1.0M",
+          "Output$/M": "20",
+          "Speed": "7c/s",
+          "License": "",
+          "Parameters(B)": "-",
+          "Latency": "3907 ms",
+          "KnowledgeCutoff": "-",
+          "Multimodal": "Yes",
+          "Input$/M": "4"
         }
       },
       "benchmarks": {
@@ -126552,11 +126586,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Context": "983k",
-          "Parameters(B)": "35",
-          "Multimodal": "Yes",
           "Model": "Qwen4-35B-A3B",
-          "Country": "🇨🇳"
+          "Country": "🇨🇳",
+          "Context": "983k",
+          "Multimodal": "Yes",
+          "Parameters(B)": "35"
         }
       },
       "benchmarks": {
@@ -126782,6 +126816,22 @@
             "confidence": "high",
             "modelAvailableFrom": "2026-12-11",
             "notes": "Individual publication date unknown; page update date is not used to backdate results."
+          }
+        },
+        "deepswe-1.1": {
+          "ae44664cee1c8e81": {
+            "benchmark": "DeepSWE 1.1",
+            "score": 70.4,
+            "unit": "percent",
+            "source": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1",
+            "availableFrom": "2026-12-31",
+            "retrievedAt": "2026-12-31",
+            "configuration": "GLM 5.4 row; avg@3; effort unspecified. Individual result publication date unknown.",
+            "kind": "published",
+            "sourceType": "official_leaderboard",
+            "confidence": "high",
+            "benchmarkAvailableFrom": "2026-06-15",
+            "modelAvailableFrom": "2026-12-28"
           }
         }
       },
@@ -127397,6 +127447,36 @@
             "confidence": "high",
             "benchmarkAvailableFrom": "2026-06-15",
             "modelAvailableFrom": "2026-12-21"
+          }
+        },
+        "livecodebench-v6": {
+          "29ca9151ea6c8d4e": {
+            "benchmark": "LiveCodeBench v6",
+            "score": 90.7,
+            "unit": "percent",
+            "source": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "availableFrom": "2026-12-31",
+            "retrievedAt": "2026-12-31",
+            "configuration": "Base (FP8 / FP4) row; reasoning effort 50, vLLM, average of three runs; publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-28"
+          }
+        },
+        "gpqa-diamond": {
+          "1a092efd15673485": {
+            "benchmark": "GPQA Diamond",
+            "score": 91.3,
+            "unit": "percent",
+            "source": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF",
+            "availableFrom": "2026-12-31",
+            "retrievedAt": "2026-12-31",
+            "configuration": "Base (FP8 / FP4) row; reasoning effort 50, vLLM, average of three runs; publication date unknown.",
+            "kind": "published",
+            "sourceType": "model_card",
+            "confidence": "high",
+            "modelAvailableFrom": "2026-12-28"
           }
         }
       },
