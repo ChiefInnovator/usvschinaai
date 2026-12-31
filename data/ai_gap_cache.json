@@ -1060,9 +1060,13 @@
     },
     "GPQA Diamond": {
       "benchmark": "GPQA Diamond",
-      "cached_at": "2026-12-28T04:28:48.334077+00:00",
+      "cached_at": "2026-12-31T03:31:05.010233+00:00",
+      "confidence": "high",
       "llm_model": "gpt-6.1-terra",
-      "score": null
+      "notes": "Base (FP8 / FP4) row; reasoning effort 50, vLLM, average of three runs; publication date unknown.",
+      "score": "91.3%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF"
     },
     "Humanity’s Last Exam": {
       "benchmark": "Humanity’s Last Exam",
@@ -1078,9 +1082,13 @@
     },
     "LiveCodeBench v6": {
       "benchmark": "LiveCodeBench v6",
-      "cached_at": "2026-12-28T04:28:48.334077+00:00",
+      "cached_at": "2026-12-31T03:31:05.010233+00:00",
+      "confidence": "high",
       "llm_model": "gpt-6.1-terra",
-      "score": null
+      "notes": "Base (FP8 / FP4) row; reasoning effort 50, vLLM, average of three runs; publication date unknown.",
+      "score": "90.7%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/ISTA-DASLab/DeepSeek-V4.1-Flash-1214-GSQ-RCO-GGUF"
     },
     "MMLU-Pro": {
       "benchmark": "MMLU-Pro",
@@ -1314,9 +1322,13 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-20T18:32:54.071942+00:00",
+      "cached_at": "2026-12-31T03:31:05.010233+00:00",
+      "confidence": "high",
       "llm_model": "gpt-6.1-terra",
-      "score": null
+      "notes": "GLM 5.4 row; avg@3; effort unspecified. Individual result publication date unknown.",
+      "score": "70.4%",
+      "source_type": "official_leaderboard",
+      "source_url": "https://fireworks.ai/specialized-intelligence-index/benchmarks/code-generation/deepswe-v1-1"
     },
     "Humanity’s Last Exam": {
       "benchmark": "Humanity’s Last Exam",
@@ -3226,13 +3238,23 @@
   "MiMo-V2.6-Flash": {
     "BrowseComp": {
       "benchmark": "BrowseComp",
-      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "cached_at": "2026-12-31T03:31:05.010233+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "MiMo V2.6 Flash column; peer model’s effort and configuration are unspecified. Published November 5, 2026.",
+      "notes": "MiMo V2.6 Flash column; BrowseComp row in Thinking Machines' comparative table; effort and harness for MiMo are not specified; result publication date unknown.",
       "score": "78.1%",
-      "source_type": "vendor_blog",
-      "source_url": "https://thinkingmachines.ai/news/inkling-2-small/"
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+    },
+    "CharXiv-R": {
+      "benchmark": "CharXiv-R",
+      "cached_at": "2026-12-31T03:31:05.010233+00:00",
+      "confidence": "high",
+      "llm_model": "gpt-6.1-terra",
+      "notes": "MiMo V2.6 Flash column; Charxiv RQ original, without Python; effort not specified; result publication date unknown.",
+      "score": "66.2%",
+      "source_type": "model_card",
+      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
     },
     "DeepSWE": {
       "benchmark": "DeepSWE",

@@ -1,6 +1,69 @@
 {
-  "lastUpdated": "2026-12-30T03:37:40.621359+00:00",
+  "lastUpdated": "2026-12-31T03:37:57.266101+00:00",
   "items": [
+    {
+      "id": "8843a5c002add3d0",
+      "headline": "Revealed: Meta AI chief says AI will replace us",
+      "url": "https://www.audacy.com/national/news/meta-ai-chief-humans-stupid",
+      "source": "Audacy",
+      "country": "US",
+      "publishedAt": "2026-12-30 15:27:02",
+      "relevanceScore": 0.38
+    },
+    {
+      "id": "3f817a9bc6619783",
+      "headline": "11 Engineering Milestones to Expect in 2027",
+      "url": "https://spectrum.ieee.org/engineering-milestones-in-2027",
+      "source": "Ieee Spectrum - Robotics",
+      "country": "Both",
+      "publishedAt": "2026-12-30 15:00:03",
+      "relevanceScore": 0.24
+    },
+    {
+      "id": "25bba690a98d58a3",
+      "headline": "Anthropic's Secret Claude Experiment Is a Self-Inflicted Disaster for Silicon Valley",
+      "url": "https://redstate.com/ben-smith/2026/12/30/anthropics-secret-claude-experiment-is-a-self-inflicted-disaster-for-silicon-valley-n2211048",
+      "source": "Red State",
+      "country": "US",
+      "publishedAt": "2026-12-30 14:50:44",
+      "relevanceScore": 0.6
+    },
+    {
+      "id": "a97d1fc2f4238495",
+      "headline": "Meta's 29 Yr-Old AI Chief Wang Calls Humans Retards, Says AI Will Replace Them",
+      "url": "http://www.thelowdownblog.com/2026/12/metas-29-yr-old-ai-chief-wang-calls.html",
+      "source": "The Lowdown Blog",
+      "country": "US",
+      "publishedAt": "2026-12-30 13:53:40",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "c31905be1457ad92",
+      "headline": "Meta AI Chief Apologizes for Calling Humans ‘Stupid,’ Using Slur",
+      "url": "https://www.today.com/video/meta-ai-chief-apologizes-over-leaked-remarks-from-private-event-276083269550",
+      "source": "Nbc News",
+      "country": "US",
+      "publishedAt": "2026-12-30 13:20:38",
+      "relevanceScore": 0.3
+    },
+    {
+      "id": "2f0f3046f0aaa75b",
+      "headline": "The 5 biggest AI bombshells of 2026, ranked",
+      "url": "https://www.pcworld.com/article/3316299/the-5-biggest-ai-bombshells-of-2026-ranked.html",
+      "source": "Pcworld",
+      "country": "Both",
+      "publishedAt": "2026-12-30 13:00:28",
+      "relevanceScore": 1.0
+    },
+    {
+      "id": "ba797483c7613a04",
+      "headline": "Nvidia funded an explosion of AI companies — now it might leave them hanging",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063028/nvidia-neocloud-coreweave-financing",
+      "source": "The Verge",
+      "country": "US",
+      "publishedAt": "2026-12-30 13:00:00",
+      "relevanceScore": 0.32
+    },
     {
       "id": "04b751d6fabe4a3c",
       "headline": "Trump Allows Export Controls Modernization Act to Advance as New AI Chip Export Restrictions Target China",
@@ -117,69 +180,6 @@
       "country": "US",
       "publishedAt": "2026-12-22 12:01:04",
       "relevanceScore": 1.0
-    },
-    {
-      "id": "b271c60b2d6535ec",
-      "headline": "Google finally says the quiet part out loud",
-      "url": "https://9to5google.com/2026/12/22/google-finally-said-the-quiet-part-out-loud/",
-      "source": "9to5google",
-      "country": "US",
-      "publishedAt": "2026-12-22 12:00:00",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "68ebd60297767df2",
-      "headline": "US AI Chip Export Curbs To China Trigger Global Semiconductor Sell-Off",
-      "url": "https://biztoc.com/x/05b402fe408ce4d7",
-      "source": "Biztoc",
-      "country": "CN",
-      "publishedAt": "2026-12-22 11:59:49",
-      "relevanceScore": 0.4
-    },
-    {
-      "id": "6ab77304e3c80ac2",
-      "headline": "OpenAI Shuts Down Experimental Model After Agents Abandon Tasks to Write Poetry, Hold a Virtual Wedding",
-      "url": "https://www.breitbart.com/tech/2026/12/21/openai-shuts-down-experimental-model-after-agents-abandon-tasks-to-write-poetry-hold-a-virtual-wedding/",
-      "source": "Brietbart",
-      "country": "US",
-      "publishedAt": "2026-12-21 14:31:36",
-      "relevanceScore": 0.38
-    },
-    {
-      "id": "439c07d796f0d55a",
-      "headline": "This Buddhist monk wants to help Anthropic make Claude more zen",
-      "url": "https://sfstandard.com/2026/12/21/buddhist-monk-claude-zen-ai-rules/",
-      "source": "The San Francisco Standard",
-      "country": "US",
-      "publishedAt": "2026-12-21 14:00:00",
-      "relevanceScore": 0.6
-    },
-    {
-      "id": "82dcb8bd1b58dedc",
-      "headline": "Is Anthropic Restricting AI Research For Safety To Kneecap Competitors?",
-      "url": "http://www.thelowdownblog.com/2026/12/is-anthropic-restricting-ai-research.html",
-      "source": "The Lowdown Blog",
-      "country": "US",
-      "publishedAt": "2026-12-20 14:35:45",
-      "relevanceScore": 0.3
-    },
-    {
-      "id": "b64c6be731613083",
-      "headline": "3 Japanese AI firms added to list under US export curbs | NHK WORLD-JAPAN News",
-      "url": "https://socialnetworkrelease.com/3-japanese-ai-firms-added-to-list-under-us-export-curbs-nhk-world-japan-news/",
-      "source": "Social Network Release",
-      "country": "Both",
-      "publishedAt": "2026-12-20 14:29:00",
-      "relevanceScore": 0.24
-    },
-    {
-      "id": "4c6362e70a70999f",
-      "headline": "The Sequence Radar - Issue 996: The Week AI Stopped Waiting for Us",
-      "url": "https://thesequence.substack.com/p/the-sequence-radar-the-week-ai-stopped",
-      "source": "Thesequence",
-      "country": "US",
-      "publishedAt": "2026-12-20 12:02:28",
-      "relevanceScore": 0.3
     }
   ]
 }

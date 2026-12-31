@@ -1,21 +1,21 @@
 {
   "schemaVersion": 1,
-  "generationId": "afe030c39a0d8023e713f31db8d3e429969deb3e63bf7956d530264a92707225",
+  "generationId": "94720ea1813a253d536bbfb67298809ef87f96c962fad1629b22808fa6796a5b",
   "scoringRevision": "c4381deae2c347a2e50d8d48ea632612965a6b81a9d220b1519433999383e5d5",
   "artifacts": {
-    "current.json": "5479762e514ad3a9b9b87b7d0775f54dc404d01d5b133db0178f6abcde481c42",
+    "current.json": "056006497ae0e9e386745832ed5bd26e2626b8132db38722073254a356d10981",
     "data/core_benchmarks.json": "77da5b02e0e542e34bb1f65ac0562402dc0cb35c188cf6de66860b1d50de2a17",
-    "data/historical_benchmark_gaps.json": "e8015193da52df1534d1165cb854251caa04be9fba321c72a7bd706e0db59901",
-    "data/model_catalog.json": "3dde86112533fc2d3b050b107de22a3b5e78455b68f4190b8c57f446fa873cd2",
+    "data/historical_benchmark_gaps.json": "2570c771548201ee748b325b662fdd2aad981acaa6e8fda6c73a88fb14442db5",
+    "data/model_catalog.json": "b5e7cad4c25953209c9c4d4496863c60c62bc673c6f939d0c3a71845bedc0aef",
     "data/scoring_revision.json": "bd64975abddb73a54328911411295cf20f0d99cb30902972b2f4f6b75b26a3ed",
-    "data/site_summary.json": "6917ac9a7a2588e55deb126434af856c635bcb48157e5001e45ce8cf0c36f4a0",
+    "data/site_summary.json": "c4ca16d62efc7a21ce811188bf8a91d9ca7ec9390be712ffa587f5814d0307a2",
     "data/social_caption_cache.json": "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356",
-    "data/social_history.jsonl": "667d62df01269fdd4fca917638c3894a541f97ae06ddeea9701a3ea882b6b51a",
-    "ig-image.png": "9ff536b47b137f10cf2c05af44a17ff40eecc67f82668b6d165f6d4239a7b75a",
-    "models.json": "c43f559c2239c1edd13e814702e4fadf53331ab5801f170b93cc3d76ba1d4a2d",
-    "og-image.png": "2bbd48bf5a8f494673fefc90f2243aee1a9972b8164cdceedb6913399987de4f",
-    "social/2026-12-30-1-price_vs_power-midnight.png": "d4a1b7b1cefadbd7900b311376dec867f17dd6a6bc8b6ad346e042c7ed5ffa1f",
-    "social/2026-12-30-2-leaderboard-midnight.png": "09616e5c7b418ba26ecc828260117e505b0b8a2d866773394c20bb8e56878488",
-    "social/plan.json": "8063cf5f95d2f7b4aad415f4f586743019f606adff229aedcecfa35576fdf7da"
+    "data/social_history.jsonl": "d5f3b1b815d50d206ede5304ce21798bf492c14fc224d5987b8e39c35510fba0",
+    "ig-image.png": "b673eb306f47759f69b8714eab42f009081a5e2646adc67eaf1fb57ecc7e776b",
+    "models.json": "fbba88721278ee3ae3d755fd2894b393cdba1cbd312246b62f6ced71cf7a53b2",
+    "og-image.png": "7255aa11431d4569e8600750b2ec80d4148b30ff2f78cdec705978433b5b139d",
+    "social/2026-12-31-1-price_vs_power-midnight.png": "3ba1f7bc72a994bf05dffb8332e71524ce0451d7d3e6aca1146a871b7f2af64e",
+    "social/2026-12-31-2-leaderboard-midnight.png": "b03779719968c31990e38ca269c653bfb4dd6934d6851190597ce9ba95d80c9e",
+    "social/plan.json": "9f45fd6b23b9e026c75c66828b72957e76d94339de7abce4ab1133264002195a"
   }
 }
