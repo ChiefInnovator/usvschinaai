@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
-  "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
-  "generationId": "5b8075747d139cee5801d03d337c9e2275d94c42f0de7c072fc57c40eb2973ce",
+  "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
+  "generationId": "7682c508a28caf3453eb52edbc1bf0a7c84f4d57a284531cba711460b2ca722b",
   "catalogFingerprint": "caed4b38b9c526157ce18cd7dd463bf71b1c1d133b66eac72e71f9884028ce77",
   "metadata": {
     "title": "US vs CHINA AI",
@@ -289,7 +289,7 @@
           100.0
         ]
       },
-      "revision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2"
+      "revision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c"
     },
     "teams": {
       "US": [
@@ -313,11 +313,11 @@
           "Input$/M": "8",
           "modelId": "1880a0ee12458f6f57e9",
           "profileId": "b0fbbda9dfdb63655314",
-          "avgIq": 87.2,
-          "value": 1.82,
           "unified": 899.97,
           "coverage": "15/17",
-          "provisional": false
+          "avgIq": 87.2,
+          "provisional": false,
+          "value": 1.82
         },
         {
           "model": "Claude Opus 5.6",
@@ -339,11 +339,11 @@
           "Input$/M": "4",
           "modelId": "91d8816ced2f09935b8e",
           "profileId": "84660872cc59ea3c225a",
-          "avgIq": 85.41,
-          "value": 3.56,
           "unified": 863.69,
           "coverage": "17/17",
-          "provisional": false
+          "avgIq": 85.41,
+          "provisional": false,
+          "value": 3.56
         },
         {
           "model": "Claude Sonnet 5.6",
@@ -365,11 +365,11 @@
           "Input$/M": "2",
           "modelId": "ff1584f84876432cb89d",
           "profileId": "d4bf2823bf3510139e0b",
-          "avgIq": 84.78,
-          "value": 7.06,
           "unified": 853.13,
           "coverage": "17/17",
-          "provisional": false
+          "avgIq": 84.78,
+          "provisional": false,
+          "value": 7.06
         },
         {
           "model": "GPT-6.3 Astra",
@@ -391,11 +391,11 @@
           "Input$/M": "8",
           "modelId": "2c77b7d8336cd4c8a3b9",
           "profileId": "75e9eafa2a2303d88d9e",
-          "avgIq": 84.99,
-          "value": 1.77,
           "unified": 853.34,
           "coverage": "10/17",
-          "provisional": false
+          "avgIq": 84.99,
+          "provisional": false,
+          "value": 1.77
         },
         {
           "model": "GPT-6.2 Sol",
@@ -417,11 +417,11 @@
           "Input$/M": "2",
           "modelId": "1f72365f9929b6bd13da",
           "profileId": "3ab0eec19a98e894ed1f",
-          "avgIq": 84.54,
-          "value": 7.05,
           "unified": 848.25,
           "coverage": "16/17",
-          "provisional": false
+          "avgIq": 84.54,
+          "provisional": false,
+          "value": 7.05
         },
         {
           "model": "GPT-6.1 Terra",
@@ -434,11 +434,11 @@
           "Output$/M": "5",
           "modelId": "7e5f2d334ea2c6151381",
           "profileId": "92638bdd8eb72d0507c5",
-          "avgIq": 81.2,
-          "value": 13.53,
           "unified": 782.93,
           "coverage": "16/17",
-          "provisional": false
+          "avgIq": 81.2,
+          "provisional": false,
+          "value": 13.53
         },
         {
           "model": "Gemini 4 Argon",
@@ -460,11 +460,11 @@
           "Input$/M": "4",
           "modelId": "a276059f28b67f49e058",
           "profileId": "de5fecba2c9b620dab60",
-          "avgIq": 80.61,
-          "value": 3.36,
           "unified": 762.29,
           "coverage": "9/17",
-          "provisional": false
+          "avgIq": 80.61,
+          "provisional": false,
+          "value": 3.36
         },
         {
           "model": "Gemini 3.8 Flash",
@@ -485,11 +485,11 @@
           "License": "Closed",
           "modelId": "e43da5e7a8e3d9626107",
           "profileId": "6ec80dda38352f10e4b6",
-          "avgIq": 76.69,
-          "value": 17.04,
           "unified": 690.53,
           "coverage": "16/17",
-          "provisional": false
+          "avgIq": 76.69,
+          "provisional": false,
+          "value": 17.04
         },
         {
           "model": "GPT-6 Luna",
@@ -507,11 +507,11 @@
           "Context": "1.1M",
           "modelId": "822c760d6aa27b46cc0b",
           "profileId": "c462fc8255ec2f189c92",
-          "avgIq": 70.98,
-          "value": 118.3,
           "unified": 652.52,
           "coverage": "13/17",
-          "provisional": false
+          "avgIq": 70.98,
+          "provisional": false,
+          "value": 118.3
         },
         {
           "model": "Gemini 4 Carbon",
@@ -533,11 +533,11 @@
           "Input$/M": "4",
           "modelId": "2695f11d72021d3a19e7",
           "profileId": "82e8a2cd9bc7bfb46503",
-          "avgIq": 75.68,
-          "value": 3.15,
           "unified": 657.97,
           "coverage": "7/17",
-          "provisional": false
+          "avgIq": 75.68,
+          "provisional": false,
+          "value": 3.15
         }
       ],
       "CN": [
@@ -561,11 +561,11 @@
           "Input$/M": "0.3",
           "modelId": "9c77519b9fb801736826",
           "profileId": "6e32ab62bb2ab695fde0",
-          "avgIq": 75.45,
-          "value": 50.3,
           "unified": 691.53,
           "coverage": "16/17",
-          "provisional": false
+          "avgIq": 75.45,
+          "provisional": false,
+          "value": 50.3
         },
         {
           "model": "GLM-5.3-Flash",
@@ -587,11 +587,11 @@
           "Input$/M": "0.15",
           "modelId": "27c9865821933f9dafd1",
           "profileId": "80061717f993fe657063",
-          "avgIq": 71.39,
-          "value": 109.82,
           "unified": 654.23,
           "coverage": "17/17",
-          "provisional": false
+          "avgIq": 71.39,
+          "provisional": false,
+          "value": 109.82
         },
         {
           "model": "Kimi K3",
@@ -613,11 +613,11 @@
           "Input$/M": "2.85",
           "modelId": "d33cd77526f9f2073554",
           "profileId": "678cdfc0653f6056e075",
-          "avgIq": 74.3,
-          "value": 4.34,
           "unified": 629.73,
           "coverage": "17/17",
-          "provisional": false
+          "avgIq": 74.3,
+          "provisional": false,
+          "value": 4.34
         },
         {
           "model": "DeepSeek-V4-Pro-0813",
@@ -639,11 +639,11 @@
           "Input$/M": "1.3",
           "modelId": "7cc8168d3be894837e46",
           "profileId": "a61a1b6a35d84a21c6ba",
-          "avgIq": 70.59,
-          "value": 18.1,
           "unified": 562.63,
           "coverage": "14/17",
-          "provisional": false
+          "avgIq": 70.59,
+          "provisional": false,
+          "value": 18.1
         },
         {
           "model": "GLM-5.4",
@@ -656,11 +656,11 @@
           "Output$/M": "4.4",
           "modelId": "9bb84a83e9804052c09c",
           "profileId": "27857226a6ff40654c64",
-          "avgIq": 67.18,
-          "value": 11.58,
           "unified": 485.42,
           "coverage": "15/17",
-          "provisional": false
+          "avgIq": 67.18,
+          "provisional": false,
+          "value": 11.58
         },
         {
           "model": "Qwen4-Max",
@@ -682,11 +682,11 @@
           "Input$/M": "1.5",
           "modelId": "e9b6998ab575f10a29d1",
           "profileId": "2243d581d66d0a139c0c",
-          "avgIq": 64.93,
-          "value": 10.82,
           "unified": 437.24,
           "coverage": "13/17",
-          "provisional": false
+          "avgIq": 64.93,
+          "provisional": false,
+          "value": 10.82
         },
         {
           "model": "Qwen4-35B-A3B",
@@ -704,11 +704,11 @@
           "Parameters(B)": "35",
           "modelId": "50a8654725b7b634f05d",
           "profileId": "4d8f309cfd395030da5a",
-          "avgIq": 52.31,
-          "value": 124.54,
           "unified": 263.55,
           "coverage": "13/17",
-          "provisional": false
+          "avgIq": 52.31,
+          "provisional": false,
+          "value": 124.54
         },
         {
           "model": "DeepSeek-V4-Pro-Max",
@@ -730,11 +730,11 @@
           "Input$/M": "1.3",
           "modelId": "088f3a563d79d06df736",
           "profileId": "1a73d20d9bbed839c9ed",
-          "avgIq": 57.85,
-          "value": 14.83,
           "unified": 291.25,
           "coverage": "12/17",
-          "provisional": false
+          "avgIq": 57.85,
+          "provisional": false,
+          "value": 14.83
         },
         {
           "model": "Qwen3.8-27B",
@@ -756,11 +756,11 @@
           "Input$/M": "0.4",
           "modelId": "175a962cb4b24bfdbde0",
           "profileId": "174b8a6ef33c99241f47",
-          "avgIq": 51.25,
-          "value": 15.07,
           "unified": 152.03,
           "coverage": "14/17",
-          "provisional": false
+          "avgIq": 51.25,
+          "provisional": false,
+          "value": 15.07
         },
         {
           "model": "MiMo-V2.6-Flash",
@@ -782,11 +782,11 @@
           "Input$/M": "0.14",
           "modelId": "ea0a7dfc3c30203d824c",
           "profileId": "577b5d5126b8f194c27b",
-          "avgIq": 44.56,
-          "value": 106.11,
           "unified": 85.07,
           "coverage": "13/17",
-          "provisional": false
+          "avgIq": 44.56,
+          "provisional": false,
+          "value": 106.11
         }
       ]
     }
@@ -794,7 +794,7 @@
   "history": [
     {
       "timestamp": "2027-01-01T03:39:57+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7212.1,
@@ -812,7 +812,7 @@
     },
     {
       "timestamp": "2026-12-31T03:36:03+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7212.1,
@@ -830,7 +830,7 @@
     },
     {
       "timestamp": "2026-12-30T03:36:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7214.71,
@@ -848,7 +848,7 @@
     },
     {
       "timestamp": "2026-12-29T03:43:13+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7214.71,
@@ -866,7 +866,7 @@
     },
     {
       "timestamp": "2026-12-28T04:36:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7206.88,
@@ -884,7 +884,7 @@
     },
     {
       "timestamp": "2026-12-28T03:38:11+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5923.96,
@@ -902,7 +902,7 @@
     },
     {
       "timestamp": "2026-12-27T03:36:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6323.87,
@@ -920,7 +920,7 @@
     },
     {
       "timestamp": "2026-12-26T03:30:35+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6342.25,
@@ -938,7 +938,7 @@
     },
     {
       "timestamp": "2026-12-25T03:34:43+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5302.8,
@@ -956,7 +956,7 @@
     },
     {
       "timestamp": "2026-12-24T03:34:47+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6342.25,
@@ -974,7 +974,7 @@
     },
     {
       "timestamp": "2026-12-23T03:35:28+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5302.8,
@@ -992,7 +992,7 @@
     },
     {
       "timestamp": "2026-12-22T03:34:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5302.8,
@@ -1010,7 +1010,7 @@
     },
     {
       "timestamp": "2026-12-21T03:33:58+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6342.25,
@@ -1028,7 +1028,7 @@
     },
     {
       "timestamp": "2026-12-20T18:39:11+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6342.25,
@@ -1046,7 +1046,7 @@
     },
     {
       "timestamp": "2026-12-20T03:35:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6206.08,
@@ -1064,7 +1064,7 @@
     },
     {
       "timestamp": "2026-12-19T03:31:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6174.83,
@@ -1082,7 +1082,7 @@
     },
     {
       "timestamp": "2026-12-18T03:33:28+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6174.83,
@@ -1100,7 +1100,7 @@
     },
     {
       "timestamp": "2026-12-17T03:30:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6174.83,
@@ -1118,7 +1118,7 @@
     },
     {
       "timestamp": "2026-12-16T03:32:23+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5312.91,
@@ -1136,7 +1136,7 @@
     },
     {
       "timestamp": "2026-12-15T03:40:31+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6159.42,
@@ -1154,7 +1154,7 @@
     },
     {
       "timestamp": "2026-12-14T03:43:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5312.91,
@@ -1172,7 +1172,7 @@
     },
     {
       "timestamp": "2026-12-13T03:44:16+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5312.91,
@@ -1190,7 +1190,7 @@
     },
     {
       "timestamp": "2026-12-12T03:34:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5312.91,
@@ -1208,7 +1208,7 @@
     },
     {
       "timestamp": "2026-12-11T03:35:11+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5545.54,
@@ -1226,7 +1226,7 @@
     },
     {
       "timestamp": "2026-12-08T03:31:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5545.54,
@@ -1244,7 +1244,7 @@
     },
     {
       "timestamp": "2026-12-06T03:30:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5545.54,
@@ -1262,7 +1262,7 @@
     },
     {
       "timestamp": "2026-12-05T03:31:36+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5545.54,
@@ -1280,7 +1280,7 @@
     },
     {
       "timestamp": "2026-12-04T03:32:12+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5545.54,
@@ -1298,7 +1298,7 @@
     },
     {
       "timestamp": "2026-12-03T03:46:48+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5545.54,
@@ -1316,7 +1316,7 @@
     },
     {
       "timestamp": "2026-12-02T03:37:50+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1334,7 +1334,7 @@
     },
     {
       "timestamp": "2026-12-01T03:39:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1352,7 +1352,7 @@
     },
     {
       "timestamp": "2026-11-30T03:33:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1370,7 +1370,7 @@
     },
     {
       "timestamp": "2026-11-29T03:30:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1388,7 +1388,7 @@
     },
     {
       "timestamp": "2026-11-28T03:29:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1406,7 +1406,7 @@
     },
     {
       "timestamp": "2026-11-27T03:31:30+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1424,7 +1424,7 @@
     },
     {
       "timestamp": "2026-11-26T03:30:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1442,7 +1442,7 @@
     },
     {
       "timestamp": "2026-11-25T03:31:05+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1460,7 +1460,7 @@
     },
     {
       "timestamp": "2026-11-24T03:30:28+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1478,7 +1478,7 @@
     },
     {
       "timestamp": "2026-11-23T03:36:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1496,7 +1496,7 @@
     },
     {
       "timestamp": "2026-11-22T03:38:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5548.42,
@@ -1514,7 +1514,7 @@
     },
     {
       "timestamp": "2026-11-21T03:33:38+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6170.78,
@@ -1532,7 +1532,7 @@
     },
     {
       "timestamp": "2026-11-20T03:34:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6170.78,
@@ -1550,7 +1550,7 @@
     },
     {
       "timestamp": "2026-11-19T03:35:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6170.78,
@@ -1568,7 +1568,7 @@
     },
     {
       "timestamp": "2026-11-18T03:35:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6407.05,
@@ -1586,7 +1586,7 @@
     },
     {
       "timestamp": "2026-11-17T03:35:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6407.05,
@@ -1604,7 +1604,7 @@
     },
     {
       "timestamp": "2026-11-16T03:36:37+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6444.93,
@@ -1622,7 +1622,7 @@
     },
     {
       "timestamp": "2026-11-15T03:36:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6444.93,
@@ -1640,7 +1640,7 @@
     },
     {
       "timestamp": "2026-11-14T03:31:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6444.93,
@@ -1658,7 +1658,7 @@
     },
     {
       "timestamp": "2026-11-13T03:34:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6411.28,
@@ -1676,7 +1676,7 @@
     },
     {
       "timestamp": "2026-11-12T03:33:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6411.28,
@@ -1694,7 +1694,7 @@
     },
     {
       "timestamp": "2026-11-11T03:32:32+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6411.28,
@@ -1712,7 +1712,7 @@
     },
     {
       "timestamp": "2026-11-10T21:39:32+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6206.14,
@@ -1730,7 +1730,7 @@
     },
     {
       "timestamp": "2026-11-10T03:32:46+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6206.14,
@@ -1748,7 +1748,7 @@
     },
     {
       "timestamp": "2026-11-09T03:34:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1766,7 +1766,7 @@
     },
     {
       "timestamp": "2026-11-08T03:37:41+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1784,7 +1784,7 @@
     },
     {
       "timestamp": "2026-11-07T03:31:27+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1802,7 +1802,7 @@
     },
     {
       "timestamp": "2026-11-06T03:32:23+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1820,7 +1820,7 @@
     },
     {
       "timestamp": "2026-11-05T03:34:48+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1838,7 +1838,7 @@
     },
     {
       "timestamp": "2026-11-04T09:11:32+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1856,7 +1856,7 @@
     },
     {
       "timestamp": "2026-11-02T03:33:32+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1874,7 +1874,7 @@
     },
     {
       "timestamp": "2026-11-01T03:37:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6465.8099999999995,
@@ -1892,7 +1892,7 @@
     },
     {
       "timestamp": "2026-10-31T03:30:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1910,7 +1910,7 @@
     },
     {
       "timestamp": "2026-10-30T03:36:35+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6544.72,
@@ -1928,7 +1928,7 @@
     },
     {
       "timestamp": "2026-10-29T03:36:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6470.21,
@@ -1946,7 +1946,7 @@
     },
     {
       "timestamp": "2026-10-28T03:36:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6572.04,
@@ -1964,7 +1964,7 @@
     },
     {
       "timestamp": "2026-10-27T03:51:39+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6470.21,
@@ -1982,7 +1982,7 @@
     },
     {
       "timestamp": "2026-10-26T03:47:36+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6572.04,
@@ -2000,7 +2000,7 @@
     },
     {
       "timestamp": "2026-10-25T03:49:03+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6572.04,
@@ -2018,7 +2018,7 @@
     },
     {
       "timestamp": "2026-10-24T03:40:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6429.93,
@@ -2036,7 +2036,7 @@
     },
     {
       "timestamp": "2026-10-23T03:44:41+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6433.27,
@@ -2054,7 +2054,7 @@
     },
     {
       "timestamp": "2026-10-22T03:42:08+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5674.62,
@@ -2072,7 +2072,7 @@
     },
     {
       "timestamp": "2026-10-21T03:42:16+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6429.93,
@@ -2090,7 +2090,7 @@
     },
     {
       "timestamp": "2026-10-20T03:41:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6433.27,
@@ -2108,7 +2108,7 @@
     },
     {
       "timestamp": "2026-10-19T03:45:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5674.62,
@@ -2126,7 +2126,7 @@
     },
     {
       "timestamp": "2026-10-18T03:44:58+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5674.62,
@@ -2144,7 +2144,7 @@
     },
     {
       "timestamp": "2026-10-17T03:38:50+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2162,7 +2162,7 @@
     },
     {
       "timestamp": "2026-10-16T03:41:50+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2180,7 +2180,7 @@
     },
     {
       "timestamp": "2026-10-15T03:42:06+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2198,7 +2198,7 @@
     },
     {
       "timestamp": "2026-10-14T03:41:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2216,7 +2216,7 @@
     },
     {
       "timestamp": "2026-10-13T04:12:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2234,7 +2234,7 @@
     },
     {
       "timestamp": "2026-10-12T03:57:30+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2252,7 +2252,7 @@
     },
     {
       "timestamp": "2026-10-11T03:53:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2270,7 +2270,7 @@
     },
     {
       "timestamp": "2026-10-10T03:46:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2288,7 +2288,7 @@
     },
     {
       "timestamp": "2026-10-09T03:50:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2306,7 +2306,7 @@
     },
     {
       "timestamp": "2026-10-08T03:48:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2324,7 +2324,7 @@
     },
     {
       "timestamp": "2026-10-07T03:47:54+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2342,7 +2342,7 @@
     },
     {
       "timestamp": "2026-10-06T03:44:47+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5637.53,
@@ -2360,7 +2360,7 @@
     },
     {
       "timestamp": "2026-10-05T03:52:22+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5491.77,
@@ -2378,7 +2378,7 @@
     },
     {
       "timestamp": "2026-10-04T04:48:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5491.77,
@@ -2396,7 +2396,7 @@
     },
     {
       "timestamp": "2026-10-03T03:51:53+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5491.77,
@@ -2414,7 +2414,7 @@
     },
     {
       "timestamp": "2026-10-02T03:43:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5491.77,
@@ -2432,7 +2432,7 @@
     },
     {
       "timestamp": "2026-10-01T03:49:53+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5491.77,
@@ -2450,7 +2450,7 @@
     },
     {
       "timestamp": "2026-09-30T03:45:37+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5557.11,
@@ -2468,7 +2468,7 @@
     },
     {
       "timestamp": "2026-09-29T03:45:06+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5486.3,
@@ -2486,7 +2486,7 @@
     },
     {
       "timestamp": "2026-09-28T03:48:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5480.76,
@@ -2504,7 +2504,7 @@
     },
     {
       "timestamp": "2026-09-27T03:47:24+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5480.76,
@@ -2522,7 +2522,7 @@
     },
     {
       "timestamp": "2026-09-26T04:45:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5687.59,
@@ -2540,7 +2540,7 @@
     },
     {
       "timestamp": "2026-09-26T03:35:11+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5585.48,
@@ -2558,7 +2558,7 @@
     },
     {
       "timestamp": "2026-09-25T03:37:39+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5380.64,
@@ -2576,7 +2576,7 @@
     },
     {
       "timestamp": "2026-09-24T03:36:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5567.84,
@@ -2594,7 +2594,7 @@
     },
     {
       "timestamp": "2026-09-23T03:46:07+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5750.92,
@@ -2612,7 +2612,7 @@
     },
     {
       "timestamp": "2026-09-22T03:48:17+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5570.45,
@@ -2630,7 +2630,7 @@
     },
     {
       "timestamp": "2026-09-21T03:50:41+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5451.26,
@@ -2648,7 +2648,7 @@
     },
     {
       "timestamp": "2026-09-20T03:46:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5451.26,
@@ -2666,7 +2666,7 @@
     },
     {
       "timestamp": "2026-09-19T03:46:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5451.26,
@@ -2684,7 +2684,7 @@
     },
     {
       "timestamp": "2026-09-18T03:47:48+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5451.26,
@@ -2702,7 +2702,7 @@
     },
     {
       "timestamp": "2026-09-17T03:51:39+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5453.5,
@@ -2720,7 +2720,7 @@
     },
     {
       "timestamp": "2026-09-16T03:51:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5453.5,
@@ -2738,7 +2738,7 @@
     },
     {
       "timestamp": "2026-09-15T03:50:12+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5453.5,
@@ -2756,7 +2756,7 @@
     },
     {
       "timestamp": "2026-09-14T03:53:22+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5453.5,
@@ -2774,7 +2774,7 @@
     },
     {
       "timestamp": "2026-09-13T03:48:23+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5450.62,
@@ -2792,7 +2792,7 @@
     },
     {
       "timestamp": "2026-09-12T03:46:46+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5898.12,
@@ -2810,7 +2810,7 @@
     },
     {
       "timestamp": "2026-09-11T03:51:08+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5427.88,
@@ -2828,7 +2828,7 @@
     },
     {
       "timestamp": "2026-09-10T12:06:52-04:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6016.3099999999995,
@@ -2846,7 +2846,7 @@
     },
     {
       "timestamp": "2026-09-09T03:39:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7413.3099999999995,
@@ -2864,7 +2864,7 @@
     },
     {
       "timestamp": "2026-09-08T03:39:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7422.19,
@@ -2882,7 +2882,7 @@
     },
     {
       "timestamp": "2026-09-07T10:35:00-04:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5670.85,
@@ -2900,7 +2900,7 @@
     },
     {
       "timestamp": "2026-09-07T03:40:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7345.53,
@@ -2918,7 +2918,7 @@
     },
     {
       "timestamp": "2026-09-06T03:38:36+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7345.53,
@@ -2936,7 +2936,7 @@
     },
     {
       "timestamp": "2026-09-05T10:50:28+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5682.09,
@@ -2954,7 +2954,7 @@
     },
     {
       "timestamp": "2026-09-05T03:36:52+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5682.09,
@@ -2972,7 +2972,7 @@
     },
     {
       "timestamp": "2026-09-04T09:31:36+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5682.09,
@@ -2990,7 +2990,7 @@
     },
     {
       "timestamp": "2026-09-04T05:10:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5439.7,
@@ -3008,7 +3008,7 @@
     },
     {
       "timestamp": "2026-09-04T03:37:05+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3085.33,
@@ -3026,7 +3026,7 @@
     },
     {
       "timestamp": "2026-09-03T11:26:58+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5414.49,
@@ -3044,7 +3044,7 @@
     },
     {
       "timestamp": "2026-09-03T11:16:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4734.39,
@@ -3062,7 +3062,7 @@
     },
     {
       "timestamp": "2026-09-03T11:03:38+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3981.75,
@@ -3080,7 +3080,7 @@
     },
     {
       "timestamp": "2026-09-03T10:46:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5414.49,
@@ -3098,7 +3098,7 @@
     },
     {
       "timestamp": "2026-09-02T03:32:24+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4012.08,
@@ -3116,7 +3116,7 @@
     },
     {
       "timestamp": "2026-09-01T03:34:11+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5709.2,
@@ -3134,7 +3134,7 @@
     },
     {
       "timestamp": "2026-08-31T03:33:25+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5709.2,
@@ -3152,7 +3152,7 @@
     },
     {
       "timestamp": "2026-08-30T03:30:30+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4988.37,
@@ -3170,7 +3170,7 @@
     },
     {
       "timestamp": "2026-08-29T11:27:11+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4988.37,
@@ -3188,7 +3188,7 @@
     },
     {
       "timestamp": "2026-08-29T07:44:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4988.37,
@@ -3206,7 +3206,7 @@
     },
     {
       "timestamp": "2026-08-29T04:11:54+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4988.37,
@@ -3224,7 +3224,7 @@
     },
     {
       "timestamp": "2026-08-28T06:41:30+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4988.37,
@@ -3242,7 +3242,7 @@
     },
     {
       "timestamp": "2026-08-27T05:48:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5639.37,
@@ -3260,7 +3260,7 @@
     },
     {
       "timestamp": "2026-08-26T04:21:24+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5639.37,
@@ -3278,7 +3278,7 @@
     },
     {
       "timestamp": "2026-08-25T04:17:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3296,7 +3296,7 @@
     },
     {
       "timestamp": "2026-08-24T04:20:27+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3314,7 +3314,7 @@
     },
     {
       "timestamp": "2026-08-23T04:19:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3332,7 +3332,7 @@
     },
     {
       "timestamp": "2026-08-22T04:14:07+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3350,7 +3350,7 @@
     },
     {
       "timestamp": "2026-08-21T04:19:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3368,7 +3368,7 @@
     },
     {
       "timestamp": "2026-08-20T04:16:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3386,7 +3386,7 @@
     },
     {
       "timestamp": "2026-08-19T04:16:23+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3404,7 +3404,7 @@
     },
     {
       "timestamp": "2026-08-18T04:15:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3422,7 +3422,7 @@
     },
     {
       "timestamp": "2026-08-17T04:18:07+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6140.88,
@@ -3440,7 +3440,7 @@
     },
     {
       "timestamp": "2026-08-16T04:17:31+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6139.65,
@@ -3458,7 +3458,7 @@
     },
     {
       "timestamp": "2026-08-15T04:17:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6139.65,
@@ -3476,7 +3476,7 @@
     },
     {
       "timestamp": "2026-08-14T04:42:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6139.65,
@@ -3494,7 +3494,7 @@
     },
     {
       "timestamp": "2026-08-13T04:42:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6139.65,
@@ -3512,7 +3512,7 @@
     },
     {
       "timestamp": "2026-08-12T04:42:35+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3530,7 +3530,7 @@
     },
     {
       "timestamp": "2026-08-11T04:36:58+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3548,7 +3548,7 @@
     },
     {
       "timestamp": "2026-08-10T04:40:41+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3566,7 +3566,7 @@
     },
     {
       "timestamp": "2026-08-09T04:35:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3584,7 +3584,7 @@
     },
     {
       "timestamp": "2026-08-08T04:31:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3602,7 +3602,7 @@
     },
     {
       "timestamp": "2026-08-07T04:56:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3620,7 +3620,7 @@
     },
     {
       "timestamp": "2026-08-06T05:08:30+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3638,7 +3638,7 @@
     },
     {
       "timestamp": "2026-08-05T05:07:04+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5728.16,
@@ -3656,7 +3656,7 @@
     },
     {
       "timestamp": "2026-08-04T05:07:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3674,7 +3674,7 @@
     },
     {
       "timestamp": "2026-08-03T05:11:25+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3692,7 +3692,7 @@
     },
     {
       "timestamp": "2026-08-02T05:10:04+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3710,7 +3710,7 @@
     },
     {
       "timestamp": "2026-08-01T05:09:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3728,7 +3728,7 @@
     },
     {
       "timestamp": "2026-07-31T05:10:28+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3746,7 +3746,7 @@
     },
     {
       "timestamp": "2026-07-30T05:03:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3764,7 +3764,7 @@
     },
     {
       "timestamp": "2026-07-29T05:07:47+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3782,7 +3782,7 @@
     },
     {
       "timestamp": "2026-07-28T05:06:26+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3800,7 +3800,7 @@
     },
     {
       "timestamp": "2026-07-27T05:13:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3818,7 +3818,7 @@
     },
     {
       "timestamp": "2026-07-26T05:10:46+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3836,7 +3836,7 @@
     },
     {
       "timestamp": "2026-07-25T05:06:24+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5723.82,
@@ -3854,7 +3854,7 @@
     },
     {
       "timestamp": "2026-07-24T05:07:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5722.6900000000005,
@@ -3872,7 +3872,7 @@
     },
     {
       "timestamp": "2026-07-23T05:09:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5735.1900000000005,
@@ -3890,7 +3890,7 @@
     },
     {
       "timestamp": "2026-07-22T05:08:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5735.1900000000005,
@@ -3908,7 +3908,7 @@
     },
     {
       "timestamp": "2026-07-21T05:07:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5735.1900000000005,
@@ -3926,7 +3926,7 @@
     },
     {
       "timestamp": "2026-07-20T05:12:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5732.1,
@@ -3944,7 +3944,7 @@
     },
     {
       "timestamp": "2026-07-19T05:10:53+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5732.1,
@@ -3962,7 +3962,7 @@
     },
     {
       "timestamp": "2026-07-18T05:01:17+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5732.1,
@@ -3980,7 +3980,7 @@
     },
     {
       "timestamp": "2026-07-17T05:05:22+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5732.1,
@@ -3998,7 +3998,7 @@
     },
     {
       "timestamp": "2026-07-16T05:06:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5406.35,
@@ -4016,7 +4016,7 @@
     },
     {
       "timestamp": "2026-07-15T05:02:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4034,7 +4034,7 @@
     },
     {
       "timestamp": "2026-07-14T05:02:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5406.35,
@@ -4052,7 +4052,7 @@
     },
     {
       "timestamp": "2026-07-13T05:11:39+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4070,7 +4070,7 @@
     },
     {
       "timestamp": "2026-07-12T05:10:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4088,7 +4088,7 @@
     },
     {
       "timestamp": "2026-07-11T05:06:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4106,7 +4106,7 @@
     },
     {
       "timestamp": "2026-07-10T05:21:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4124,7 +4124,7 @@
     },
     {
       "timestamp": "2026-07-09T05:20:36+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4142,7 +4142,7 @@
     },
     {
       "timestamp": "2026-07-08T05:08:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4160,7 +4160,7 @@
     },
     {
       "timestamp": "2026-07-07T05:21:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4178,7 +4178,7 @@
     },
     {
       "timestamp": "2026-07-06T05:30:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4196,7 +4196,7 @@
     },
     {
       "timestamp": "2026-07-05T05:25:16+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4214,7 +4214,7 @@
     },
     {
       "timestamp": "2026-07-04T05:12:46+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4232,7 +4232,7 @@
     },
     {
       "timestamp": "2026-07-03T05:16:22+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4250,7 +4250,7 @@
     },
     {
       "timestamp": "2026-07-02T05:25:26+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4880.36,
@@ -4268,7 +4268,7 @@
     },
     {
       "timestamp": "2026-07-01T05:35:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4838.57,
@@ -4286,7 +4286,7 @@
     },
     {
       "timestamp": "2026-06-30T05:26:31+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4838.57,
@@ -4304,7 +4304,7 @@
     },
     {
       "timestamp": "2026-06-29T05:38:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4838.0,
@@ -4322,7 +4322,7 @@
     },
     {
       "timestamp": "2026-06-28T05:33:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5036.26,
@@ -4340,7 +4340,7 @@
     },
     {
       "timestamp": "2026-06-27T05:22:37+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5036.26,
@@ -4358,7 +4358,7 @@
     },
     {
       "timestamp": "2026-06-26T05:29:22+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4376,7 +4376,7 @@
     },
     {
       "timestamp": "2026-06-25T05:27:03+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4394,7 +4394,7 @@
     },
     {
       "timestamp": "2026-06-24T05:28:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4412,7 +4412,7 @@
     },
     {
       "timestamp": "2026-06-23T05:25:29+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4430,7 +4430,7 @@
     },
     {
       "timestamp": "2026-06-22T05:40:17+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4448,7 +4448,7 @@
     },
     {
       "timestamp": "2026-06-21T05:39:58+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4466,7 +4466,7 @@
     },
     {
       "timestamp": "2026-06-20T05:29:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4484,7 +4484,7 @@
     },
     {
       "timestamp": "2026-06-19T05:40:05+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4838.0,
@@ -4502,7 +4502,7 @@
     },
     {
       "timestamp": "2026-06-18T05:38:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4838.0,
@@ -4520,7 +4520,7 @@
     },
     {
       "timestamp": "2026-06-17T05:39:34+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4977.24,
@@ -4538,7 +4538,7 @@
     },
     {
       "timestamp": "2026-06-16T05:40:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4556,7 +4556,7 @@
     },
     {
       "timestamp": "2026-06-15T05:40:41+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4897.06,
@@ -4574,7 +4574,7 @@
     },
     {
       "timestamp": "2026-06-14T05:39:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5472.51,
@@ -4592,7 +4592,7 @@
     },
     {
       "timestamp": "2026-06-13T05:34:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5667.17,
@@ -4610,7 +4610,7 @@
     },
     {
       "timestamp": "2026-06-12T05:39:31+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5667.17,
@@ -4628,7 +4628,7 @@
     },
     {
       "timestamp": "2026-06-11T05:38:28+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6706.72,
@@ -4646,7 +4646,7 @@
     },
     {
       "timestamp": "2026-06-10T05:33:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6796.0599999999995,
@@ -4664,7 +4664,7 @@
     },
     {
       "timestamp": "2026-06-09T05:27:35+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7056.06,
@@ -4682,7 +4682,7 @@
     },
     {
       "timestamp": "2026-06-08T05:39:41+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7056.06,
@@ -4700,7 +4700,7 @@
     },
     {
       "timestamp": "2026-06-07T05:37:07+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7056.06,
@@ -4718,7 +4718,7 @@
     },
     {
       "timestamp": "2026-06-06T05:23:48+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7056.06,
@@ -4736,7 +4736,7 @@
     },
     {
       "timestamp": "2026-06-05T05:32:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7056.06,
@@ -4754,7 +4754,7 @@
     },
     {
       "timestamp": "2026-06-04T05:41:32+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7056.06,
@@ -4772,7 +4772,7 @@
     },
     {
       "timestamp": "2026-06-03T05:49:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6915.7,
@@ -4790,7 +4790,7 @@
     },
     {
       "timestamp": "2026-06-02T05:38:54+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.78,
@@ -4808,7 +4808,7 @@
     },
     {
       "timestamp": "2026-06-01T05:39:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.78,
@@ -4826,7 +4826,7 @@
     },
     {
       "timestamp": "2026-05-31T05:34:16+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.78,
@@ -4844,7 +4844,7 @@
     },
     {
       "timestamp": "2026-05-30T05:21:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.78,
@@ -4862,7 +4862,7 @@
     },
     {
       "timestamp": "2026-05-29T05:31:23+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.78,
@@ -4880,7 +4880,7 @@
     },
     {
       "timestamp": "2026-05-28T05:30:43+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.78,
@@ -4898,7 +4898,7 @@
     },
     {
       "timestamp": "2026-05-27T05:33:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6668.51,
@@ -4916,7 +4916,7 @@
     },
     {
       "timestamp": "2026-05-26T05:26:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -4934,7 +4934,7 @@
     },
     {
       "timestamp": "2026-05-25T05:34:46+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -4952,7 +4952,7 @@
     },
     {
       "timestamp": "2026-05-24T05:28:57+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -4970,7 +4970,7 @@
     },
     {
       "timestamp": "2026-05-23T05:14:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -4988,7 +4988,7 @@
     },
     {
       "timestamp": "2026-05-22T05:27:35+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -5006,7 +5006,7 @@
     },
     {
       "timestamp": "2026-05-21T05:31:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -5024,7 +5024,7 @@
     },
     {
       "timestamp": "2026-05-20T05:25:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6612.56,
@@ -5042,7 +5042,7 @@
     },
     {
       "timestamp": "2026-05-19T05:24:13+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6614.21,
@@ -5060,7 +5060,7 @@
     },
     {
       "timestamp": "2026-05-18T05:28:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6614.08,
@@ -5078,7 +5078,7 @@
     },
     {
       "timestamp": "2026-05-17T05:25:05+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.89,
@@ -5096,7 +5096,7 @@
     },
     {
       "timestamp": "2026-05-16T05:11:53+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6670.89,
@@ -5114,7 +5114,7 @@
     },
     {
       "timestamp": "2026-05-15T05:22:26+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7153.25,
@@ -5132,7 +5132,7 @@
     },
     {
       "timestamp": "2026-05-14T05:18:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7153.25,
@@ -5150,7 +5150,7 @@
     },
     {
       "timestamp": "2026-05-13T05:18:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6653.21,
@@ -5168,7 +5168,7 @@
     },
     {
       "timestamp": "2026-05-12T05:13:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6652.38,
@@ -5186,7 +5186,7 @@
     },
     {
       "timestamp": "2026-05-11T05:27:08+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6653.21,
@@ -5204,7 +5204,7 @@
     },
     {
       "timestamp": "2026-05-10T05:20:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6653.21,
@@ -5222,7 +5222,7 @@
     },
     {
       "timestamp": "2026-05-09T05:10:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6653.21,
@@ -5240,7 +5240,7 @@
     },
     {
       "timestamp": "2026-05-08T05:07:39+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 7100.52,
@@ -5258,7 +5258,7 @@
     },
     {
       "timestamp": "2026-05-07T04:56:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5276,7 +5276,7 @@
     },
     {
       "timestamp": "2026-05-06T04:55:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5294,7 +5294,7 @@
     },
     {
       "timestamp": "2026-05-05T04:50:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5312,7 +5312,7 @@
     },
     {
       "timestamp": "2026-05-04T04:59:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5330,7 +5330,7 @@
     },
     {
       "timestamp": "2026-05-03T05:00:04+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5348,7 +5348,7 @@
     },
     {
       "timestamp": "2026-05-02T04:51:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5366,7 +5366,7 @@
     },
     {
       "timestamp": "2026-05-01T05:05:08+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5384,7 +5384,7 @@
     },
     {
       "timestamp": "2026-04-30T04:38:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 0,
@@ -5402,7 +5402,7 @@
     },
     {
       "timestamp": "2026-04-29T04:54:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5420,7 +5420,7 @@
     },
     {
       "timestamp": "2026-04-28T04:56:25+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5438,7 +5438,7 @@
     },
     {
       "timestamp": "2026-04-27T04:54:58+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5456,7 +5456,7 @@
     },
     {
       "timestamp": "2026-04-26T04:52:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5474,7 +5474,7 @@
     },
     {
       "timestamp": "2026-04-25T04:22:43+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6597.2,
@@ -5492,7 +5492,7 @@
     },
     {
       "timestamp": "2026-04-24T04:33:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6596.5,
@@ -5510,7 +5510,7 @@
     },
     {
       "timestamp": "2026-04-23T04:30:49+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6596.5,
@@ -5528,7 +5528,7 @@
     },
     {
       "timestamp": "2026-04-22T04:28:57+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6600.49,
@@ -5546,7 +5546,7 @@
     },
     {
       "timestamp": "2026-04-21T04:30:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 6598.21,
@@ -5564,7 +5564,7 @@
     },
     {
       "timestamp": "2026-04-20T04:36:07+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5698.12,
@@ -5582,7 +5582,7 @@
     },
     {
       "timestamp": "2026-04-19T04:32:27+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5698.12,
@@ -5600,7 +5600,7 @@
     },
     {
       "timestamp": "2026-04-18T04:24:40+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5698.12,
@@ -5618,7 +5618,7 @@
     },
     {
       "timestamp": "2026-04-17T04:35:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5698.12,
@@ -5636,7 +5636,7 @@
     },
     {
       "timestamp": "2026-04-16T04:37:51+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5698.12,
@@ -5654,7 +5654,7 @@
     },
     {
       "timestamp": "2026-04-15T04:35:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5697.66,
@@ -5672,7 +5672,7 @@
     },
     {
       "timestamp": "2026-04-14T04:34:14+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5697.66,
@@ -5690,7 +5690,7 @@
     },
     {
       "timestamp": "2026-04-13T04:39:43+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5699.89,
@@ -5708,7 +5708,7 @@
     },
     {
       "timestamp": "2026-04-12T16:01:34-04:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5699.89,
@@ -5726,7 +5726,7 @@
     },
     {
       "timestamp": "2026-04-11T15:27:16+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5795.7,
@@ -5744,7 +5744,7 @@
     },
     {
       "timestamp": "2026-04-10T15:34:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5795.7,
@@ -5762,7 +5762,7 @@
     },
     {
       "timestamp": "2026-04-09T15:51:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5780,7 +5780,7 @@
     },
     {
       "timestamp": "2026-04-08T15:48:31+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5798,7 +5798,7 @@
     },
     {
       "timestamp": "2026-04-07T15:47:46+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5816,7 +5816,7 @@
     },
     {
       "timestamp": "2026-04-06T15:33:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5834,7 +5834,7 @@
     },
     {
       "timestamp": "2026-04-05T15:27:31+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5852,7 +5852,7 @@
     },
     {
       "timestamp": "2026-04-04T15:27:03+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5870,7 +5870,7 @@
     },
     {
       "timestamp": "2026-04-03T15:30:36+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5888,7 +5888,7 @@
     },
     {
       "timestamp": "2026-04-02T15:38:12+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5906,7 +5906,7 @@
     },
     {
       "timestamp": "2026-04-01T15:46:50+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5924,7 +5924,7 @@
     },
     {
       "timestamp": "2026-03-31T15:43:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5942,7 +5942,7 @@
     },
     {
       "timestamp": "2026-03-30T15:46:08+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5960,7 +5960,7 @@
     },
     {
       "timestamp": "2026-03-29T15:27:04+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5978,7 +5978,7 @@
     },
     {
       "timestamp": "2026-03-28T15:27:13+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -5996,7 +5996,7 @@
     },
     {
       "timestamp": "2026-03-27T15:34:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6014,7 +6014,7 @@
     },
     {
       "timestamp": "2026-03-26T15:46:10+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6032,7 +6032,7 @@
     },
     {
       "timestamp": "2026-03-25T15:43:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6050,7 +6050,7 @@
     },
     {
       "timestamp": "2026-03-24T15:42:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6068,7 +6068,7 @@
     },
     {
       "timestamp": "2026-03-23T15:39:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6086,7 +6086,7 @@
     },
     {
       "timestamp": "2026-03-22T15:26:25+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6104,7 +6104,7 @@
     },
     {
       "timestamp": "2026-03-21T15:26:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6122,7 +6122,7 @@
     },
     {
       "timestamp": "2026-03-20T15:31:09+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6140,7 +6140,7 @@
     },
     {
       "timestamp": "2026-03-19T15:35:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6158,7 +6158,7 @@
     },
     {
       "timestamp": "2026-03-18T15:44:27+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5741.03,
@@ -6176,7 +6176,7 @@
     },
     {
       "timestamp": "2026-03-17T15:40:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5740.94,
@@ -6194,7 +6194,7 @@
     },
     {
       "timestamp": "2026-03-16T15:41:17+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5749.4,
@@ -6212,7 +6212,7 @@
     },
     {
       "timestamp": "2026-03-15T15:27:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5749.4,
@@ -6230,7 +6230,7 @@
     },
     {
       "timestamp": "2026-03-14T15:27:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5754.42,
@@ -6248,7 +6248,7 @@
     },
     {
       "timestamp": "2026-03-13T15:30:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5749.4,
@@ -6266,7 +6266,7 @@
     },
     {
       "timestamp": "2026-03-12T15:37:32+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5757.59,
@@ -6284,7 +6284,7 @@
     },
     {
       "timestamp": "2026-03-11T15:32:57+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5757.59,
@@ -6302,7 +6302,7 @@
     },
     {
       "timestamp": "2026-03-10T15:38:54+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5757.59,
@@ -6320,7 +6320,7 @@
     },
     {
       "timestamp": "2026-03-09T15:37:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5757.59,
@@ -6338,7 +6338,7 @@
     },
     {
       "timestamp": "2026-03-08T15:26:05+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5748.28,
@@ -6356,7 +6356,7 @@
     },
     {
       "timestamp": "2026-03-07T15:25:48+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5748.28,
@@ -6374,7 +6374,7 @@
     },
     {
       "timestamp": "2026-03-06T15:28:12+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4898.05,
@@ -6392,7 +6392,7 @@
     },
     {
       "timestamp": "2026-03-05T15:35:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6410,7 +6410,7 @@
     },
     {
       "timestamp": "2026-03-04T15:28:54+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6428,7 +6428,7 @@
     },
     {
       "timestamp": "2026-03-03T15:34:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6446,7 +6446,7 @@
     },
     {
       "timestamp": "2026-03-02T15:29:29+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6464,7 +6464,7 @@
     },
     {
       "timestamp": "2026-03-01T17:59:08+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6482,7 +6482,7 @@
     },
     {
       "timestamp": "2026-02-28T15:25:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6500,7 +6500,7 @@
     },
     {
       "timestamp": "2026-02-27T15:28:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4837.56,
@@ -6518,7 +6518,7 @@
     },
     {
       "timestamp": "2026-02-26T04:03:57+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6536,7 +6536,7 @@
     },
     {
       "timestamp": "2026-02-25T15:37:53+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6554,7 +6554,7 @@
     },
     {
       "timestamp": "2026-02-24T15:37:55+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4854.67,
@@ -6572,7 +6572,7 @@
     },
     {
       "timestamp": "2026-02-23T15:33:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4833.52,
@@ -6590,7 +6590,7 @@
     },
     {
       "timestamp": "2026-02-22T15:26:19+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4832.81,
@@ -6608,7 +6608,7 @@
     },
     {
       "timestamp": "2026-02-21T15:26:17+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4832.81,
@@ -6626,7 +6626,7 @@
     },
     {
       "timestamp": "2026-02-20T15:29:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4832.81,
@@ -6644,7 +6644,7 @@
     },
     {
       "timestamp": "2026-02-19T15:37:39+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3836.39,
@@ -6662,7 +6662,7 @@
     },
     {
       "timestamp": "2026-02-18T15:35:34+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3844.36,
@@ -6680,7 +6680,7 @@
     },
     {
       "timestamp": "2026-02-17T15:35:57+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3844.36,
@@ -6698,7 +6698,7 @@
     },
     {
       "timestamp": "2026-02-16T15:29:33+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3649.1,
@@ -6716,7 +6716,7 @@
     },
     {
       "timestamp": "2026-02-15T15:26:17+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3618.21,
@@ -6734,7 +6734,7 @@
     },
     {
       "timestamp": "2026-02-14T15:26:35+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3618.21,
@@ -6752,7 +6752,7 @@
     },
     {
       "timestamp": "2026-02-13T15:30:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3618.21,
@@ -6770,7 +6770,7 @@
     },
     {
       "timestamp": "2026-02-12T15:35:18+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4499.57,
@@ -6788,7 +6788,7 @@
     },
     {
       "timestamp": "2026-02-11T15:38:01+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 5640.49,
@@ -6806,7 +6806,7 @@
     },
     {
       "timestamp": "2026-02-10T15:42:47+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4499.57,
@@ -6824,7 +6824,7 @@
     },
     {
       "timestamp": "2026-02-09T15:36:42+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4499.57,
@@ -6842,7 +6842,7 @@
     },
     {
       "timestamp": "2026-02-08T15:26:38+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4499.57,
@@ -6860,7 +6860,7 @@
     },
     {
       "timestamp": "2026-02-07T15:26:20+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4499.57,
@@ -6878,7 +6878,7 @@
     },
     {
       "timestamp": "2026-02-06T15:29:02+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3873.37,
@@ -6896,7 +6896,7 @@
     },
     {
       "timestamp": "2026-02-05T04:02:21+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -6914,7 +6914,7 @@
     },
     {
       "timestamp": "2026-02-04T15:30:23+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -6932,7 +6932,7 @@
     },
     {
       "timestamp": "2026-02-03T15:35:22+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -6950,7 +6950,7 @@
     },
     {
       "timestamp": "2026-02-02T15:32:45+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -6968,7 +6968,7 @@
     },
     {
       "timestamp": "2026-02-01T15:27:00+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -6986,7 +6986,7 @@
     },
     {
       "timestamp": "2026-01-31T15:26:44+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -7004,7 +7004,7 @@
     },
     {
       "timestamp": "2026-01-30T15:30:30+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3962.67,
@@ -7022,7 +7022,7 @@
     },
     {
       "timestamp": "2026-01-29T15:29:06+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4009.95,
@@ -7040,7 +7040,7 @@
     },
     {
       "timestamp": "2026-01-28T15:31:16+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4010.52,
@@ -7058,7 +7058,7 @@
     },
     {
       "timestamp": "2026-01-27T15:30:15+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4008.49,
@@ -7076,7 +7076,7 @@
     },
     {
       "timestamp": "2026-01-24T18:32:59+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 4501.18,
@@ -7094,7 +7094,7 @@
     },
     {
       "timestamp": "2026-01-23T08:08:56+00:00",
-      "scoringRevision": "63fe5316124ae72bbbfb6b653d61ca146c5a77317dc6a5af4594a9241df8aaf2",
+      "scoringRevision": "97cd3b8eb59063c19153d9c30bd17258eb8dc445368ebe7adb50773531b3534c",
       "scores": {
         "US": {
           "total": 3113.21,

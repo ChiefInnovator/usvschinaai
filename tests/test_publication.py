@@ -168,6 +168,9 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'publication year is 2027'):
             publication.verify_social_caption({**plan, 'caption_source': 'cache',
                 'caption': 'Who wins for the rest of 2026?'}, plan['timestamp'])
+        with self.assertRaisesRegex(ValueError, 'publication year is 2027'):
+            publication.verify_social_caption({**plan, 'caption_source': 'cache',
+                'caption': 'Which lab would you bet on for 2026?'}, plan['timestamp'])
 
     def test_staging_excludes_secret_files_and_rejects_symlink_inputs(self):
         with tempfile.TemporaryDirectory() as temporary, tempfile.TemporaryDirectory() as output:

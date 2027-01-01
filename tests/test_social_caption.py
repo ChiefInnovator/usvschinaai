@@ -126,6 +126,7 @@ class SafetyTests(unittest.TestCase):
     def test_stale_cached_year_falls_back_without_api_call(self):
         facts = dict(FACTS, date="2027-01-01", timestamp="2027-01-01T00:00:00Z")
         stale = sc.fallback_caption(FACTS, "benchmark_day")
+        stale["question"] = "Which lab would you bet on for 2026?"
         sc._save_cache({f"{facts['timestamp']}|benchmark_day": stale})
         with patch.object(sc, "call_model") as call:
             cap = sc.generate_caption(facts, "benchmark_day", 1, api_key="k")
@@ -135,7 +136,8 @@ class SafetyTests(unittest.TestCase):
 
     def test_stale_model_year_falls_back_and_accounts_for_single_call(self):
         facts = dict(FACTS, date="2027-01-01", timestamp="2027-01-01T00:00:00Z")
-        stale = dict(sc.fallback_caption(FACTS, "benchmark_day"), _usage={"input_tokens": 5})
+        stale = dict(sc.fallback_caption(FACTS, "benchmark_day"),
+                     question="Which lab will lead in 2026?", _usage={"input_tokens": 5})
         with patch.object(sc, "call_model", return_value=stale) as call:
             cap = sc.generate_caption(facts, "benchmark_day", 1, api_key="k")
         call.assert_called_once()
@@ -143,6 +145,18 @@ class SafetyTests(unittest.TestCase):
         self.assertIn("2027?", cap["question"])
         self.assertTrue(sc.LEDGER_PATH.exists())
         self.assertFalse(sc.CACHE_PATH.exists())
+
+    def test_cta_year_validation_does_not_reject_historical_bullets_or_scores(self):
+        facts = dict(FACTS, date="2027-01-01")
+        cap = sc.fallback_caption(facts, "leaderboard")
+        cap["bullets"] = ["Team USA has 2026 Unified", "Team China led in 2025", "10 models"]
+        cap["question"] = "Who will lead in 2027?"
+        sc.validate_caption_year(sc.render_caption(cap), facts["date"])
+        for question in ("Who will win in 2026?", "Which lab would you bet on for 2026?",
+                         "Who wins for the rest of 2028?", "Who will lead in 2026?\nAnd why?"):
+            cap["question"] = question
+            with self.subTest(question=question), self.assertRaisesRegex(ValueError, "publication year is 2027"):
+                sc.validate_caption_year(sc.render_caption(cap), facts["date"])
 
     def test_render_caption_shape(self):
         text = sc.render_caption(sc.fallback_caption(FACTS, "leaderboard"))

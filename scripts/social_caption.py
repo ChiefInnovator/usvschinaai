@@ -55,7 +55,8 @@ SYSTEM_PROMPT = (
     "<=110 chars each, each with a number), question (<=100 chars, invites a take), "
     "hashtags (6 to 8, no spaces, mix broad and specific). Do not include URLs, website domains, "
     "or any mention of a link or comment. Use the publication date in the facts "
-    "for any reference to the rest of the year; never use the current wall-clock year."
+    "for any reference to the rest of the year; never use the current wall-clock year. "
+    "Do not mention another calendar year in the question; keep historical references in the bullets."
 )
 
 CAPTION_SCHEMA = {
@@ -102,13 +103,27 @@ def caption_date(facts: Dict[str, Any]) -> str:
     return day
 
 
-@preconditions(caption='text', publication_date='date')
-def validate_caption_year(caption: str, publication_date: str) -> None:
-    """Check forward-looking year references without confusing scores with years."""
+@preconditions(caption='text', publication_date='date', question='?text')
+def validate_caption_year(caption: str, publication_date: str, question: Optional[str] = None) -> None:
+    """Reject stale CTA years without treating historical bullet data as current-year claims."""
     year = publication_date[:4]
-    for mentioned in re.findall(r"\brest\s+of\s+(?:the\s+year\s+)?(\d{4})\b", caption, re.IGNORECASE):
+    if question is None:
+        # The canonical rendering places the question after the final score
+        # bullet and before the hashtags. Keep the entire multiline CTA.
+        lines = [line.strip() for line in caption.splitlines() if line.strip()]
+        bullet_end = max((i for i, line in enumerate(lines) if line.startswith("•")), default=-1)
+        eligible = [line for line in lines[bullet_end + 1:] if not line.startswith("#")]
+        # Legacy short captions without bullets use their last substantive line.
+        question = "\n".join(eligible) if bullet_end >= 0 else (eligible[-1] if eligible else "")
+    # The CTA invites a forward-looking take: reserve calendar-year references
+    # there for the intended publication year. Scores in the bullets may be
+    # four digits and historical comparisons can correctly use earlier years.
+    mentions = re.findall(r"\b(?:19|20|21)\d{2}\b", question)
+    # Also catch the original explicit forward-looking phrase anywhere.
+    mentions += re.findall(r"\brest\s+of\s+(?:the\s+year\s+)?(\d{4})\b", caption, re.IGNORECASE)
+    for mentioned in mentions:
         if mentioned != year:
-            raise ValueError(f"Caption references the rest of {mentioned}; publication year is {year}")
+            raise ValueError(f"Caption references {mentioned}; publication year is {year}")
 
 
 @preconditions(facts='mapping', fmt='text')
@@ -185,7 +200,7 @@ def generate_caption(facts: Dict[str, Any], fmt: str, weight: int,
     cache = _load_cache() if use_cache else {}
     if key in cache:
         try:
-            validate_caption_year(render_caption(cache[key]), publication_date)
+            validate_caption_year(render_caption(cache[key]), publication_date, cache[key]["question"])
         except ValueError:
             # Old cached captions may contain the defective CTA. Do not spend
             # another API call or propagate a wrong year.
@@ -209,7 +224,7 @@ def generate_caption(facts: Dict[str, Any], fmt: str, weight: int,
              "cached_tokens": (usage.get("input_tokens_details") or {}).get("cached_tokens", 0),
              "usd": cost_usd(model, usage)})
     try:
-        validate_caption_year(render_caption(caption), publication_date)
+        validate_caption_year(render_caption(caption), publication_date, caption["question"])
     except ValueError:
         # Account for the single call above, but never cache or publish its stale year.
         return dict(fallback_caption(facts, fmt), _source="fallback:stale-year")
