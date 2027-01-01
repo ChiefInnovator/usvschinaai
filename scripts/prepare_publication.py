@@ -115,6 +115,24 @@ def recover_publication(root=ROOT):
     journal.unlink()
 
 
+@preconditions(plan='mapping', snapshot_timestamp='timestamp')
+def verify_social_caption(plan, snapshot_timestamp):
+    """Fail closed even when a stale caption has a valid manifest digest."""
+    from model_store import utc_day
+    from social_caption import validate_caption_year
+    day = utc_day(snapshot_timestamp)
+    if plan.get('date') != day or plan.get('timestamp') != snapshot_timestamp:
+        raise ValueError('Social plan date or timestamp disagrees with the latest snapshot')
+    caption = plan.get('caption')
+    if not isinstance(caption, str) or not caption.strip():
+        raise ValueError('Social plan has no caption')
+    validate_caption_year(caption, day)
+    if plan.get('caption_source') == 'deterministic':
+        expected = f'Which lab would you bet on for the rest of {day[:4]}?'
+        if expected not in caption.splitlines():
+            raise ValueError('Deterministic social caption is missing its publication-year question')
+
+
 @preconditions(root='path')
 def verify_installed(root=ROOT):
     """Cheap build gate; full replay is performed by prepare(), independently."""
@@ -155,6 +173,7 @@ def verify_installed(root=ROOT):
     if summary.get('catalogFingerprint') != hashlib.sha256(canonical_bytes(catalog)).hexdigest():
         raise ValueError('Summary catalog fingerprint mismatch')
     plan = json.loads((root / 'social/plan.json').read_text())
+    verify_social_caption(plan, models['history'][0]['timestamp'])
     for name in plan['slides']:
         if Path(name).name != name or 'social/'+name not in artifacts:
             raise ValueError('Social plan references an unpublished slide')
