@@ -70901,14 +70901,14 @@
           "created": "2026-09-02",
           "Input$/M": "0.75",
           "Output$/M": "3.75",
-          "Model": "Gemini 3.8 Flash",
           "Latency": "8252 ms",
-          "Country": "🇺🇸",
-          "License": "Closed",
-          "KnowledgeCutoff": "Mar. 2026",
-          "Context": "1.0M",
           "Multimodal": "Yes",
-          "Speed": "141c/s"
+          "KnowledgeCutoff": "Mar. 2026",
+          "Country": "🇺🇸",
+          "Model": "Gemini 3.8 Flash",
+          "Speed": "141c/s",
+          "Context": "1.0M",
+          "License": "Closed"
         }
       },
       "benchmarks": {
@@ -107094,11 +107094,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Model": "GPT-6 Luna",
-          "Country": "🇺🇸",
+          "Multimodal": "Yes",
           "KnowledgeCutoff": "May 2026",
-          "Context": "1.1M",
-          "Multimodal": "Yes"
+          "Country": "🇺🇸",
+          "Model": "GPT-6 Luna",
+          "Context": "1.1M"
         }
       },
       "benchmarks": {
@@ -126586,10 +126586,10 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Model": "Qwen4-35B-A3B",
-          "Country": "🇨🇳",
-          "Context": "983k",
           "Multimodal": "Yes",
+          "Country": "🇨🇳",
+          "Model": "Qwen4-35B-A3B",
+          "Context": "983k",
           "Parameters(B)": "35"
         }
       },
