@@ -21,6 +21,7 @@ from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
 from avg_iq_benchmarks import MODEL_FIELDS, DERIVED_FIELDS
+from model_store import utc_day
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
 SOCIAL_HISTORY = REPO_ROOT / "data" / "social_history.jsonl"
@@ -97,7 +98,7 @@ def _totals(rows: List[Dict[str, Any]]) -> Dict[str, float]:
 @preconditions(ts='text')
 def _date(ts: str) -> Optional[str]:
     try:
-        return datetime.fromisoformat(ts).astimezone(timezone.utc).date().isoformat()
+        return utc_day(ts)
     except (TypeError, ValueError):
         return None
 

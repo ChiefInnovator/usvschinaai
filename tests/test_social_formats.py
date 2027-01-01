@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """The daily post must vary by story and by colour, driven by the data."""
 import json
+import os
+import time
 import sys
 import tempfile
 import unittest
@@ -49,6 +51,32 @@ class FactsTests(unittest.TestCase):
         shown = f"{f['totals']['US']:.0f}", f"{f['totals']['CN']:.0f}"
         self.assertEqual(shown, ("5505", "2164"))
         self.assertEqual(f"{f['margin']:.0f}", "3341")
+
+    @unittest.skipUnless(hasattr(time, "tzset"), "requires host timezone control")
+    def test_naive_snapshot_dates_are_utc_on_non_utc_host(self):
+        from social_caption import fallback_caption, render_caption
+        from prepare_publication import verify_social_caption
+        previous_tz = os.environ.get("TZ")
+        try:
+            # A naive midnight treated as local UTC+8 would become December 31 UTC.
+            os.environ["TZ"] = "Asia/Makassar"
+            time.tzset()
+            for ts, day in (("2026-12-31T23:59:59", "2026-12-31"),
+                            ("2027-01-01T00:00:00", "2027-01-01"),
+                            ("2026-12-31T19:00:00-05:00", "2027-01-01")):
+                with self.subTest(timestamp=ts):
+                    facts = build_day_facts(data(snapshot(ts, US, CN)))
+                    self.assertEqual(facts["date"], day)
+                    caption = render_caption(fallback_caption(facts, "leaderboard"))
+                    self.assertIn(f"rest of {day[:4]}?", caption)
+                    verify_social_caption({"date": facts["date"], "timestamp": ts,
+                        "caption": caption, "caption_source": "deterministic"}, ts)
+        finally:
+            if previous_tz is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = previous_tz
+            time.tzset()
 
     def test_previous_day_is_a_prior_date_not_an_earlier_run_today(self):
         earlier_today = snapshot("2026-09-04T05:10:00+00:00", US, CN)
