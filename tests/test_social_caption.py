@@ -95,6 +95,55 @@ class SafetyTests(unittest.TestCase):
         self.assertTrue(seen["text"]["format"]["strict"])
         self.assertTrue(sc.LEDGER_PATH.exists())
 
+    def test_fallback_year_boundary_and_historical_regeneration(self):
+        # A historical replay must use its own publication day, not today.
+        from social_formats import build_day_facts
+        rows = {"US": [{"model": "US model", "unified": 900}],
+                "CN": [{"model": "CN model", "unified": 700}]}
+        for timestamp, year in (
+                ("2026-12-31T23:59:59Z", 2026),
+                ("2027-01-01T00:00:00Z", 2027),
+                ("2026-12-31T19:00:00-05:00", 2027),
+                ("2025-01-01T12:00:00Z", 2025),
+                ("2028-01-01T12:00:00Z", 2028)):
+            with self.subTest(timestamp=timestamp):
+                facts = build_day_facts({"history": [{"timestamp": timestamp, "teams": rows}]})
+                expected = f"Which lab would you bet on for the rest of {year}?"
+                self.assertEqual(sc.fallback_caption(facts, "benchmark_day")["question"], expected)
+                with patch.dict(sc.os.environ, {"OPENAI_API_KEY": ""}):
+                    generated = sc.generate_caption(facts, "benchmark_day", 1, use_cache=False)
+                self.assertEqual(generated["question"], expected)
+
+    def test_explicit_date_takes_precedence_over_timestamp_and_missing_date_uses_utc(self):
+        facts = dict(FACTS, date="2027-01-01", timestamp="2026-12-31T23:59:59Z")
+        self.assertIn("2027?", sc.fallback_caption(facts, "leaderboard")["question"])
+        facts.pop("date")
+        facts["timestamp"] = "2026-12-31T19:00:00-05:00"
+        self.assertIn("2027?", sc.fallback_caption(facts, "leaderboard")["question"])
+        with self.assertRaises(ValueError):
+            sc.fallback_caption(dict(facts, date="2027-02-30"), "leaderboard")
+
+    def test_stale_cached_year_falls_back_without_api_call(self):
+        facts = dict(FACTS, date="2027-01-01", timestamp="2027-01-01T00:00:00Z")
+        stale = sc.fallback_caption(FACTS, "benchmark_day")
+        sc._save_cache({f"{facts['timestamp']}|benchmark_day": stale})
+        with patch.object(sc, "call_model") as call:
+            cap = sc.generate_caption(facts, "benchmark_day", 1, api_key="k")
+        call.assert_not_called()
+        self.assertEqual(cap["_source"], "fallback:stale-cache")
+        self.assertIn("2027?", cap["question"])
+
+    def test_stale_model_year_falls_back_and_accounts_for_single_call(self):
+        facts = dict(FACTS, date="2027-01-01", timestamp="2027-01-01T00:00:00Z")
+        stale = dict(sc.fallback_caption(FACTS, "benchmark_day"), _usage={"input_tokens": 5})
+        with patch.object(sc, "call_model", return_value=stale) as call:
+            cap = sc.generate_caption(facts, "benchmark_day", 1, api_key="k")
+        call.assert_called_once()
+        self.assertEqual(cap["_source"], "fallback:stale-year")
+        self.assertIn("2027?", cap["question"])
+        self.assertTrue(sc.LEDGER_PATH.exists())
+        self.assertFalse(sc.CACHE_PATH.exists())
+
     def test_render_caption_shape(self):
         text = sc.render_caption(sc.fallback_caption(FACTS, "leaderboard"))
         self.assertNotIn("usvschina.ai", text)

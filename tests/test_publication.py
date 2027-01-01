@@ -106,13 +106,27 @@ class PublicationTests(unittest.TestCase):
                         row['created'] = '2026-01-01'
             save_data(data, root / 'models.json')
             (root / 'social').mkdir()
-            plan = {'slides': ['2026-01-01-1-leaderboard-midnight.png']}
+            plan = {'slides': ['2026-03-03-1-leaderboard-midnight.png'],
+                    'date': '2026-03-03', 'timestamp': data['history'][0]['timestamp'],
+                    'caption': 'Which lab would you bet on for the rest of 2026?',
+                    'caption_source': 'deterministic'}
             atomic_json(root / 'social/plan.json', plan)
             atomic_json(root / 'data/social_caption_cache.json', {})
             for path in ('og-image.png', 'ig-image.png', 'social/'+plan['slides'][0]):
                 shutil.copyfile(source / 'og-image.png', root / path)
             with patch.object(publication.subprocess, 'run', wraps=subprocess.run):
                 publication.build_staged(root, False)
+            # A stale caption with a freshly forged artifact digest must still fail.
+            stale = {**plan, 'caption': plan['caption'].replace('2026?', '2025?')}
+            atomic_json(root / 'social/plan.json', stale)
+            manifest = json.loads((root / publication.MANIFEST).read_text())
+            manifest['artifacts']['social/plan.json'] = publication.file_digest(root, 'social/plan.json')
+            atomic_json(root / publication.MANIFEST, manifest)
+            with self.assertRaisesRegex(ValueError, 'publication year is 2026'):
+                publication.verify_installed(root)
+            atomic_json(root / 'social/plan.json', plan)
+            manifest['artifacts']['social/plan.json'] = publication.file_digest(root, 'social/plan.json')
+            atomic_json(root / publication.MANIFEST, manifest)
             # Alter an old computed result and forge every cheap identity/hash gate.
             raw = json.loads((root / 'models.json').read_text())
             raw['history'][-1]['teams']['US'][0]['unified'] += 7
@@ -133,6 +147,27 @@ class PublicationTests(unittest.TestCase):
             self.assertIn('unified', report.read_text())
             self.assertEqual((root / 'models.json').read_bytes(), before)
             report.unlink()
+
+    def test_social_caption_validation_rejects_stale_year_but_not_scores(self):
+        plan = {'date': '2027-01-01', 'timestamp': '2027-01-01T00:00:00Z',
+                'caption': 'Team USA 2026 vs Team China 2025\nWhich lab would you bet on for the rest of 2027?',
+                'caption_source': 'deterministic'}
+        publication.verify_social_caption(plan, plan['timestamp'])
+        for wrong in (
+                {'caption': plan['caption'].replace('rest of 2027', 'rest of 2026')},
+                {'caption': 'Team USA 2026 vs Team China 2025'},
+                {'caption': ''},
+                {'date': '2026-12-31'},
+                {'timestamp': '2026-12-31T23:59:59Z'}):
+            with self.subTest(wrong=wrong), self.assertRaises(ValueError):
+                publication.verify_social_caption({**plan, **wrong}, plan['timestamp'])
+        # Non-deterministic captions may use other questions, but must not
+        # contain the known stale forward-looking year reference.
+        publication.verify_social_caption({**plan, 'caption_source': 'cache',
+                                           'caption': 'Who wins next?'}, plan['timestamp'])
+        with self.assertRaisesRegex(ValueError, 'publication year is 2027'):
+            publication.verify_social_caption({**plan, 'caption_source': 'cache',
+                'caption': 'Who wins for the rest of 2026?'}, plan['timestamp'])
 
     def test_staging_excludes_secret_files_and_rejects_symlink_inputs(self):
         with tempfile.TemporaryDirectory() as temporary, tempfile.TemporaryDirectory() as output:

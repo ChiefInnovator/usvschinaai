@@ -24,12 +24,13 @@ spends as few as the job allows:
 Batching is deliberately absent: at one call a day there is nothing to batch.
 """
 from preconditions import preconditions
-from model_store import load_data
+from model_store import load_data, utc_day
 from ai_models import ECONOMY_MODEL, RESEARCH_MODEL, TOKEN_PRICES
 import json
 import os
+import re
 import sys
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Any, Dict, List, Optional
 
@@ -53,7 +54,8 @@ SYSTEM_PROMPT = (
     "Return JSON: hook (<=90 chars, a claim not a description), bullets (exactly 3, "
     "<=110 chars each, each with a number), question (<=100 chars, invites a take), "
     "hashtags (6 to 8, no spaces, mix broad and specific). Do not include URLs, website domains, "
-    "or any mention of a link or comment."
+    "or any mention of a link or comment. Use the publication date in the facts "
+    "for any reference to the rest of the year; never use the current wall-clock year."
 )
 
 CAPTION_SCHEMA = {
@@ -87,6 +89,28 @@ def cost_usd(model: str, usage: Dict[str, Any]) -> float:
     return round(((inp - cached) * pin + cached * pcached + out * pout) / 1_000_000, 6)
 
 
+@preconditions(facts='mapping')
+def caption_date(facts: Dict[str, Any]) -> str:
+    """The intended publication day, not the day a historical plan is regenerated."""
+    day = facts.get("date")
+    if day is None:
+        # Older callers supply only a snapshot timestamp; use the same UTC day
+        # convention as the planner and publication pipeline.
+        day = utc_day(facts["timestamp"])
+    if not isinstance(day, str) or date.fromisoformat(day).isoformat() != day:
+        raise ValueError("Invalid caption publication date")
+    return day
+
+
+@preconditions(caption='text', publication_date='date')
+def validate_caption_year(caption: str, publication_date: str) -> None:
+    """Check forward-looking year references without confusing scores with years."""
+    year = publication_date[:4]
+    for mentioned in re.findall(r"\brest\s+of\s+(?:the\s+year\s+)?(\d{4})\b", caption, re.IGNORECASE):
+        if mentioned != year:
+            raise ValueError(f"Caption references the rest of {mentioned}; publication year is {year}")
+
+
 @preconditions(facts='mapping', fmt='text')
 def fallback_caption(facts: Dict[str, Any], fmt: str) -> Dict[str, Any]:
     """Deterministic, number-true caption when the model is unavailable."""
@@ -104,7 +128,7 @@ def fallback_caption(facts: Dict[str, Any], fmt: str) -> Dict[str, Any]:
         f"{facts['us_in_top10']} US and {facts['cn_in_top10']} Chinese models in the top 10",
     ]
     return {"hook": hook[:90], "bullets": [b[:110] for b in bullets],
-            "question": "Which lab would you bet on for the rest of 2026?", "hashtags": BASE_TAGS}
+            "question": f"Which lab would you bet on for the rest of {caption_date(facts)[:4]}?", "hashtags": BASE_TAGS}
 
 
 @preconditions()
@@ -156,9 +180,16 @@ def call_model(model: str, facts: Dict[str, Any], fmt: str, api_key: str) -> Dic
 @preconditions(facts='mapping', fmt='text', weight='int', api_key='?text', use_cache='bool')
 def generate_caption(facts: Dict[str, Any], fmt: str, weight: int,
                      api_key: Optional[str] = None, use_cache: bool = True) -> Dict[str, Any]:
+    publication_date = caption_date(facts)
     key = f"{facts.get('timestamp', '')}|{fmt}"
     cache = _load_cache() if use_cache else {}
     if key in cache:
+        try:
+            validate_caption_year(render_caption(cache[key]), publication_date)
+        except ValueError:
+            # Old cached captions may contain the defective CTA. Do not spend
+            # another API call or propagate a wrong year.
+            return dict(fallback_caption(facts, fmt), _source="fallback:stale-cache")
         return dict(cache[key], _source="cache")
 
     api_key = api_key or os.environ.get("OPENAI_API_KEY", "")
@@ -177,6 +208,11 @@ def generate_caption(facts: Dict[str, Any], fmt: str, weight: int,
              "input_tokens": usage.get("input_tokens"), "output_tokens": usage.get("output_tokens"),
              "cached_tokens": (usage.get("input_tokens_details") or {}).get("cached_tokens", 0),
              "usd": cost_usd(model, usage)})
+    try:
+        validate_caption_year(render_caption(caption), publication_date)
+    except ValueError:
+        # Account for the single call above, but never cache or publish its stale year.
+        return dict(fallback_caption(facts, fmt), _source="fallback:stale-year")
     if use_cache:
         cache[key] = caption
         _save_cache(cache)
