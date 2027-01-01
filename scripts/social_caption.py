@@ -113,8 +113,9 @@ def validate_caption_year(caption: str, publication_date: str, question: Optiona
         lines = [line.strip() for line in caption.splitlines() if line.strip()]
         bullet_end = max((i for i, line in enumerate(lines) if line.startswith("•")), default=-1)
         eligible = [line for line in lines[bullet_end + 1:] if not line.startswith("#")]
-        # Legacy short captions without bullets use their last substantive line.
-        question = "\n".join(eligible) if bullet_end >= 0 else (eligible[-1] if eligible else "")
+        # Without score bullets there is no reliable question boundary; check
+        # every substantive line rather than allowing a stale year to escape.
+        question = "\n".join(eligible)
     # The CTA invites a forward-looking take: reserve calendar-year references
     # there for the intended publication year. Scores in the bullets may be
     # four digits and historical comparisons can correctly use earlier years.

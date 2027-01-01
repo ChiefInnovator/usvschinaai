@@ -150,7 +150,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_social_caption_validation_rejects_stale_year_but_not_scores(self):
         plan = {'date': '2027-01-01', 'timestamp': '2027-01-01T00:00:00Z',
-                'caption': 'Team USA 2026 vs Team China 2025\nWhich lab would you bet on for the rest of 2027?',
+                'caption': '• Team USA 2026 vs Team China 2025\nWhich lab would you bet on for the rest of 2027?',
                 'caption_source': 'deterministic'}
         publication.verify_social_caption(plan, plan['timestamp'])
         for wrong in (
@@ -171,6 +171,9 @@ class PublicationTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'publication year is 2027'):
             publication.verify_social_caption({**plan, 'caption_source': 'cache',
                 'caption': 'Which lab would you bet on for 2026?'}, plan['timestamp'])
+        with self.assertRaisesRegex(ValueError, 'publication year is 2027'):
+            publication.verify_social_caption({**plan, 'caption_source': 'cache',
+                'caption': 'Which lab would you bet on for 2026?\nAnd why?'}, plan['timestamp'])
 
     def test_staging_excludes_secret_files_and_rejects_symlink_inputs(self):
         with tempfile.TemporaryDirectory() as temporary, tempfile.TemporaryDirectory() as output:
