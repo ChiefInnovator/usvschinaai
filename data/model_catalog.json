@@ -70901,14 +70901,14 @@
           "created": "2026-09-02",
           "Input$/M": "0.75",
           "Output$/M": "3.75",
-          "Latency": "8252 ms",
-          "Multimodal": "Yes",
-          "KnowledgeCutoff": "Mar. 2026",
-          "Country": "🇺🇸",
-          "Model": "Gemini 3.8 Flash",
-          "Speed": "141c/s",
           "Context": "1.0M",
-          "License": "Closed"
+          "Latency": "8252 ms",
+          "License": "Closed",
+          "KnowledgeCutoff": "Mar. 2026",
+          "Model": "Gemini 3.8 Flash",
+          "Country": "🇺🇸",
+          "Multimodal": "Yes",
+          "Speed": "141c/s"
         }
       },
       "benchmarks": {
@@ -107094,11 +107094,11 @@
           "created": "2026-09-22",
           "Input$/M": "0.1",
           "Output$/M": "0.5",
-          "Multimodal": "Yes",
+          "Context": "1.1M",
           "KnowledgeCutoff": "May 2026",
-          "Country": "🇺🇸",
           "Model": "GPT-6 Luna",
-          "Context": "1.1M"
+          "Country": "🇺🇸",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -126586,11 +126586,11 @@
           "created": "2026-12-04",
           "Input$/M": "0.06",
           "Output$/M": "0.36",
-          "Multimodal": "Yes",
-          "Country": "🇨🇳",
-          "Model": "Qwen4-35B-A3B",
           "Context": "983k",
-          "Parameters(B)": "35"
+          "Model": "Qwen4-35B-A3B",
+          "Country": "🇨🇳",
+          "Parameters(B)": "35",
+          "Multimodal": "Yes"
         }
       },
       "benchmarks": {
@@ -128115,6 +128115,28 @@
       "predecessors": [
         "9a7f6e62bc4092b328ea"
       ]
+    },
+    "618082dd704db6d3ffad": {
+      "name": "Grok 5 Beta",
+      "profiles": {},
+      "benchmarks": {
+        "officeqa-pro": {
+          "0dcddc698c7e7655": {
+            "benchmark": "OfficeQA Pro",
+            "score": 78.9,
+            "unit": "percent",
+            "source": "https://llm-stats.com/models/grok-5-beta",
+            "availableFrom": "2027-01-02",
+            "retrievedAt": "2027-01-02",
+            "configuration": "Exact model detail-page benchmark identity and normalized percentage.",
+            "kind": "published",
+            "sourceType": "third_party_leaderboard",
+            "confidence": "medium",
+            "modelAvailableFrom": "2027-01-02"
+          }
+        }
+      },
+      "predecessors": []
     }
   },
   "components": [
