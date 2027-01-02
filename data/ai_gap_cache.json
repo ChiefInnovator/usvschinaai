@@ -1916,13 +1916,13 @@
     },
     "DeepSWE 1.1": {
       "benchmark": "DeepSWE 1.1",
-      "cached_at": "2026-12-30T03:31:15.101526+00:00",
+      "cached_at": "2027-01-02T03:28:25.757665+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "GPT-6.2 Sol row, Official verifier; 113 tasks, high effort, codex-native harness. Individual result publication date unknown.",
+      "notes": "GPT-6.2 Sol row, Benchmark column, Table 30: 113 tasks, high effort, codex-native harness; individual result publication date unknown.",
       "score": "69.4%",
-      "source_type": "vendor_blog",
-      "source_url": "https://fidian.ai/collina/"
+      "source_type": "paper",
+      "source_url": "https://arxiv.org/html/2612.39507"
     },
     "MMMU-Pro": {
       "benchmark": "MMMU-Pro",
@@ -3238,13 +3238,13 @@
   "MiMo-V2.6-Flash": {
     "BrowseComp": {
       "benchmark": "BrowseComp",
-      "cached_at": "2027-01-01T03:35:09.736724+00:00",
+      "cached_at": "2027-01-02T03:28:25.757665+00:00",
       "confidence": "medium",
       "llm_model": "gpt-6.1-terra",
-      "notes": "MiMo V2.6 Flash column, BrowseComp row; the row labels Inkling 2 Small as using compaction, but MiMo's effort and configuration are not specified; result publication date unknown.",
+      "notes": "Column: MiMo V2.6 Flash; row: BrowseComp. The peer model’s effort and search configuration are not specified.",
       "score": "78.1%",
       "source_type": "model_card",
-      "source_url": "https://huggingface.co/thinkingmachines/Inkling-2-Small"
+      "source_url": "https://thinkingmachines.ai/model-card/inkling-2-small/"
     },
     "CharXiv-R": {
       "benchmark": "CharXiv-R",

@@ -1,6 +1,33 @@
 {
-  "lastUpdated": "2027-01-01T03:42:06.055197+00:00",
+  "lastUpdated": "2027-01-02T03:35:07.125106+00:00",
   "items": [
+    {
+      "id": "f35a336367a97ec0",
+      "headline": "Nine Steps to a Billion-Dollar Fraud (A Warning Guide)",
+      "url": "https://dev.to/suraj_nandan/nine-steps-to-a-billion-dollar-fraud-a-warning-guide-1ma6",
+      "source": "Dev Community",
+      "country": "Both",
+      "publishedAt": "2027-01-01 13:30:00",
+      "relevanceScore": 0.31
+    },
+    {
+      "id": "8d86f6360dff2a1c",
+      "headline": "\"Empire of AI\": Karen Hao on How AI Is Threatening Democracy & Creating a New Colonial World",
+      "url": "http://www.democracynow.org/2027/1/1/empire_of_ai_karen_hao_on",
+      "source": "Democracy Now!",
+      "country": "US",
+      "publishedAt": "2027-01-01 13:30:00",
+      "relevanceScore": 0.23
+    },
+    {
+      "id": "1603fe4d893c7e62",
+      "headline": "Bernie Sanders and AOC want a timeout in a race China can win",
+      "url": "https://www.theblaze.com/columns/opinion/bernie-sanders-and-aoc-want-a-timeout-in-a-race-china-can-win",
+      "source": "Blaze Media",
+      "country": "Both",
+      "publishedAt": "2027-01-01 13:00:00",
+      "relevanceScore": 0.55
+    },
     {
       "id": "8843a5c002add3d0",
       "headline": "Revealed: Meta AI chief says AI will replace us",
@@ -153,33 +180,6 @@
       "country": "Both",
       "publishedAt": "2026-12-24 15:15:04",
       "relevanceScore": 0.24
-    },
-    {
-      "id": "3268dd8aa4af6a53",
-      "headline": "‘So Laughable’: Bill Gates Says US Policy Let China Have ‘Massive Access’ to Nvidia Chips Despite Official…",
-      "url": "https://biztoc.com/x/d933d522ed39ad37",
-      "source": "Biztoc",
-      "country": "Both",
-      "publishedAt": "2026-12-23 14:47:53",
-      "relevanceScore": 0.32
-    },
-    {
-      "id": "f3931551e432822f",
-      "headline": "Beijing May Target Global Chipmakers With Expanded Rare Earth Export Controls",
-      "url": "https://biztoc.com/x/e755e7eefea8b6a0",
-      "source": "Biztoc",
-      "country": "CN",
-      "publishedAt": "2026-12-23 13:45:35",
-      "relevanceScore": 0.32
-    },
-    {
-      "id": "a181453841949b5d",
-      "headline": "Anthropic and OpenAI Launch New AI Models With Stronger Offensive Cyber Capabilities",
-      "url": "https://thehackernews.com/2026/12/anthropic-and-openai-launch-new-ai.html",
-      "source": "The Hacker News",
-      "country": "US",
-      "publishedAt": "2026-12-22 12:01:04",
-      "relevanceScore": 1.0
     }
   ]
 }
